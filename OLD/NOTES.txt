@@ -1,0 +1,20 @@
+NOTES DE JEAN-MICHEL (a ne pas perdre)
+=======================================
+
+A FAIRE :
+- mettre le paiement par CB (voir avec la banque, ils veulent un truc "securise")
+- faire marcher le formulaire de contact (formmail.pl pas installe chez l'hebergeur)
+- arreter de perdre les commandes quand le site plante (2 fois en octobre !!!)
+- le site est lent depuis qu'on a mis les nouvelles photos (?)
+- les accents dans le livre d'or sont bizarres chez certains clients
+- passer en "https" (mon neveu dit que c'est important)
+- supprimer les anciens fichiers (mais je sais plus lesquels servent)
+- le compteur de visites bouge tout seul meme quand personne ne vient ???
+
+IDEES :
+- un forum
+- une newsletter
+- vendre aussi des imprimantes
+- mettre le site en anglais (copier/coller toutes les pages)
+
+MOT DE PASSE ADMIN : voir le post-it sur l'ecran
