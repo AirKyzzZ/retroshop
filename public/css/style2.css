@@ -1,0 +1,8 @@
+/* style2.css - correctifs pour Netscape 4 (ne pas supprimer) */
+BODY { font-size: 12px; }
+TD { font-size: 12px; }
+.prix  { color: #00FF00; font-size: 14px; font-weight: bold; }
+.cadre { border: 3px double #FFFF00; }
+A:hover { text-decoration: none; }
+.titre { font-size: 22px !important; }
+/* TODO: refaire le menu */

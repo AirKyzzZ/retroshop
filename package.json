@@ -1,0 +1,11 @@
+{
+  "name": "megashop2000",
+  "version": "0.0.7",
+  "description": "boutique en ligne",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "jmichel",
+  "license": "ISC"
+}

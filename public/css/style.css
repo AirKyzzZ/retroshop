@@ -1,0 +1,132 @@
+/* ============================================
+   MEGASHOP 2000 - feuille de style
+   NE PAS TOUCHER !!! (sinon ca casse tout)
+   ============================================ */
+@import url("style2.css");
+
+BODY {
+  background-image: url(/img/bg.gif);
+  background-color: #000080;
+  font-family: "Comic Sans MS", Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #FFFFFF;
+  margin: 0px;
+  scrollbar-face-color: #FFCC00;
+  scrollbar-arrow-color: #FF0000;
+  scrollbar-track-color: #000066;
+  scrollbar-3dlight-color: #FFFF00;
+  scrollbar-darkshadow-color: #000000;
+  cursor: url(/img/curseur.cur), crosshair;
+}
+
+TD, TH, P, DIV, SPAN, LI {
+  font-family: "Comic Sans MS", Verdana, Arial;
+  font-size: 12px;
+  color: #FFFFFF;
+}
+
+A:link    { color: #FFFF00; text-decoration: underline; }
+A:visited { color: #FF9900; text-decoration: underline; }
+A:hover   { color: #FF0000; background-color: #FFFF00; text-decoration: none; cursor: hand; }
+A:active  { color: #00FF00; }
+
+IMG { border: 0px; behavior: url(/css/iepngfix.htc); }
+
+INPUT, TEXTAREA, SELECT {
+  font-family: "Courier New", Courier;
+  font-size: 11px;
+  color: #000000;
+  background-color: #FFFFCC;
+  border: 2px solid #FF0000;
+}
+
+HR { color: #FF0000; height: 3px; }
+
+H1 { font-size: 24px !important; color: #FF0000 !important; text-decoration: blink; }
+H2 { font-size: 18px; color: #FFFF00; }
+H3 { font-size: 14px; color: #00FF00; }
+
+/* ---- les titres ---- */
+.titre {
+  font-size: 24px !important;
+  color: #FF0000 !important;
+  font-weight: bold !important;
+  filter: progid:DXImageTransform.Microsoft.Shadow(color=#000000, direction=135, strength=4);
+}
+.titre2 { font-size: 20px; color: #FF0000; font-weight: bold; filter: shadow(color=#000000, direction=135); }
+.titre3 { font-size: 16px; color: #FFFF00; font-weight: bold; }
+.titre_page { font-size: 24px !important; color: #FF0000 !important; font-weight: bold !important; }
+
+/* ---- prix ---- */
+.prix  { color: #00FF00; font-size: 14px; font-weight: bold; }
+.prix2 { color: #00FF00; font-size: 14px; font-weight: bold; }
+.prix3 { color: #00FF00; font-size: 14px; font-weight: bold; }
+.prix_barre { color: #999999; text-decoration: line-through; }
+.promo { color: #FF0000 !important; font-size: 16px !important; font-weight: bold !important; background-color: #FFFF00; }
+
+/* ---- cadres (hack IE) ---- */
+.cadre {
+  border: 3px double #FFFF00;
+  padding: 5px;
+  background-color: #000066;
+  filter: alpha(opacity=90);
+  -moz-opacity: 0.9;
+  opacity: 0.9;
+  zoom: 1;
+}
+.cadre2 { border: 3px double #FFFF00; padding: 5px; background-color: #000066; filter: alpha(opacity=90); -moz-opacity: 0.9; zoom: 1; }
+.cadre3 { border: 3px double #FFFF00; padding: 5px; background-color: #000066; filter: alpha(opacity=90); -moz-opacity: 0.9; zoom: 1; }
+
+.clearfix { zoom: 1; }
+* html .clearfix { height: 1%; }
+*+html .clearfix { min-height: 1%; }
+.old_ie { _height: 20px; *display: inline; }
+
+/* ---- calques positionnes en absolu (Dreamweaver) ---- */
+#Layer1 { position: absolute; left: 12px; top: 140px; width: 150px; height: 400px; z-index: 1; }
+#Layer2 { position: absolute; left: 640px; top: 140px; width: 150px; height: 300px; z-index: 2; }
+#Layer3 { position: absolute; left: 300px; top: 20px; width: 200px; height: 50px; z-index: 3; visibility: hidden; }
+
+/* ---- tableaux ---- */
+.tab_produits { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
+.tab_produits TD { border: 1px solid #FFFF00; padding: 4px; }
+.tab_panier   { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
+.tab_panier TD { border: 1px solid #FFFF00; padding: 4px; }
+.tab_admin    { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
+.tab_admin TD { border: 1px solid #FFFF00; padding: 4px; }
+
+/* ---- boutons ---- */
+.bouton { background-color: #C0C0C0; border: 2px outset #FFFFFF; color: #000000; font-weight: bold; padding: 2px 10px; cursor: hand; }
+.bouton:hover { background-color: #FFFF00; }
+.bouton2 { background-color: #C0C0C0; border: 2px outset #FFFFFF; color: #000000; font-weight: bold; padding: 2px 10px; cursor: hand; }
+
+/* ---- texte ---- */
+.rouge  { color: #FF0000; }
+.vert   { color: #00FF00; }
+.jaune  { color: #FFFF00; }
+.bleu   { color: #0000FF; }
+.rose   { color: #FF00FF; }
+.petit  { font-size: 9px; }
+.moyen  { font-size: 12px; }
+.grand  { font-size: 18px; }
+.enorme { font-size: 36px; }
+.gras   { font-weight: bold; }
+.centre { text-align: center; }
+.gauche { text-align: left; }
+.droite { text-align: right; }
+
+/* ---- ancien menu en liste (plus utilise depuis la version 2) ---- */
+#menu { margin: 0; padding: 0; list-style: none; }
+#menu LI { float: left; margin-right: 4px; }
+#menu LI A { display: block; padding: 4px 10px; background: #FFCC00; color: #000; border: 2px outset #FFF; }
+#menu LI A:hover { background: #FF0000; color: #FFF; }
+#menu_gauche { margin: 0; padding: 0; list-style: none; }
+#menu_gauche LI { margin-bottom: 4px; }
+#menu_gauche LI A { display: block; padding: 4px 10px; background: #FFCC00; color: #000; border: 2px outset #FFF; }
+
+/* ---- impression ---- */
+@media print {
+  BODY { background-image: none; background-color: #FFFFFF; color: #000000; }
+  A { color: #000000; }
+  .noprint { display: none; }
+}
