@@ -13,7 +13,7 @@ var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var FRAIS_PORT = 4.5;
 var SEUIL_GRATUIT = 50;
-var ADMIN_PASS = "test";
+var ADMIN_PASS = "admin123";
 var EURO_EN_FRANCS = 6.55957;
 var nb_visites = 0;
 
