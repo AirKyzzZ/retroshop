@@ -8,7 +8,7 @@ var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
 
-var PORT = 80;
+var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var FRAIS_PORT = 4.5;
