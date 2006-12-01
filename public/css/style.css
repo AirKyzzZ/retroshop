@@ -130,3 +130,6 @@ H3 { font-size: 14px; color: #00FF00; }
   A { color: #000000; }
   .noprint { display: none; }
 }
+
+/* noel 2006 */
+.noel { color: #FF0000; font-size: 20px; font-weight: bold; }
