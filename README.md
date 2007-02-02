@@ -20,3 +20,5 @@ Le site est optimise pour Internet Explorer 6 en 800x600.
 Sauvegardes : copier le dossier data/ de temps en temps (clef USB).
 
 (voir aussi OLD/NOTES.txt)
+
+Version 0.0.7 - FINALE
