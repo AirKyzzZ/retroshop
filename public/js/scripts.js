@@ -93,3 +93,5 @@ document.oncontextmenu = pasdeclicdroit;
 if (document.layers) {
   window.onresize = function () { location.reload(); };
 }
+
+// TODO: accents du livre d or (normalement corriges)
