@@ -186,7 +186,7 @@ var server = http.createServer(function (req, res) {
   var q = u.query;
 
   nb_visites++;
-  fs.writeFileSync('data/compteur.txt', nb_visites);
+  fs.writeFileSync('data/compteur.txt', '' + nb_visites);
   console.log(new Date() + ' ' + req.method + ' ' + req.url);
   // console.log('DEBUG cookies = ' + req.headers.cookie);
 
