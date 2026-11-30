@@ -1,0 +1,157 @@
+// Tests de caracterisation : ils figent le comportement ACTUEL des pages GET.
+// Les tests "current behaviour: ..." decrivent un bug connu ; le ticket de
+// correction correspondant doit les inverser.
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { startServer, stopServer } from './helpers/server.js';
+
+let server;
+
+beforeAll(async () => {
+  server = await startServer();
+});
+afterAll(() => stopServer(server));
+
+async function page(chemin, options) {
+  const res = await fetch(server.url + chemin, options);
+  const octets = Buffer.from(await res.arrayBuffer());
+  return {
+    status: res.status,
+    type: res.headers.get('content-type'),
+    html: octets.toString('latin1'),
+    octets,
+  };
+}
+
+// identifiants des fiches liees, dans l'ordre d'affichage (le lien du nom produit)
+function ordreProduits(html) {
+  return [...html.matchAll(/<B><A HREF="\/\?page=produit&id=(\d+)">/g)].map((m) => Number(m[1]));
+}
+
+describe('pages ?page=', () => {
+  it.each([
+    ['/', 'Bienvenue sur MEGASHOP 2000'],
+    ['/index.html', 'Bienvenue sur MEGASHOP 2000'],
+    ['/?page=accueil', 'Cle USB 128 Mo'],
+    ['/?page=catalogue', 'Haut-parleurs 2.1 Bass Boost'],
+    ['/?page=produit&id=1', 'Cle USB 128 Mo'],
+    ['/?page=panier', 'Votre panier est vide'],
+    ['/?page=commande', 'Valider la commande'],
+    ['/?page=recherche', 'NAME=mot'],
+    ['/?page=livredor', 'Gaston59'],
+    ['/?page=contact', '12 rue des Lilas'],
+    ['/?page=mentions', 'RCS Lille'],
+    ['/?page=admin', 'Mot de passe'],
+  ])('%s repond en HTML', async (chemin, contenu) => {
+    const r = await page(chemin);
+    expect(r.status).toBe(200);
+    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.html).toContain(contenu);
+  });
+});
+
+describe('accueil', () => {
+  it('affiche les trois premiers produits avec leur prix TTC', async () => {
+    const { html } = await page('/?page=accueil');
+    expect(html).toContain('Cle USB 128 Mo');
+    expect(html).toContain('Souris optique 3 boutons PS/2');
+    expect(html).toContain('Tapis de souris Dragon');
+    expect(html).toContain('8.2524 &euro; TTC');
+  });
+
+  it('current behaviour: prix TTC non arrondis', async () => {
+    const { html } = await page('/?page=accueil');
+    expect(html).toContain('29.780399999999997 &euro; TTC');
+  });
+});
+
+describe('catalogue', () => {
+  it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros et en francs', async () => {
+    const { html } = await page('/?page=catalogue');
+    expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(html).toContain('106.444 &euro;');
+    expect(html).toMatch(/\(698\.\d+ F\)/);
+  });
+
+  it('current behaviour: tri=prix trie par ordre alphabetique et non numerique', async () => {
+    const { html } = await page('/?page=catalogue&tri=prix');
+    // "17.90" < "19.9" < "2.5" < "24.9" < ... < "89.00" < "9.9"
+    expect(ordreProduits(html)).toEqual([5, 8, 3, 1, 6, 10, 4, 2, 7, 9]);
+  });
+
+  it.each([
+    ['stockage', [1]],
+    ['peripheriques', [2, 3, 6, 7, 9, 10]],
+    ['reseau', [8]],
+    ['consommables', [4, 5]],
+    ['inconnue', []],
+  ])('cat=%s filtre les produits', async (cat, ids) => {
+    const { status, html } = await page('/?page=catalogue&cat=' + cat);
+    expect(status).toBe(200);
+    expect(ordreProduits(html)).toEqual(ids);
+  });
+
+  it('combine le tri et le filtre', async () => {
+    const { html } = await page('/?page=catalogue&tri=prix&cat=consommables');
+    expect(ordreProduits(html)).toEqual([5, 4]);
+  });
+});
+
+describe('fiche produit', () => {
+  it('affiche le nom, le prix, les francs et le stock', async () => {
+    const { html } = await page('/?page=produit&id=7');
+    expect(html).toContain('Ecran CRT 17 pouces');
+    expect(html).toContain('106.444 &euro; TTC');
+    expect(html).toMatch(/soit 698\.\d+ F/);
+    expect(html).toContain('(5 disponibles)');
+  });
+
+  it('signale un produit inconnu', async () => {
+    const { status, html } = await page('/?page=produit&id=999');
+    expect(status).toBe(200);
+    expect(html).toContain('Produit inconnu');
+  });
+});
+
+describe('recherche', () => {
+  it('trouve un produit par son nom', async () => {
+    const { html } = await page('/?page=recherche&mot=Modem');
+    expect(html).toContain('Modem 56K externe');
+    expect(ordreProduits(html)).toEqual([8]);
+  });
+
+  it('est sensible a la casse', async () => {
+    const { html } = await page('/?page=recherche&mot=modem');
+    expect(html).toContain('Aucun resultat.');
+  });
+
+  it('current behaviour: affiche le prix HT', async () => {
+    const { html } = await page('/?page=recherche&mot=Modem');
+    expect(html).toContain('<B>19.9 &euro;</B>');
+  });
+});
+
+describe('fichiers statiques', () => {
+  it.each([
+    ['/css/style.css', 'text/css'],
+    ['/js/scripts.js', 'text/javascript'],
+    ['/img/new.gif', 'image/gif'],
+    ['/img/produits/p1.jpg', 'image/jpeg'],
+    ['/img/banniere.png', 'image/png'],
+  ])('%s est servi avec le type %s', async (chemin, type) => {
+    const r = await page(chemin);
+    expect(r.status).toBe(200);
+    expect(r.type).toBe(type);
+    expect(r.octets.length).toBeGreaterThan(0);
+  });
+});
+
+describe('pages introuvables', () => {
+  it.each(['/?page=nexistepas', '/nexistepas', '/img/absent.gif'])(
+    'current behaviour: %s repond 200 au lieu de 404',
+    async (chemin) => {
+      const r = await page(chemin);
+      expect(r.status).toBe(200);
+      expect(r.html).toContain('Erreur 404 - Page introuvable');
+    },
+  );
+});
