@@ -1,6 +1,8 @@
 MEGASHOP 2000
 =============
 
+![tests](https://github.com/AirKyzzZ/retroshop/actions/workflows/test.yml/badge.svg)
+
 Boutique en ligne d'informatique (materiel pas cher).
 
 Pour lancer le site :
