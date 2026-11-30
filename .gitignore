@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+# secrets locaux (seul le modele est versionne)
+.env
+.env.*
+!.env.example
