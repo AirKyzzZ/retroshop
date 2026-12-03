@@ -45,11 +45,9 @@ L'IA propose, l'humain valide.
 
 ## Choix des outils IA
 
-À compléter par le groupe avant la fusion.
-
 | Critère | Principal : Claude Code | Secours gratuit : Antigravity CLI (`agy`) |
 |---|---|---|
 | Coût | Abonnement Claude Ultra | Plan étudiant, avec de bonnes limites |
-| Données | À compléter | À compléter |
+| Données | Aucun secret ni donnée personnelle, uniquement le code et les données fictives du dépôt | Même règle |
 | Intégration | S'intègre très bien avec les meilleurs modèles d'Anthropic | CLI utilisable dans le terminal |
 | Fiabilité | Le meilleur harnais, selon nous, pour travailler en autonomie | Accès à de bons modèles |
