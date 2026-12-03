@@ -103,9 +103,10 @@ describe('administration', () => {
     expect(server.logs.stdout).toContain('pass=admin123');
   });
 
-  it('current behaviour: le nom du client est affiche sans echappement', async () => {
+  it('les champs des commandes sont echappes dans l\'admin (#17)', async () => {
     const { html } = await page('/?page=admin&pass=admin123');
-    expect(html).toContain('<b>DUPONT</b> Christophe');
+    expect(html).not.toContain('<b>DUPONT</b>');
+    expect(html).toContain('&lt;b&gt;DUPONT&lt;/b&gt; Christophe');
   });
 
   it('action stock : remplace le stock par la valeur saisie (stockee en texte)', async () => {
