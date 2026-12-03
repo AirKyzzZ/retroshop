@@ -5,13 +5,18 @@
 // ==========================================================
 var http = require('http');
 var fs = require('fs');
+var crypto = require('crypto');
 
 var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var FRAIS_PORT = 5.9;
 var SEUIL_GRATUIT = 50;
-var ADMIN_PASS = "admin123";
+// sans mot de passe dans l'environnement, l'administration est desactivee
+var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
+var ESSAIS_MAX = 5;                    // echecs admin toleres par adresse IP
+var DUREE_BLOCAGE = 15 * 60 * 1000;    // puis attente de 15 minutes
+var echecsAdmin = new Map();
 var EURO_EN_FRANCS = 6.55957;
 var nb_visites = 0;
 
@@ -120,6 +125,33 @@ function panierEnCookie(panier) {
   return 'panier=' + encodeURIComponent(s) + '; path=/';
 }
 
+// comparaison en temps constant : on compare des empreintes de meme longueur
+function motDePasseValide(saisie) {
+  if (!ADMIN_PASS || typeof saisie != 'string') { return false; }
+  var a = crypto.createHash('sha256').update(saisie).digest();
+  var b = crypto.createHash('sha256').update(ADMIN_PASS).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+// secondes d'attente restantes pour cette adresse (0 si elle peut essayer)
+function attenteAdmin(ip) {
+  var e = echecsAdmin.get(ip);
+  if (!e || e.nb < ESSAIS_MAX) { return 0; }
+  var reste = e.dernier + DUREE_BLOCAGE - Date.now();
+  if (reste <= 0) {
+    echecsAdmin.delete(ip);
+    return 0;
+  }
+  return Math.ceil(reste / 1000);
+}
+
+function noterEchecAdmin(ip) {
+  var e = echecsAdmin.get(ip) || { nb: 0 };
+  e.nb++;
+  e.dernier = Date.now();
+  echecsAdmin.set(ip, e);
+}
+
 function envoyer(res, html, entetes, statut) {
   var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
   if (entetes) {
@@ -212,8 +244,8 @@ var server = http.createServer(function (req, res) {
 
   nb_visites++;
   fs.writeFileSync('data/compteur.txt', '' + nb_visites);
-  console.log(new Date() + ' ' + req.method + ' ' + req.url);
-  // console.log('DEBUG cookies = ' + req.headers.cookie);
+  // pas de query string dans les logs : elle peut contenir des donnees sensibles
+  console.log(new Date() + ' ' + req.method + ' ' + pathname + (q.page ? ' page=' + encodeURIComponent(q.page) : ''));
 
   // ---- fichiers statiques (css, js, images...) ----
   if (pathname != '/' && pathname != '/index.html') {
@@ -318,7 +350,6 @@ var server = http.createServer(function (req, res) {
       if (trouve == 0) {
         panier.push({ id: q.id, qte: q.qte, prix: ttc(p.prix) });
       }
-      console.log('DEBUG panier = ' + JSON.stringify(panier));
       rediriger(res, '/?page=panier', panierEnCookie(panier));
 
     // =================== SUPPRIMER UNE LIGNE =================
@@ -502,9 +533,23 @@ var server = http.createServer(function (req, res) {
     // ======================= ADMIN ===========================
     } else if (page == 'admin') {
       var h = haut('Administration');
-      if (q.pass != ADMIN_PASS) {
-        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=text NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
+      if (!ADMIN_PASS) {
+        h = h + '<FONT SIZE=2>Administration desactivee : la variable ADMIN_PASSWORD n\'est pas definie.</FONT>\n';
+        envoyer(res, h + bas(), null, 503);
+        return;
+      }
+      var ip = req.socket.remoteAddress;
+      var attente = attenteAdmin(ip);
+      if (attente > 0) {
+        h = h + '<FONT SIZE=2>Trop de tentatives. Reessayez plus tard.</FONT>\n';
+        envoyer(res, h + bas(), { 'Retry-After': String(attente) }, 429);
+        return;
+      }
+      if (!motDePasseValide(q.pass)) {
+        if (q.pass !== undefined) { noterEchecAdmin(ip); }
+        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=password NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
       } else {
+        echecsAdmin.delete(ip);
         var cmds = lireCommandes();
         var produits = lireProduits();
         if (q.action == 'supprimer') {
@@ -522,13 +567,13 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cmds.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + cmds[i].id + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].date + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].nom + ' (' + cmds[i].email + ')</FONT></TD><TD><FONT SIZE=1>' + cmds[i].total + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].statut + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + cmds[i].id + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + cmds[i].id + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].date + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].nom + ' (' + cmds[i].email + ')</FONT></TD><TD><FONT SIZE=1>' + cmds[i].total + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].statut + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + encodeURIComponent(q.pass) + '&action=supprimer&id=' + cmds[i].id + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + '<FONT SIZE=3><B>Stock</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
         for (var i = 0; i < produits.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + produits[i].nom + '</FONT></TD><TD><FONT SIZE=1>' + produits[i].stock + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE=' + q.pass + '><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + produits[i].nom + '</FONT></TD><TD><FONT SIZE=1>' + produits[i].stock + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE="' + q.pass.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
         }
         h = h + '</TABLE>\n';
       }
