@@ -156,13 +156,27 @@ function lirePanier(req) {
   return panier;
 }
 
+// cookie illisible par JavaScript (HttpOnly) et non envoye par les requetes
+// venant d'autres sites, sauf navigation simple (SameSite=Lax)
+function cookie(nom, valeur) {
+  return nom + '=' + valeur + '; Path=/; HttpOnly; SameSite=Lax';
+}
+
+// en-tetes ajoutes a toutes les reponses
+var ENTETES_SECURITE = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'same-origin',
+  'Content-Security-Policy': "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+};
+
 function panierEnCookie(panier) {
   var s = '';
   for (var i = 0; i < panier.length; i++) {
     if (i > 0) { s = s + '|'; }
     s = s + panier[i].id + ':' + panier[i].qte + ':' + panier[i].prix;
   }
-  return 'panier=' + escape(s) + '; path=/';
+  return cookie('panier', escape(s));
 }
 
 // envoie une page HTML et compte une visite
@@ -333,6 +347,7 @@ function pageLivreDor(valeurs, erreurs) {
 //  LE SERVEUR
 // ----------------------------------------------------------
 var server = http.createServer(function (req, res) {
+  for (var nom in ENTETES_SECURITE) { res.setHeader(nom, ENTETES_SECURITE[nom]); }
   var u = url.parse(req.url, true);
   var pathname = u.pathname;
   var q = u.query;
@@ -494,7 +509,7 @@ var server = http.createServer(function (req, res) {
       } else {
         // code invalide : on dit rien
       }
-      rediriger(res, '/?page=panier', 'remise=' + remise + '; path=/');
+      rediriger(res, '/?page=panier', cookie('remise', remise));
 
     // ===================== COMMANDE ==========================
     } else if (page == 'commande') {
@@ -552,7 +567,7 @@ var server = http.createServer(function (req, res) {
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         // Post/Redirect/Get : recharger la confirmation ne renvoie pas le formulaire
         var jeton = nouveauJeton(confirmations, { id: cmd.id, nom: cmd.nom, date: cmd.date, total: cmd.total });
-        rediriger(res, '/?page=confirmation', ['panier=; path=/', 'remise=0; path=/', 'confirmation=' + jeton + '; path=/'], 303);
+        rediriger(res, '/?page=confirmation', [cookie('panier', ''), cookie('remise', 0), cookie('confirmation', jeton)], 303);
       });
 
     // ================= CONFIRMATION COMMANDE =================
