@@ -71,7 +71,7 @@ Rejouer les reproductions : `node scripts/repro-audit.js` (chaque cas tourne sur
 copie neuve du site). Le cas #47 est ignoré avant Node 24 ; pour le rejouer :
 `npx -p node@24 node scripts/repro-audit.js`.
 
-**Statut de vérification :** les cas #13 à #24, #26 à #35, #37 à #43 et #47 ont été
+**Statut de vérification :** les cas #13 à #24, #26 à #35, #37 à #43, #47 et #86 ont été
 reproduits par ce script (rédigé avec une IA) le 2026-12-03. La
 relecture à la main par un membre de l'équipe reste à faire.
 
@@ -79,9 +79,9 @@ relecture à la main par un membre de l'équipe reste à faire.
 
 | Problème | Preuve | Reproduction | Issue |
 |---|---|---|---|
-| Mot de passe admin en dur, passé dans l'URL, écrit dans les logs, essais illimités | `server.js:16`, `:190`, `:481` | 20 essais faux acceptés ; `pass=admin123` visible dans la console | [#14](https://github.com/AirKyzzZ/retroshop/issues/14) |
+| Mot de passe admin en dur, passé dans l'URL, écrit dans les logs, essais illimités | `server.js:16`, `:190`, `:481` | 20 essais faux sans aucun blocage ; `pass=admin123` visible dans la console | [#14](https://github.com/AirKyzzZ/retroshop/issues/14) |
 
-### Haute (10)
+### Haute (11)
 
 | Problème | Preuve | Reproduction | Issue |
 |---|---|---|---|
@@ -90,6 +90,7 @@ relecture à la main par un membre de l'équipe reste à faire.
 | XSS stockée (livre d'or) | `server.js:445` | Message `<script>alert(1)</script>` restitué tel quel | [#16](https://github.com/AirKyzzZ/retroshop/issues/16) |
 | XSS via la commande (confirmation et admin) | `server.js:409`, `:500` | Nom `<script>…` restitué dans les deux pages | [#17](https://github.com/AirKyzzZ/retroshop/issues/17) |
 | XSS réfléchie (recherche) | `server.js:423` | `?page=recherche&mot=<script>…` | [#18](https://github.com/AirKyzzZ/retroshop/issues/18) |
+| XSS réfléchie par la quantité ajoutée au panier | `server.js:289`, `:294`, `:324` | `?page=ajout&id=3&qte=<script>alert(1)</script>` : le script ressort tel quel dans `?page=panier` | [#86](https://github.com/AirKyzzZ/retroshop/issues/86) |
 | Produit inexistant : le serveur s'arrête | `server.js:294` | `?page=ajout&id=999&qte=1` : `TypeError`, process arrêté | [#20](https://github.com/AirKyzzZ/retroshop/issues/20) |
 | Recherche : regex construite avec la saisie | `server.js:421` | `?page=recherche&mot=(` : `SyntaxError`, process arrêté | [#21](https://github.com/AirKyzzZ/retroshop/issues/21) |
 | Commandes perdues : crashs et écriture JSON non atomique | `server.js:35`, `:44`, `:458` | Constat dans le code ; les deux crashs ci-dessus tuent le process. Perte d'une écriture en cours non reproduite | [#36](https://github.com/AirKyzzZ/retroshop/issues/36) |
@@ -112,7 +113,7 @@ relecture à la main par un membre de l'équipe reste à faire.
 | Identifiants de commande dupliqués | `server.js:394` | Supprimer la commande 1 puis commander : ids `2,3,3` | [#37](https://github.com/AirKyzzZ/retroshop/issues/37) |
 | Accents cassés (UTF-8 / Latin-1) | `server.js:107-112`, `:372` | `nom=Ren%E9` stocké avec le caractère U+FFFD | [#38](https://github.com/AirKyzzZ/retroshop/issues/38) |
 | Port, taux et chemins en dur, relatifs au dossier courant | `server.js:11-17`, `:21`, `:30` | Constat dans le code (le README impose de lancer depuis le dossier) | [#45](https://github.com/AirKyzzZ/retroshop/issues/45) |
-| Photos et bannière surdimensionnées | `public/img/produits/*.jpg` (500 à 590 Ko), `banniere.png` (358 Ko) | Catalogue : 5884 Ko (voir « Avant ») | [#52](https://github.com/AirKyzzZ/retroshop/issues/52) |
+| Photos et bannière surdimensionnées | `public/img/produits/*.jpg` (491 à 573 Ko), `banniere.png` (350 Ko) | Catalogue : 5884 Ko (voir « Avant ») | [#52](https://github.com/AirKyzzZ/retroshop/issues/52) |
 | Pas de doctype ni de viewport, tableau fixe de 780 px | `server.js:125-140` | Lecture du HTML servi | [#53](https://github.com/AirKyzzZ/retroshop/issues/53) |
 | Mise en page par tableaux, inutilisable sur mobile | `server.js:140-176` | Largeur fixe `WIDTH=780` | [#55](https://github.com/AirKyzzZ/retroshop/issues/55) |
 | Accessibilité faible | `server.js:146-156` | Lighthouse accessibilité : 43 à 45 / 100 | [#56](https://github.com/AirKyzzZ/retroshop/issues/56) |

@@ -86,7 +86,7 @@ const CAS = [
     const r = await c.get('/?page=admin&pass=' + MDP);
     await pause(100);
     const ok = r.html.includes('Commandes') && c.logs.includes('pass=' + MDP) && statuts.every((s) => s === 200);
-    return [ok, '20 essais faux acceptes, mot de passe visible dans la console'];
+    return [ok, '20 essais faux sans blocage, mot de passe visible dans la console'];
   }],
   [15, 'actions admin en GET', async (c) => {
     const avant = c.json('commandes.json').length;
@@ -108,6 +108,13 @@ const CAS = [
   [18, 'XSS reflechie (recherche)', async (c) => {
     const r = await c.get('/?page=recherche&mot=' + encodeURIComponent('<script>alert(3)</script>'));
     return [r.html.includes('<script>alert(3)</script>'), 'parametre mot recopie sans echappement'];
+  }],
+  [86, 'XSS reflechie par la quantite du panier', async (c) => {
+    const s = '<script>alert(4)</script>';
+    const ajout = await c.get('/?page=ajout&id=3&qte=' + encodeURIComponent(s));
+    const cookie = ajout.headers.get('set-cookie').split(';')[0];
+    const r = await c.get('/?page=panier', { headers: { Cookie: cookie } });
+    return [r.html.includes(s), 'quantite recopiee sans echappement dans le panier'];
   }],
   [19, 'commande sans validation', async (c) => {
     const avant = c.json('commandes.json').length;
