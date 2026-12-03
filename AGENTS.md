@@ -35,7 +35,7 @@ L'IA propose, l'humain valide.
 
 ## Interdits
 
-- Pas de réécriture complète ni de modification de l'historique Git.
+- Pas de réécriture complète du site, ni de réécriture de l'historique de `main`.
 - Pas de commit qui casse le site.
 - Pas de nouvelle dépendance sans accord du groupe, justifiée dans `CARNET.md`.
 - Pas de secret ni de donnée personnelle dans un prompt ou dans le dépôt.
