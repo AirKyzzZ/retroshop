@@ -11,8 +11,14 @@ Pour lancer le site :
 
 puis aller sur http://localhost:8080
 
-ATTENTION : il faut lancer la commande DEPUIS le dossier du site, sinon il
-ne trouve pas les fichiers data/ et ca plante.
+La commande peut etre lancee depuis n'importe quel dossier. Variables
+d'environnement facultatives :
+
+- `PORT` : port d'ecoute (defaut 8080)
+- `DATA_DIR` : dossier des donnees (defaut `data/` du site)
+
+Les autres reglages (TVA, frais de port, codes promo...) sont dans
+`lib/config.js`.
 
 Pages : accueil, catalogue, panier, commande, livre d'or, contact, recherche.
 Administration : voir avec Jean-Michel.
