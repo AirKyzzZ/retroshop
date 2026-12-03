@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -17,8 +18,9 @@ function get(chemin, cookie = '') {
 // une saisie complete et valide (#19) : seul le panier change d'un test a l'autre
 const COMMANDE = 'nom=Client&email=client%40test.fr&adresse=1+rue+des+Lilas&cp=59000&ville=Lille';
 
-function valider(cookie) {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: COMMANDE });
+async function valider(cookie) {
+  const jeton = await jetonCommande(server.url);
+  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: COMMANDE + '&jeton=' + jeton });
 }
 
 function fichier(nom) {
@@ -76,7 +78,7 @@ describe('filet global', () => {
   it.each(['valider', 'livredor_ajout'])('une exception pendant le POST %s repond 500', async (page) => {
     fs.writeFileSync(fichier('commandes.json'), '{');
     fs.writeFileSync(fichier('livredor.json'), '{');
-    const corps = page == 'valider' ? COMMANDE : 'nom=a&message=b';
+    const corps = page == 'valider' ? COMMANDE + '&jeton=' + (await jetonCommande(server.url)) : 'nom=a&message=b';
     // panier non vide (#35) : la commande va jusqu'a la lecture de commandes.json
     const res = await fetch(server.url + '/?page=' + page, { method: 'POST', headers: { cookie: 'panier=3:1' }, body: corps });
     expect(res.status).toBe(500);

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 import { actionAdmin, connexionAdmin } from './helpers/admin.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -23,7 +24,7 @@ async function commander(champs) {
       'Content-Type': 'application/x-www-form-urlencoded',
       Cookie: 'panier=1:1:29.7804',
     },
-    body: new URLSearchParams(champs).toString(),
+    body: new URLSearchParams({ ...champs, jeton: await jetonCommande(server.url) }).toString(),
   });
   if (res.status === 303) {
     // Post/Redirect/Get (#35) : la confirmation est sur la page suivante

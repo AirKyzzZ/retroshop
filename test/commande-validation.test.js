@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -19,7 +20,7 @@ async function commander(champs) {
     method: 'POST',
     redirect: 'manual',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
-    body: new URLSearchParams(champs).toString(),
+    body: new URLSearchParams({ ...champs, jeton: await jetonCommande(server.url) }).toString(),
   });
   return { status: res.status, cookies: res.headers.getSetCookie(), html: Buffer.from(await res.arrayBuffer()).toString('latin1') };
 }
