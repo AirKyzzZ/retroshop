@@ -617,7 +617,8 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'contact') {
       var h = haut('Contact');
       h = h + '<FONT SIZE=2>MEGASHOP 2000<BR>12 rue des Lilas<BR>59000 LILLE<BR>Tel : 03 20 00 00 00 (de 9h a 12h)<BR>Email : <A HREF="mailto:jm@megashop2000.fr">jm@megashop2000.fr</A></FONT><BR><BR>\n';
-      h = h + '<FORM ACTION="/cgi-bin/formmail.pl" METHOD=POST><FONT SIZE=2>Votre email : </FONT><INPUT TYPE=text NAME=email SIZE=25><BR><TEXTAREA NAME=message COLS=40 ROWS=5></TEXTAREA><BR><INPUT TYPE=submit VALUE="Envoyer"></FORM>\n';
+      // l'ancien formulaire postait vers /cgi-bin/formmail.pl, qui n'a jamais existe (#41)
+      h = h + '<FONT SIZE=2>Pour nous ecrire, envoyez un e-mail a <A HREF="mailto:jm@megashop2000.fr">jm@megashop2000.fr</A>.</FONT>\n';
       h = h + bas();
       envoyer(res, h);
 
