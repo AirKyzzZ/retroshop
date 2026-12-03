@@ -2,6 +2,7 @@ name: tests
 
 on:
   push:
+    branches: [main]   # les branches de travail sont deja testees par leur PR
   pull_request:
 
 permissions:

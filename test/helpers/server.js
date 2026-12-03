@@ -1,5 +1,6 @@
-// Lance le vrai server.js sur une copie jetable du site (server.js, data/, public/),
-// pour que les tests ne touchent jamais aux donnees du depot.
+// Lance le vrai server.js sur une copie jetable du site (server.js, public/) avec
+// le jeu de donnees fixe de test/fixtures/data/ : les tests ne lisent ni ne modifient
+// le dossier data/ du depot.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import fs from 'node:fs';
@@ -40,8 +41,8 @@ export async function startServer({ env = {} } = {}) {
   }
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-test-'));
-  for (const nom of ['server.js', 'data', 'public']) {
-    fs.cpSync(path.join(ROOT, nom), path.join(dir, nom), { recursive: true });
+  for (const [source, nom] of [['server.js', 'server.js'], ['public', 'public'], ['test/fixtures/data', 'data']]) {
+    fs.cpSync(path.join(ROOT, source), path.join(dir, nom), { recursive: true });
   }
 
   const logs = { stdout: '', stderr: '' };
