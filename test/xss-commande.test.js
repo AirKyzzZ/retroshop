@@ -1,5 +1,7 @@
 // XSS via la commande (#17) : les champs saisis sont echappes a l'affichage,
 // sur la confirmation comme dans l'administration.
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 
@@ -51,6 +53,18 @@ describe('commande et XSS', () => {
     const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
     expect(html).not.toContain(CHARGE);
     expect(html).toContain('Jean &lt;script&gt;alert(1)&lt;/script&gt; (jean@test.fr)');
+  });
+
+  it('l\'admin echappe l\'e-mail d\'une commande enregistree avant la validation (#19)', async () => {
+    // une commande ancienne, ecrite avant que #19 refuse ces e-mails a l'entree
+    const fichier = path.join(server.dir, 'data', 'commandes.json');
+    const commandes = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+    commandes.push({ ...commandes[0], id: 99, nom: 'Ancien', email: 'x"><img src=x onerror=alert(2)>@test.fr' });
+    fs.writeFileSync(fichier, JSON.stringify(commandes));
+    const res = await fetch(server.url + '/?page=admin&pass=admin123');
+    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
+    expect(html).not.toContain('<img src=x');
+    expect(html).toContain('Ancien (x&quot;&gt;&lt;img src=x onerror=alert(2)&gt;@test.fr)');
   });
 
   it('l\'admin echappe un stock saisi', async () => {
