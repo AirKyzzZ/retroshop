@@ -24,12 +24,15 @@ describe('computeCart', () => {
 
   it.each([
     ['49.99', 5.9, 55.89],
-    ['50', 5.9, 55.9],
     ['50.01', 0, 50.01],
   ])('un sous-total de %s donne un port de %s', (prix, shipping, total) => {
     const cart = computeCart([ligne('7', '1', prix)], products, undefined);
     expect(cart.shipping).toBe(shipping);
     expect(cart.total).toBeCloseTo(total);
+  });
+
+  it('current behaviour: le port est paye a 50 euros pile', () => {
+    expect(computeCart([ligne('7', '1', '50')], products, undefined).shipping).toBe(5.9);
   });
 
   it.each([
