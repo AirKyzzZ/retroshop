@@ -114,6 +114,8 @@ describe('contraste AA (4,5:1) des couleurs de texte utilisees', () => {
     ['bandeau et promo : blanc sur rouge', '#ffffff', FONDS.promo],
     ['bandeau et promo : jaune sur rouge', '#ffff00', FONDS.promo],
     ['lien survole', '#990000', '#ffff00'],
+    ['lien sur la promo', '#ffff00', FONDS.promo],
+    ['lien visite sur la promo', () => css.match(/\.promo A:visited \{\s*color: (#[0-9a-f]{6})/i)[1], FONDS.promo],
   ])('%s', (_, texte, fond) => {
     expect(contraste(typeof texte === 'function' ? texte() : texte, fond)).toBeGreaterThanOrEqual(4.5);
   });
@@ -122,6 +124,12 @@ describe('contraste AA (4,5:1) des couleurs de texte utilisees', () => {
     const texte = await html('accueil');
     expect(texte).not.toMatch(/BGCOLOR=#FF0000/i);
     expect(texte).toMatch(/BGCOLOR=#B00000/);
+  });
+
+  it("l'encadre promo du jour porte la classe qui eclaircit ses liens visites", async () => {
+    expect(await html('accueil')).toMatch(
+      /<TABLE [^>]*CLASS="promo"[^>]*BGCOLOR=#B00000|<TABLE [^>]*BGCOLOR=#B00000[^>]*CLASS="promo"/,
+    );
   });
 
   it('le survol des liens utilise le rouge fonce', () => {
