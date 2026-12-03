@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { SEUIL_GRATUIT } from '../lib/cart.js';
 import { startServer, stopServer } from './helpers/server.js';
 
 let server;
@@ -107,8 +108,15 @@ describe('frais de port et remise', () => {
     expect(totalAffiche(await panierHtml('panier=' + ligne))).toBeCloseTo(total);
   });
 
-  it('current behaviour: le seuil de gratuite est teste avant la remise', async () => {
-    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBeCloseTo(46.06992);
+  it('le seuil de gratuite est teste apres la remise', async () => {
+    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBeCloseTo(51.96992);
+  });
+
+  it('les messages annoncent le meme seuil que le calcul', async () => {
+    const html = await (await get('/?page=accueil')).text();
+    expect(html).toContain('Livraison GRATUITE des ' + SEUIL_GRATUIT + ' euros');
+    const js = await (await get('/js/scripts.js')).text();
+    expect(js).not.toMatch(/livraison gratuite/i);
   });
 
   it('la remise ne porte pas sur les frais de port', async () => {

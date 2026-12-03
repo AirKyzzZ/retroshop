@@ -77,12 +77,30 @@ describe('computeCart', () => {
 });
 
 describe('shippingFor', () => {
-  it.each([[0, 5.9], [49.99, 5.9], [50.01, 0]])('un sous-total de %s donne un port de %s', (subtotal, port) => {
-    expect(shippingFor(subtotal)).toBe(port);
+  it.each([
+    [0, 5.9],
+    [49.99, 5.9],
+    [50, 0],
+    [49.99999999999999, 0],
+    [50.01, 0],
+  ])('un montant de %s donne un port de %s', (montant, port) => {
+    expect(shippingFor(montant)).toBe(port);
+  });
+});
+
+describe('seuil de livraison apres remise', () => {
+  const cher = [{ id: 1, prix: String(52 / 1.196) }];
+
+  it('un panier au-dessus du seuil paie le port si la remise le fait passer dessous', () => {
+    const cart = computeCart([ligne('1', '1')], cher, 'NOEL10');
+    expect(cart.subtotal).toBeCloseTo(52);
+    expect(cart.shipping).toBe(5.9);
+    expect(cart.total).toBeCloseTo(52.7);
   });
 
-  it('current behaviour: le port est paye a 50 euros pile', () => {
-    expect(shippingFor(50)).toBe(5.9);
+  it('le port reste gratuit si le montant remise atteint le seuil', () => {
+    const cart = computeCart([ligne('1', '1')], [{ id: 1, prix: String(60 / 1.196) }], 'NOEL10');
+    expect(cart.shipping).toBe(0);
   });
 });
 
