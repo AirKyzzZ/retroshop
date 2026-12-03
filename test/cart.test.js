@@ -18,8 +18,10 @@ describe('computeCart', () => {
     expect(cart.subtotal).toBe(25);
   });
 
-  it('un produit inconnu donne product null', () => {
-    expect(computeCart([ligne('999', '1', '5')], products, undefined).lines[0].product).toBeNull();
+  it('ignore les lignes dont le produit est inconnu', () => {
+    const cart = computeCart([ligne('999', '1', '5'), ligne('3', '1', '10')], products, undefined);
+    expect(cart.lines.map((l) => l.id)).toEqual(['3']);
+    expect(cart.subtotal).toBe(10);
   });
 
   it.each([
