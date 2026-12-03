@@ -29,6 +29,13 @@ describe('mise en page sans tableaux de presentation', () => {
     expect(page).toContain('CLASS="lien-commander">Commander</A>');
   });
 
+  it('une recherche sans resultat n\'ouvre pas de liste vide', async () => {
+    const page = await html('/?page=recherche&mot=zzzz');
+    expect(page).toContain('Aucun resultat.');
+    expect(page).not.toContain('liste-produits');
+    expect(await html('/?page=recherche&mot=Modem')).toContain('<UL CLASS="liste-produits">');
+  });
+
   it('la navigation est en texte et non en boutons image', async () => {
     const page = await html('/');
     const nav = page.slice(page.indexOf('<NAV'), page.indexOf('</NAV>'));
@@ -41,7 +48,8 @@ describe('mise en page sans tableaux de presentation', () => {
 
   it('la feuille de style adapte la page aux petits ecrans', async () => {
     const css = await html('/css/style.css');
-    expect(css).toContain('@media (max-width: 600px)');
+    expect(css).toContain('@media (max-width: 780px)');
+    expect(css).toContain('.lien-commander:hover');
     expect(css).toMatch(/display: grid/);
   });
 });
