@@ -65,11 +65,11 @@ describe('accueil', () => {
 });
 
 describe('catalogue', () => {
-  it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros et en francs', async () => {
+  it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros seulement (#58)', async () => {
     const { html } = await page('/?page=catalogue');
     expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(html).toContain('106.444 &euro;');
-    expect(html).toMatch(/\(698\.\d+ F\)/);
+    expect(html).not.toMatch(/\(698\.\d+ F\)/);
   });
 
   it('tri=prix trie par prix numerique croissant', async () => {
@@ -96,11 +96,11 @@ describe('catalogue', () => {
 });
 
 describe('fiche produit', () => {
-  it('affiche le nom, le prix, les francs et le stock', async () => {
+  it('affiche le nom, le prix en euros et le stock, sans francs (#58)', async () => {
     const { html } = await page('/?page=produit&id=7');
     expect(html).toContain('Ecran CRT 17 pouces');
     expect(html).toContain('106.444 &euro; TTC');
-    expect(html).toMatch(/soit 698\.\d+ F/);
+    expect(html).not.toMatch(/soit 698\.\d+ F/);
     expect(html).toContain('(5 disponibles)');
   });
 
