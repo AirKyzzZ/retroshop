@@ -41,7 +41,7 @@ export async function startServer({ env = {} } = {}) {
   }
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-test-'));
-  for (const [source, nom] of [['server.js', 'server.js'], ['public', 'public'], ['test/fixtures/data', 'data']]) {
+  for (const [source, nom] of [['server.js', 'server.js'], ['lib', 'lib'], ['public', 'public'], ['test/fixtures/data', 'data']]) {
     fs.cpSync(path.join(ROOT, source), path.join(dir, nom), { recursive: true });
   }
 
