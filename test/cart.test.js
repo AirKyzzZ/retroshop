@@ -1,47 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import { computeCart } from '../lib/cart.js';
+import { computeCart, parseQuantity, shippingFor, ttc } from '../lib/cart.js';
 
 const products = [
   { id: 3, nom: 'Tapis', prix: '2.5' },
   { id: 7, nom: 'Ecran', prix: '89.00' },
 ];
 
-function ligne(id, qte, prix) {
-  return { id, qte, prix };
+function ligne(id, qte) {
+  return { id, qte };
 }
 
 describe('computeCart', () => {
-  it('calcule les sous-totaux et retrouve les produits', () => {
-    const cart = computeCart([ligne('3', '2', '10'), ligne('7', '1', '5')], products, undefined);
-    expect(cart.lines.map((l) => l.subtotal)).toEqual([20, 5]);
+  it('calcule les sous-totaux avec le prix du catalogue', () => {
+    const cart = computeCart([ligne('3', '2'), ligne('7', '1')], products, undefined);
+    expect(cart.lines.map((l) => l.subtotal)).toEqual([ttc('2.5') * 2, ttc('89.00')]);
     expect(cart.lines.map((l) => l.product)).toEqual(products);
-    expect(cart.subtotal).toBe(25);
+    expect(cart.subtotal).toBeCloseTo(112.424);
+  });
+
+  it('ignore un prix fourni par le client', () => {
+    const cart = computeCart([{ id: '7', qte: '1', prix: '0.01' }], products, undefined);
+    expect(cart.lines[0].prix).toBe(ttc('89.00'));
   });
 
   it('ignore les lignes dont le produit est inconnu', () => {
-    const cart = computeCart([ligne('999', '1', '5'), ligne('3', '1', '10')], products, undefined);
+    const cart = computeCart([ligne('999', '1'), ligne('3', '1')], products, undefined);
     expect(cart.lines.map((l) => l.id)).toEqual(['3']);
-    expect(cart.subtotal).toBe(10);
+  });
+
+  it('ignore les lignes dont la quantite est invalide', () => {
+    expect(computeCart([ligne('3', '-3'), ligne('7', '0')], products, undefined).lines).toEqual([]);
   });
 
   it.each([
-    ['49.99', 5.9, 55.89],
-    ['50', 5.9, 55.9],
-    ['50.01', 0, 50.01],
-  ])('un sous-total de %s donne un port de %s', (prix, shipping, total) => {
-    const cart = computeCart([ligne('7', '1', prix)], products, undefined);
-    expect(cart.shipping).toBe(shipping);
-    expect(cart.total).toBeCloseTo(total);
-  });
-
-  it.each([
-    [undefined, 0, 25.9],
-    ['', 0, 25.9],
-    ['0', 0, 25.9],
-    ['10', 10, 23.9],
-    ['15', 15, 22.9],
+    [undefined, 0, 11.88],
+    ['', 0, 11.88],
+    ['0', 0, 11.88],
+    ['10', 10, 11.282],
+    ['15', 15, 10.983],
   ])('une remise de %s donne %s %%', (promo, discount, total) => {
-    const cart = computeCart([ligne('7', '1', '20')], products, promo);
+    const cart = computeCart([ligne('3', '2')], products, promo);
     expect(cart.discount).toBe(discount);
     expect(cart.total).toBeCloseTo(total);
   });
@@ -53,14 +51,33 @@ describe('computeCart', () => {
   });
 
   it('current behaviour: les montants ne sont pas arrondis', () => {
-    const cart = computeCart([ligne('3', '3', '0.1')], products, undefined);
-    expect(cart.subtotal).toBe(0.30000000000000004);
+    expect(computeCart([ligne('3', '2')], products, undefined).subtotal).toBe(5.9799999999999995);
   });
 
   it('ne modifie pas ses arguments', () => {
-    const lines = [ligne('3', '2', '10')];
+    const lines = [ligne('3', '2')];
     const copie = structuredClone({ lines, products });
     computeCart(lines, products, '10');
     expect({ lines, products }).toEqual(copie);
+  });
+});
+
+describe('shippingFor', () => {
+  it.each([[0, 5.9], [49.99, 5.9], [50.01, 0]])('un sous-total de %s donne un port de %s', (subtotal, port) => {
+    expect(shippingFor(subtotal)).toBe(port);
+  });
+
+  it('current behaviour: le port est paye a 50 euros pile', () => {
+    expect(shippingFor(50)).toBe(5.9);
+  });
+});
+
+describe('parseQuantity', () => {
+  it.each([['1', 1], ['99', 99], [2, 2]])('%s est valide', (qte, n) => {
+    expect(parseQuantity(qte)).toBe(n);
+  });
+
+  it.each(['0', '100', '-3', '1.5', '1e1', ' 2', 'abc', '', undefined])('%s est invalide', (qte) => {
+    expect(parseQuantity(qte)).toBeNull();
   });
 });

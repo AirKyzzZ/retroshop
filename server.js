@@ -7,10 +7,12 @@ var http = require('http');
 var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
-var computeCart = require('./lib/cart').computeCart;
+var cartLib = require('./lib/cart');
+var computeCart = cartLib.computeCart;
+var parseQuantity = cartLib.parseQuantity;
+var ttc = cartLib.ttc;
 
 var PORT = 8080;
-var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var ADMIN_PASS = "admin123";
 var EURO_EN_FRANCS = 6.55957;
@@ -58,10 +60,6 @@ function getProduit(id) {
   return null;
 }
 
-function ttc(prix_ht) {
-  return prix_ht * (1 + TVA / 100);
-}
-
 function francs(euros) {
   return euros * EURO_EN_FRANCS;
 }
@@ -79,7 +77,7 @@ function lireCookies(req) {
   return c;
 }
 
-// le panier est stocke dans un cookie : id:qte:prix|id:qte:prix
+// le panier est stocke dans un cookie : id:qte|id:qte
 function lirePanier(req) {
   var c = lireCookies(req);
   var panier = [];
@@ -87,7 +85,7 @@ function lirePanier(req) {
     var lignes = c.panier.split('|');
     for (var i = 0; i < lignes.length; i++) {
       var l = lignes[i].split(':');
-      panier.push({ id: l[0], qte: l[1], prix: l[2] });
+      panier.push({ id: l[0], qte: l[1] });
     }
   }
   return panier;
@@ -97,7 +95,7 @@ function panierEnCookie(panier) {
   var s = '';
   for (var i = 0; i < panier.length; i++) {
     if (i > 0) { s = s + '|'; }
-    s = s + panier[i].id + ':' + panier[i].qte + ':' + panier[i].prix;
+    s = s + panier[i].id + ':' + panier[i].qte;
   }
   return 'panier=' + escape(s) + '; path=/';
 }
@@ -303,15 +301,21 @@ function traiter(req, res) {
         envoyer(res, h, null, 404);
         return;
       }
-      var trouve = 0;
+      var ligne = null;
       for (var i = 0; i < panier.length; i++) {
-        if (panier[i].id == q.id) {
-          panier[i].qte = panier[i].qte + q.qte;
-          trouve = 1;
-        }
+        if (panier[i].id == p.id) { ligne = panier[i]; }
       }
-      if (trouve == 0) {
-        panier.push({ id: q.id, qte: q.qte, prix: ttc(p.prix) });
+      if (ligne == null) {
+        ligne = { id: p.id, qte: '' };
+        panier.push(ligne);
+      }
+      ligne.qte = ligne.qte + q.qte;
+      if (parseQuantity(q.qte) == null || parseQuantity(ligne.qte) == null) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Quantite invalide : entre 1 et 99.</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 400);
+        return;
       }
       console.log('DEBUG panier = ' + JSON.stringify(panier));
       rediriger(res, '/?page=panier', panierEnCookie(panier));
