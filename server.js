@@ -57,10 +57,23 @@ function consommerJeton(table, jeton) {
   return valide;
 }
 
+// fichier absent, vide ou corrompu : on repart de 0
 try {
-  nb_visites = parseInt(fs.readFileSync('data/compteur.txt'));
+  nb_visites = parseInt(fs.readFileSync('data/compteur.txt', 'utf8'), 10);
 } catch (e) {
   nb_visites = 0;
+}
+if (!(nb_visites >= 0)) { nb_visites = 0; }
+
+// une visite = une page HTML envoyee (pas les images, CSS, JS ni les redirections)
+function compterVisite() {
+  nb_visites++;
+  try {
+    fs.writeFileSync('data/compteur.txt', '' + nb_visites);
+  } catch (e) {
+    // le compteur n'est pas vital : on garde la valeur en memoire et on sert la page
+    console.error('compteur de visites non enregistre : ' + e.message);
+  }
 }
 
 // ----------------------------------------------------------
@@ -149,7 +162,15 @@ function panierEnCookie(panier) {
   return 'panier=' + escape(s) + '; path=/';
 }
 
+// envoie une page HTML et compte une visite
 function envoyer(res, html, entetes, statut) {
+  // compte avant d'envoyer : le fichier est a jour quand le client recoit la page
+  compterVisite();
+  repondre(res, html, entetes, statut);
+}
+
+// envoie une page HTML sans compter de visite (page introuvable, fichier absent)
+function repondre(res, html, entetes, statut) {
   var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
@@ -162,7 +183,8 @@ function pageIntrouvable(res) {
   var h = haut('Erreur');
   h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
   h = h + bas();
-  envoyer(res, h, null, 404);
+  // une page introuvable (fichier absent, favicon) ne compte pas de visite (#34)
+  repondre(res, h, null, 404);
 }
 
 // lit le corps d'un POST ; au-dela de CORPS_MAX octets, repond 413 et
@@ -237,12 +259,13 @@ function haut(titre) {
 //  HTML : le bas de page
 // ----------------------------------------------------------
 function bas() {
+  // la page en cours sera comptee par envoyer() : le visiteur voit son propre numero
   var h = '';
   h = h + '</TD></TR></TABLE></TD>\n';
   // ---- colonne de droite ----
   h = h + '<TD WIDTH=170 VALIGN=top BGCOLOR=#000066 ALIGN=center><BR>\n';
   h = h + '<TABLE BORDER=3 BORDERCOLOR=#FFFF00 CELLPADDING=4 BGCOLOR=#FF0000 WIDTH=150><TR><TD ALIGN=center><FONT COLOR=#FFFFFF SIZE=2><B>PROMO DU JOUR</B></FONT><BR><IMG SRC="/img/new.gif" WIDTH=32 HEIGHT=16><BR><FONT COLOR=#FFFF00 SIZE=2>Modem 56K externe<BR>a saisir !!!</FONT><BR><A HREF="/?page=produit&id=8"><FONT SIZE=1>cliquez ici</FONT></A></TD></TR></TABLE><BR>\n';
-  h = h + '<FONT SIZE=2 COLOR=#00FF00>Vous etes le visiteur n&deg;<BR><B>' + nb_visites + '</B></FONT><BR><BR>\n';
+  h = h + '<FONT SIZE=2 COLOR=#00FF00>Vous etes le visiteur n&deg;<BR><B>' + (nb_visites + 1) + '</B></FONT><BR><BR>\n';
   h = h + '<SCRIPT LANGUAGE="JavaScript">document.write("<FONT SIZE=1>Nous sommes le " + dateDuJour() + "</FONT>");</SCRIPT><BR><BR>\n';
   h = h + '<A HREF="#" onClick="this.style.behavior=\'url(#default#homepage)\';this.setHomePage(\'http://www.megashop2000.fr\');return false;"><FONT SIZE=1>Definir comme page d\'accueil</FONT></A><BR>\n';
   h = h + '<A HREF="javascript:favoris()"><FONT SIZE=1>Ajouter aux favoris</FONT></A><BR><BR>\n';
@@ -311,8 +334,6 @@ var server = http.createServer(function (req, res) {
   var pathname = u.pathname;
   var q = u.query;
 
-  nb_visites++;
-  fs.writeFileSync('data/compteur.txt', '' + nb_visites);
   console.log(new Date() + ' ' + req.method + ' ' + req.url);
   // console.log('DEBUG cookies = ' + req.headers.cookie);
 

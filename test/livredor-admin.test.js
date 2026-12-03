@@ -161,13 +161,20 @@ describe('compteur de visites', () => {
     expect(html).toContain('Vous etes le visiteur n&deg;<BR><B>' + compteur() + '</B>');
   });
 
-  it('current behaviour: chaque requete compte, fichiers statiques compris', async () => {
+  it('une page avec ses fichiers statiques compte pour une visite (#34)', async () => {
     const avant = compteur();
     await page('/?page=contact');
     await page('/css/style.css');
+    await page('/js/scripts.js');
     await page('/img/bg.gif');
-    await page('/page-inexistante');
-    expect(compteur()).toBe(avant + 4);
+    await page('/img/banniere.png');
+    expect(compteur()).toBe(avant + 1);
+  });
+
+  it('une redirection ne compte pas (#34)', async () => {
+    const avant = compteur();
+    await page('/?page=code&code=NOEL10');
+    expect(compteur()).toBe(avant);
   });
 });
 
