@@ -372,8 +372,11 @@ var server = http.createServer(function (req, res) {
       h = h + '<FONT SIZE=2>Le site N&deg;1 de l\'informatique pas chere</FONT> <IMG SRC="/img/new.gif" WIDTH=32 HEIGHT=16></CENTER><BR>\n';
       h = h + '<FONT SIZE=2>Vous cherchez du materiel <B>PAS CHER</B> ? Vous etes au bon endroit !!! Plus de 10 produits en stock, livres chez vous en 48h (sauf week-end et jours feries). Paiement par cheque.</FONT><BR><BR>\n';
       h = h + '<CENTER><FONT COLOR=#FFFF00 SIZE=3><B>- Nos produits vedettes -</B></FONT></CENTER><BR>\n';
+      if (p.length == 0) {
+        h = h + '<CENTER><FONT SIZE=2>Aucun produit pour le moment, revenez bientot !</FONT></CENTER>\n';
+      }
       h = h + '<TABLE WIDTH=100% BORDER=0><TR>\n';
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 3 && i < p.length; i++) {
         h = h + '<TD ALIGN=center VALIGN=top WIDTH=33%><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=120 HEIGHT=90 BORDER=2></A><BR><FONT SIZE=2>' + p[i].nom + '</FONT><BR><FONT COLOR=#00FF00 SIZE=2><B>' + ttc(p[i].prix) + ' &euro; TTC</B></FONT></TD>\n';
       }
       h = h + '</TR></TABLE><BR>\n';
