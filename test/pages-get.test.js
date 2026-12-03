@@ -118,9 +118,9 @@ describe('recherche', () => {
     expect(ordreProduits(html)).toEqual([8]);
   });
 
-  it('est sensible a la casse', async () => {
+  it('est insensible a la casse (#21)', async () => {
     const { html } = await page('/?page=recherche&mot=modem');
-    expect(html).toContain('Aucun resultat.');
+    expect(ordreProduits(html)).toEqual([8]);
   });
 
   it('current behaviour: affiche le prix HT', async () => {
