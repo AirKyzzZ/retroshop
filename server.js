@@ -12,6 +12,7 @@ var computeCart = cartLib.computeCart;
 var discountFor = cartLib.discountFor;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
+var escapeHtml = require('./lib/html.js').escapeHtml;
 
 var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
@@ -256,9 +257,7 @@ function traiter(req, res) {
       var p = lireProduits();
       if (q.tri == 'prix') {
         p.sort(function (a, b) {
-          if (a.prix > b.prix) { return 1; }
-          if (a.prix < b.prix) { return -1; }
-          return 0;
+          return Number(a.prix) - Number(b.prix);
         });
       }
       var h = haut('Catalogue');
@@ -456,7 +455,7 @@ function traiter(req, res) {
       h = h + '<FONT SIZE=2>Laissez-nous un petit mot !</FONT><BR><BR>\n';
       h = h + '<FORM ACTION="/?page=livredor_ajout" METHOD=POST><FONT SIZE=2>Nom : </FONT><INPUT TYPE=text NAME=nom SIZE=20><BR><TEXTAREA NAME=message COLS=40 ROWS=4></TEXTAREA><BR><INPUT TYPE=submit VALUE="Envoyer"></FORM><BR>\n';
       for (var i = m.length - 1; i >= 0; i--) {
-        h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + m[i].nom + ' - ' + m[i].date + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + m[i].message + '</FONT></TD></TR></TABLE><BR>\n';
+        h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + escapeHtml(m[i].nom) + ' - ' + escapeHtml(m[i].date) + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + escapeHtml(m[i].message) + '</FONT></TD></TR></TABLE><BR>\n';
       }
       h = h + bas();
       envoyer(res, h);
