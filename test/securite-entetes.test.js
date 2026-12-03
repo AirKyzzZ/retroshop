@@ -1,6 +1,7 @@
 // Cookies HttpOnly + SameSite et en-tetes de securite (#24).
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -38,7 +39,7 @@ describe('cookies', () => {
     const res = await get('/?page=valider', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
-      body: new URLSearchParams({ nom: 'A', email: 'a@b.fr', adresse: '1 rue', cp: '59000', ville: 'Lille' }).toString(),
+      body: new URLSearchParams({ nom: 'A', email: 'a@b.fr', adresse: '1 rue', cp: '59000', ville: 'Lille', jeton: await jetonCommande(server.url) }).toString(),
     });
     expect(res.status).toBe(303);
     verifierCookies(res);
