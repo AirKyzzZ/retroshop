@@ -214,6 +214,11 @@ dézoomée) à 375 px sur les dix écrans vérifiés : accueil, catalogue, fiche
 commande, recherche, livre d'or, contact, connexion et tableau de bord admin. Aucun
 défilement horizontal, aucune erreur JavaScript.
 
+Les trois colonnes s'empilent à partir de 780 px, la largeur du site. Vérifié sur accueil,
+catalogue, fiche produit et panier à 375, 601, 640, 700, 780, 781, 800 et 1000 px : aucun
+défilement horizontal, aucun prix du catalogue coupé (colonne de texte du catalogue : 166 px au
+plus étroit).
+
 | Page | Avant (375 px) | Après (375 px) |
 |---|---|---|
 | accueil | ![accueil avant](docs/captures/accueil-avant.png) | ![accueil après](docs/captures/accueil-apres.png) |
