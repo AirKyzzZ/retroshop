@@ -50,6 +50,10 @@ function lireCommandes() {
   return JSON.parse(contenu);
 }
 
+function prochainId(cmds) {
+  return cmds.reduce(function (max, c) { return Math.max(max, Number(c.id) || 0); }, 0) + 1;
+}
+
 function ecrireCommandes(c) {
   fs.writeFileSync('data/commandes.json', JSON.stringify(c));
 }
@@ -429,7 +433,7 @@ function traiter(req, res) {
         ecrireProduits(produits);
         var d = new Date();
         var cmd = {
-          id: cmds.length + 1,
+          id: prochainId(cmds),
           date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
           nom: f.nom,
           email: f.email,
@@ -521,9 +525,7 @@ function traiter(req, res) {
         var cmds = lireCommandes();
         var produits = lireProduits();
         if (q.action == 'supprimer') {
-          for (var i = 0; i < cmds.length; i++) {
-            if (cmds[i].id == q.id) { cmds.splice(i, 1); }
-          }
+          cmds = cmds.filter(function (c) { return c.id != q.id; });
           ecrireCommandes(cmds);
         }
         if (q.action == 'stock') {
