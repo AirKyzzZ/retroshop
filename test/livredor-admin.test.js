@@ -119,7 +119,7 @@ describe('administration', () => {
     expect(html).not.toContain('NAME=pass SIZE=10');
     expect(html).toContain('Martine LEROY (martine.leroy@wanadoo.fr)');
     expect(html).toContain('Sophie BERNARD');
-    expect(html).toContain('<FONT SIZE=1>Cle USB 128 Mo</FONT></TD><TD><FONT SIZE=1>14</FONT>');
+    expect(html).toContain('<SPAN CLASS="petit">Cle USB 128 Mo</SPAN></TD><TD><SPAN CLASS="petit">14</SPAN>');
   });
 
   it('current behaviour: le mot de passe est recopie dans les liens et ecrit dans les logs', async () => {
@@ -165,7 +165,7 @@ describe('compteur de visites', () => {
     const avant = compteur();
     await page('/?page=contact');
     await page('/css/style.css');
-    await page('/js/scripts.js');
+    await page('/img/new.gif');
     await page('/img/bg.gif');
     await page('/img/banniere.png');
     expect(compteur()).toBe(avant + 1);
@@ -187,7 +187,7 @@ describe('dates (#31)', () => {
 
   it("les anciennes dates des commandes sont affichees en JJ/MM/AAAA dans l'admin", async () => {
     const { html } = await page('/?page=admin&pass=admin123');
-    expect(html).toContain('<FONT SIZE=1>15/10/2004</FONT>');
+    expect(html).toContain('<SPAN CLASS="petit">15/10/2004</SPAN>');
     expect(html).not.toContain('15/9/104');
   });
 
