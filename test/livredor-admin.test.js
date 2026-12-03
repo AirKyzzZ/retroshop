@@ -58,10 +58,29 @@ describe('livre d\'or', () => {
     expect(html.indexOf('Testeur')).toBeLessThan(html.indexOf('Mme Lefebvre'));
   });
 
-  it('current behaviour: un message vide est accepte', async () => {
-    const r = await poster('/?page=livredor_ajout', { nom: '', message: '' });
-    expect(r.status).toBe(302);
-    expect(lireDonnees('livredor.json').at(-1)).toMatchObject({ nom: '', message: '' });
+  it.each([
+    [{ nom: '', message: '' }, 'Nom : champ obligatoire'],
+    [{ nom: 'Paul', message: '   ' }, 'Message : champ obligatoire'],
+    [{ nom: 'x'.repeat(51), message: 'Bonjour' }, 'Nom : 50 caracteres maximum'],
+    [{ nom: 'Paul', message: 'x'.repeat(1001) }, 'Message : 1000 caracteres maximum'],
+  ])('message invalide refuse avec une erreur (#42) : %o', async (champs, erreur) => {
+    const avant = lireDonnees('livredor.json').length;
+    const r = await poster('/?page=livredor_ajout', champs);
+    expect(r.status).toBe(400);
+    expect(r.html).toContain(erreur);
+    expect(lireDonnees('livredor.json')).toHaveLength(avant);
+  });
+
+  it('la saisie refusee est conservee dans le formulaire (#42)', async () => {
+    const r = await poster('/?page=livredor_ajout', { nom: 'Paul "P"', message: '' });
+    expect(r.html).toContain('VALUE="Paul &quot;P&quot;"');
+    const r2 = await poster('/?page=livredor_ajout', { nom: '', message: 'mon <b>texte</b>' });
+    expect(r2.html).toContain('>mon &lt;b&gt;texte&lt;/b&gt;</TEXTAREA>');
+  });
+
+  it('les espaces de bord sont retires a l\'enregistrement (#42)', async () => {
+    await poster('/?page=livredor_ajout', { nom: '  Zoe  ', message: '  Coucou  ' });
+    expect(lireDonnees('livredor.json').at(-1)).toMatchObject({ nom: 'Zoe', message: 'Coucou' });
   });
 
   it('le nom et le message sont echappes a l\'affichage (#16)', async () => {

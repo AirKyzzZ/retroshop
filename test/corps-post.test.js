@@ -38,9 +38,12 @@ describe('taille du corps POST', () => {
     expect(lire('commandes.json')).toHaveLength(avant);
   });
 
-  it('un corps sous la limite est accepte', async () => {
+  it('un corps sous la limite est lu et traite', async () => {
+    // 5 Ko : lu en entier, puis refuse par la validation du livre d'or (#42), pas par la limite
     const res = await poster('livredor_ajout', 'nom=a&message=' + 'x'.repeat(5 * 1024));
-    expect(res.status).toBe(302);
+    expect(res.status).toBe(400);
+    const ok = await poster('livredor_ajout', 'nom=a&message=' + 'x'.repeat(1000));
+    expect(ok.status).toBe(302);
   });
 
   it('le serveur repond encore apres un corps trop gros', async () => {

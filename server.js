@@ -10,6 +10,7 @@ var querystring = require('querystring');
 var computeCart = require('./lib/cart').computeCart;
 var escapeHtml = require('./lib/html.js').escapeHtml;
 var validerCommande = require('./lib/validation.js').validerCommande;
+var validerMessage = require('./lib/validation.js').validerMessage;
 
 var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
@@ -223,13 +224,7 @@ function pageCommande(valeurs, erreurs) {
     return '<TR><TD><FONT SIZE=2>' + libelle + ' :</FONT></TD><TD><INPUT TYPE=text NAME=' + nom + ' SIZE=' + taille + ' VALUE="' + escapeHtml(valeurs[nom]) + '"></TD></TR>\n';
   }
   var h = haut('Commander');
-  if (erreurs.length > 0) {
-    h = h + '<FONT SIZE=2 COLOR=#FF0000><B>La commande n\'a pas ete enregistree :</B></FONT><UL>\n';
-    for (var i = 0; i < erreurs.length; i++) {
-      h = h + '<LI><FONT SIZE=2 COLOR=#FF0000>' + escapeHtml(erreurs[i].message) + '</FONT></LI>\n';
-    }
-    h = h + '</UL>\n';
-  }
+  h = h + listeErreurs('La commande n\'a pas ete enregistree', erreurs);
   h = h + '<FONT SIZE=2>Remplissez le formulaire ci-dessous. Paiement par cheque a l\'ordre de MEGASHOP 2000 sous 8 jours.</FONT><BR><BR>\n';
   h = h + '<FORM ACTION="/?page=valider" METHOD=POST onSubmit="return verif(this)">\n';
   h = h + '<TABLE CELLPADDING=3>' + champ('Nom', 'nom', 30);
@@ -238,6 +233,34 @@ function pageCommande(valeurs, erreurs) {
   h = h + champ('Code postal', 'cp', 6);
   h = h + champ('Ville', 'ville', 20);
   h = h + '<TR><TD COLSPAN=2 ALIGN=center><INPUT TYPE=submit VALUE="Valider la commande"></TD></TR></TABLE></FORM>\n';
+  h = h + bas();
+  return h;
+}
+
+// ----------------------------------------------------------
+//  HTML : liste des erreurs d'un formulaire
+// ----------------------------------------------------------
+function listeErreurs(titre, erreurs) {
+  if (erreurs.length == 0) { return ''; }
+  var h = '<FONT SIZE=2 COLOR=#FF0000><B>' + titre + ' :</B></FONT><UL>\n';
+  for (var i = 0; i < erreurs.length; i++) {
+    h = h + '<LI><FONT SIZE=2 COLOR=#FF0000>' + escapeHtml(erreurs[i].message) + '</FONT></LI>\n';
+  }
+  return h + '</UL>\n';
+}
+
+// ----------------------------------------------------------
+//  HTML : le livre d'or, avec la saisie et les erreurs
+// ----------------------------------------------------------
+function pageLivreDor(valeurs, erreurs) {
+  var m = lireLivreDor();
+  var h = haut('Livre d\'or');
+  h = h + listeErreurs('Votre message n\'a pas ete enregistre', erreurs);
+  h = h + '<FONT SIZE=2>Laissez-nous un petit mot !</FONT><BR><BR>\n';
+  h = h + '<FORM ACTION="/?page=livredor_ajout" METHOD=POST><FONT SIZE=2>Nom : </FONT><INPUT TYPE=text NAME=nom SIZE=20 MAXLENGTH=50 VALUE="' + escapeHtml(valeurs.nom) + '"><BR><TEXTAREA NAME=message COLS=40 ROWS=4 MAXLENGTH=1000>' + escapeHtml(valeurs.message) + '</TEXTAREA><BR><INPUT TYPE=submit VALUE="Envoyer"></FORM><BR>\n';
+  for (var i = m.length - 1; i >= 0; i--) {
+    h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + escapeHtml(m[i].nom) + ' - ' + escapeHtml(m[i].date) + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + escapeHtml(m[i].message) + '</FONT></TD></TR></TABLE><BR>\n';
+  }
   h = h + bas();
   return h;
 }
@@ -483,19 +506,16 @@ var server = http.createServer(function (req, res) {
 
     // ==================== LIVRE D'OR =========================
     } else if (page == 'livredor') {
-      var m = lireLivreDor();
-      var h = haut('Livre d\'or');
-      h = h + '<FONT SIZE=2>Laissez-nous un petit mot !</FONT><BR><BR>\n';
-      h = h + '<FORM ACTION="/?page=livredor_ajout" METHOD=POST><FONT SIZE=2>Nom : </FONT><INPUT TYPE=text NAME=nom SIZE=20><BR><TEXTAREA NAME=message COLS=40 ROWS=4></TEXTAREA><BR><INPUT TYPE=submit VALUE="Envoyer"></FORM><BR>\n';
-      for (var i = m.length - 1; i >= 0; i--) {
-        h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + escapeHtml(m[i].nom) + ' - ' + escapeHtml(m[i].date) + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + escapeHtml(m[i].message) + '</FONT></TD></TR></TABLE><BR>\n';
-      }
-      h = h + bas();
-      envoyer(res, h);
+      envoyer(res, pageLivreDor({}, []));
 
     } else if (page == 'livredor_ajout') {
       lireCorps(req, res, function (corps) {
-        var f = querystring.parse(corps);
+        var saisie = validerMessage(querystring.parse(corps));
+        if (saisie.erreurs.length > 0) {
+          envoyer(res, pageLivreDor(saisie.valeurs, saisie.erreurs), null, 400);
+          return;
+        }
+        var f = saisie.valeurs;
         var m = lireLivreDor();
         var d = new Date();
         m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
