@@ -162,9 +162,10 @@ function envoyer(res, html, entetes, statut) {
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
   }
+  // compte avant d'envoyer : le fichier est a jour quand le client recoit la page
+  compterVisite();
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
-  compterVisite();
 }
 
 function pageIntrouvable(res) {
