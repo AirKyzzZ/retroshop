@@ -54,4 +54,12 @@ describe('commande et XSS', () => {
     const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
     expect(html).not.toContain(CHARGE);
   });
+
+  it('la fiche produit echappe un stock saisi dans l\'admin', async () => {
+    await fetch(server.url + '/?page=admin&pass=admin123&action=stock&id=1&val=' + encodeURIComponent(CHARGE));
+    const res = await fetch(server.url + '/?page=produit&id=1');
+    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
+    expect(html).not.toContain(CHARGE);
+    expect(html).toContain('(&lt;script&gt;alert(1)&lt;/script&gt; disponibles)');
+  });
 });

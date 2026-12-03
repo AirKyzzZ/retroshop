@@ -267,7 +267,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<TD VALIGN=top><FONT SIZE=3><B>' + p.nom + '</B></FONT><BR><BR><FONT SIZE=2>' + p.desc + '</FONT><BR><BR>\n';
         h = h + '<FONT COLOR=#00FF00 SIZE=4><B>' + ttc(p.prix) + ' &euro; TTC</B></FONT><BR><FONT SIZE=1>soit ' + francs(ttc(p.prix)) + ' F</FONT><BR><BR>\n';
         if (p.stock != 0) {
-          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + p.stock + ' disponibles)</FONT><BR><BR>\n';
+          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + escapeHtml(p.stock) + ' disponibles)</FONT><BR><BR>\n';
         } else {
           h = h + '<FONT COLOR=#FF0000 SIZE=2><B>RUPTURE DE STOCK</B></FONT><BR><BR>\n';
         }
