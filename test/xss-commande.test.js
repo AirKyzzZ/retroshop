@@ -1,5 +1,7 @@
 // XSS via la commande (#17) : les champs saisis sont echappes a l'affichage,
 // sur la confirmation comme dans l'administration.
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 
@@ -22,30 +24,47 @@ async function commander(champs) {
     },
     body: new URLSearchParams(champs).toString(),
   });
-  return Buffer.from(await res.arrayBuffer()).toString('latin1');
+  return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('latin1') };
 }
 
 const champsPieges = {
   nom: 'Jean ' + CHARGE,
-  email: 'x"><img src=x onerror=alert(2)>@test.fr',
+  email: 'jean@test.fr',
   adresse: CHARGE,
-  cp: CHARGE,
+  cp: '59000',
   ville: CHARGE,
 };
 
 describe('commande et XSS', () => {
   it('la confirmation echappe le nom saisi', async () => {
-    const html = await commander(champsPieges);
+    const { html } = await commander(champsPieges);
     expect(html).not.toContain(CHARGE);
     expect(html).toContain('Merci Jean &lt;script&gt;alert(1)&lt;/script&gt; !');
   });
 
-  it('l\'admin echappe le nom et l\'e-mail de la commande', async () => {
+  it('un e-mail piege est refuse a l\'entree (#19), sans etre reinjecte', async () => {
+    const r = await commander({ ...champsPieges, email: 'x"><img src=x onerror=alert(2)>@test.fr' });
+    expect(r.status).toBe(400);
+    expect(r.html).not.toContain('<img src=x');
+  });
+
+  it('l\'admin echappe le nom de la commande', async () => {
     const res = await fetch(server.url + '/?page=admin&pass=admin123');
     const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
     expect(html).not.toContain(CHARGE);
+    expect(html).toContain('Jean &lt;script&gt;alert(1)&lt;/script&gt; (jean@test.fr)');
+  });
+
+  it('l\'admin echappe l\'e-mail d\'une commande enregistree avant la validation (#19)', async () => {
+    // une commande ancienne, ecrite avant que #19 refuse ces e-mails a l'entree
+    const fichier = path.join(server.dir, 'data', 'commandes.json');
+    const commandes = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+    commandes.push({ ...commandes[0], id: 99, nom: 'Ancien', email: 'x"><img src=x onerror=alert(2)>@test.fr' });
+    fs.writeFileSync(fichier, JSON.stringify(commandes));
+    const res = await fetch(server.url + '/?page=admin&pass=admin123');
+    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
     expect(html).not.toContain('<img src=x');
-    expect(html).toContain('Jean &lt;script&gt;alert(1)&lt;/script&gt; (x&quot;&gt;&lt;img src=x onerror=alert(2)&gt;@test.fr)');
+    expect(html).toContain('Ancien (x&quot;&gt;&lt;img src=x onerror=alert(2)&gt;@test.fr)');
   });
 
   it('l\'admin echappe un stock saisi', async () => {
