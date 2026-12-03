@@ -187,11 +187,12 @@ describe('validation de la commande', () => {
     expect(html).toContain('Montant : <B>23.9 &euro;</B>');
   });
 
-  it('current behaviour: le mois commence a 0 et l\'annee est comptee depuis 1900', async () => {
+  it('date la commande du jour en ISO 8601 (#31)', async () => {
     const jours = [new Date()];
     await valider('panier=3:1:10');
     jours.push(new Date());
-    const attendues = jours.map((d) => `${d.getDate()}/${d.getMonth()}/${d.getFullYear() - 1900}`);
+    const deux = (n) => String(n).padStart(2, '0');
+    const attendues = jours.map((d) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`);
     expect(attendues).toContain(lire('commandes.json')[3].date);
   });
 
