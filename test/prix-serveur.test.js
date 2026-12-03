@@ -22,7 +22,7 @@ function lire(nom) {
   return JSON.parse(fs.readFileSync(path.join(server.dir, 'data', nom), 'utf8'));
 }
 
-const INVALIDES = ['0', '-3', '1.5', '1e1', 'abc', '', 'undefined', 'Infinity', '100', '<script>alert(1)</script>'];
+const INVALIDES = ['0', '-3', '1.5', '1e1', 'abc', '', 'undefined', 'Infinity', '1000000', '<script>alert(1)</script>'];
 
 describe('prix relu cote serveur', () => {
   it('le cookie ne porte que l\'id et la quantite', async () => {
@@ -55,7 +55,7 @@ describe('quantite', () => {
     expect((await get('/?page=ajout&id=3')).status).toBe(400);
   });
 
-  it.each(['1', '99'])('l\'ajout accepte la quantite %s', async (qte) => {
+  it.each(['1', '25'])('l\'ajout accepte la quantite %s', async (qte) => {
     expect((await get('/?page=ajout&id=3&qte=' + qte)).status).toBe(302);
   });
 

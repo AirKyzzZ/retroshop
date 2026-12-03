@@ -88,12 +88,6 @@ describe('panier', () => {
     expect(cookieRecu(res)).toBe('panier=3:2');
   });
 
-  it('refuse un ajout qui depasse la quantite maximale', async () => {
-    const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:98');
-    expect(res.status).toBe(400);
-    expect(res.headers.getSetCookie()).toEqual([]);
-  });
-
   it('une quantite illisible dans le cookie est remplacee par l\'ajout', async () => {
     const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:abc');
     expect(cookieRecu(res)).toBe('panier=3:2');
@@ -225,10 +219,5 @@ describe('validation de la commande', () => {
   it('current behaviour: un panier vide cree une commande a 5.9 euros', async () => {
     await valider('');
     expect(lire('commandes.json')[3]).toMatchObject({ lignes: [], total: 5.9 });
-  });
-
-  it('current behaviour: le stock devient negatif', async () => {
-    await valider('panier=8:11');
-    expect(stock(8)).toBe(-8);
   });
 });

@@ -9,6 +9,8 @@ var url = require('url');
 var querystring = require('querystring');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
+var availableStock = cartLib.availableStock;
+var parseStock = cartLib.parseStock;
 var discountFor = cartLib.discountFor;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
@@ -114,6 +116,15 @@ function envoyer(res, html, entetes, statut) {
   }
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
+}
+
+function messagesStock(cart) {
+  var h = '';
+  for (var i = 0; i < cart.missing.length; i++) {
+    var p = cart.missing[i].product;
+    h = h + '<FONT COLOR=#FF0000>Stock insuffisant pour ' + p.nom + ' : ' + availableStock(p) + ' disponible(s).</FONT><BR>\n';
+  }
+  return h;
 }
 
 function proteger(res, traitement) {
@@ -286,8 +297,8 @@ function traiter(req, res) {
         h = h + '<TABLE WIDTH=100%><TR><TD WIDTH=210 VALIGN=top><IMG SRC="/img/produits/' + p.image + '" WIDTH=200 HEIGHT=150 BORDER=3></TD>\n';
         h = h + '<TD VALIGN=top><FONT SIZE=3><B>' + p.nom + '</B></FONT><BR><BR><FONT SIZE=2>' + p.desc + '</FONT><BR><BR>\n';
         h = h + '<FONT COLOR=#00FF00 SIZE=4><B>' + formatMontant(ttc(p.prix)) + ' &euro; TTC</B></FONT><BR><FONT SIZE=1>soit ' + formatMontant(francs(ttc(p.prix))) + ' F</FONT><BR><BR>\n';
-        if (p.stock != 0) {
-          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + p.stock + ' disponibles)</FONT><BR><BR>\n';
+        if (availableStock(p) > 0) {
+          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + availableStock(p) + ' disponibles)</FONT><BR><BR>\n';
         } else {
           h = h + '<FONT COLOR=#FF0000 SIZE=2><B>RUPTURE DE STOCK</B></FONT><BR><BR>\n';
         }
@@ -320,9 +331,16 @@ function traiter(req, res) {
       ligne.qte = (parseQuantity(ligne.qte) || 0) + ajout;
       if (ajout == null || parseQuantity(ligne.qte) == null) {
         var h = haut('Erreur');
-        h = h + '<FONT COLOR=#FF0000>Quantite invalide : entre 1 et 99.</FONT>\n';
+        h = h + '<FONT COLOR=#FF0000>Quantite invalide : entier positif attendu.</FONT>\n';
         h = h + bas();
         envoyer(res, h, null, 400);
+        return;
+      }
+      if (ligne.qte > availableStock(p)) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Stock insuffisant : ' + availableStock(p) + ' disponible(s).</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 409);
         return;
       }
       console.log('DEBUG panier = ' + JSON.stringify(panier));
@@ -357,6 +375,7 @@ function traiter(req, res) {
           h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.prix) + ' &euro;</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.subtotal) + ' &euro;</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
+        h = h + messagesStock(cart);
         h = h + '<FONT SIZE=2>Sous-total : ' + formatMontant(cart.subtotal) + ' &euro;<BR>Remise : ' + cart.discount + ' %<BR>Frais de port : ' + formatMontant(cart.shipping) + ' &euro;<BR></FONT><FONT COLOR=#00FF00 SIZE=3><B>TOTAL A PAYER : ' + formatMontant(cart.total) + ' &euro;</B></FONT><BR><FONT SIZE=1>(soit ' + formatMontant(francs(cart.total)) + ' F)</FONT><BR><BR>\n';
         h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=code><FONT SIZE=2>Code promo : </FONT><INPUT TYPE=text NAME=code SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM><BR>\n';
         h = h + '<A HREF="/?page=commande"><IMG SRC="/img/nav_commander.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Commander"></A>\n';
@@ -400,6 +419,10 @@ function traiter(req, res) {
         var cmds = lireCommandes();
         var produits = lireProduits();
         var cart = computeCart(panier, produits, c.remise);
+        if (cart.missing.length > 0) {
+          envoyer(res, haut('Erreur') + messagesStock(cart) + '<A HREF="/?page=panier">Retour au panier</A>\n' + bas(), null, 409);
+          return;
+        }
         for (var i = 0; i < cart.lines.length; i++) {
           cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
@@ -504,10 +527,15 @@ function traiter(req, res) {
           ecrireCommandes(cmds);
         }
         if (q.action == 'stock') {
-          for (var i = 0; i < produits.length; i++) {
-            if (produits[i].id == q.id) { produits[i].stock = q.val; }
+          var valeur = parseStock(q.val);
+          if (valeur == null) {
+            h = h + '<FONT COLOR=#FF0000>Stock invalide : entier positif ou nul attendu.</FONT><BR>\n';
+          } else {
+            for (var i = 0; i < produits.length; i++) {
+              if (produits[i].id == q.id) { produits[i].stock = valeur; }
+            }
+            ecrireProduits(produits);
           }
-          ecrireProduits(produits);
         }
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
