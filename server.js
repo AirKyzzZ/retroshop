@@ -305,11 +305,12 @@ function traiter(req, res) {
         if (panier[i].id == p.id) { ligne = panier[i]; }
       }
       if (ligne == null) {
-        ligne = { id: p.id, qte: '' };
+        ligne = { id: p.id, qte: 0 };
         panier.push(ligne);
       }
-      ligne.qte = ligne.qte + q.qte;
-      if (parseQuantity(q.qte) == null || parseQuantity(ligne.qte) == null) {
+      var ajout = parseQuantity(q.qte);
+      ligne.qte = (parseQuantity(ligne.qte) || 0) + ajout;
+      if (ajout == null || parseQuantity(ligne.qte) == null) {
         var h = haut('Erreur');
         h = h + '<FONT COLOR=#FF0000>Quantite invalide : entre 1 et 99.</FONT>\n';
         h = h + bas();
