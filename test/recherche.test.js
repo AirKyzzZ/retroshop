@@ -59,6 +59,16 @@ describe('recherche sans regex (#21)', () => {
     expect(html).not.toContain('Resultats pour');
   });
 
+  it.each([
+    ['un accent seul', '\u0301'],
+    ['des espaces', '   '],
+  ])('%s ne trouve rien (et pas tout le catalogue)', async (_, mot) => {
+    const { status, html } = await chercher(mot);
+    expect(status).toBe(200);
+    expect(trouves(html)).toEqual([]);
+    expect(html).toContain('Aucun resultat.');
+  });
+
   it('insensible a la casse et aux accents', async () => {
     expect(trouves((await chercher('CLÉ')).html)).toEqual([1]);
     expect(trouves((await chercher('écran')).html)).toEqual([7]);
