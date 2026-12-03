@@ -10,6 +10,8 @@ Verdicts, toujours suivis de la raison :
 
 Le temps « agent » est le temps de travail de l'IA lu dans le journal de session. Le temps humain (relecture comprise) est déclaré par la personne, « non mesuré » s'il n'a pas été relevé. « Estimé par l'IA » : estimation faite par l'IA après coup, à la demande de Maxime.
 
+Autres outils déclarés par Maxime : Hermes Agent comme super-agent, et revue croisée avec DeepSeek Flash v4.1 (dernière version) via OpenRouter, clé nommée « hop ».
+
 | Ticket | Outil, modèle, effort | Ce que j'ai demandé | Verdict et raison | Temps estimé → réel | Commit ou PR |
 |---|---|---|---|---|---|
 | #1 | Claude Code, Opus 5.5, medium | Faire le point sur le dépôt, les issues et les PR, puis créer le carnet | Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises | 10-15 min → agent 2 min avec #2, humain non mesuré | #77 |
@@ -18,3 +20,6 @@ Le temps « agent » est le temps de travail de l'IA lu dans le journal de sessi
 | #10 | Claude Code, Opus 5.5, medium | Écrire les tests de caractérisation du panier, des codes promo et de la commande | Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées | 60 min (estimé par l'IA) → agent 2 min avec la review de #63 à #67, humain non mesuré | #79 |
 | #27 | Claude Code, Opus 5.5, medium | Corriger le tri par prix, test d'abord | Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite | 20 min → agent 1 min, humain non mesuré | #80 |
 | Review #63 à #67 | Claude Code, Opus 5.5, medium | Relire les PR de Simon | Accepté, à confirmer par Maxime : le harnais dépend du `data/` local, prouvé en changeant un stock. Fausse alerte de l'IA sur #72 (« supprime la CI ») : elle avait lu une sortie tronquée, écartée en vérifiant les fichiers de la PR | 30 min (estimé par l'IA) → agent 2 min avec #10, humain non mesuré | commentaires sur les PR |
+| #12 | Claude Code, Opus 5.5, medium | Extraire le calcul du panier dans une fonction pure testée | Verdict à confirmer par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests | 45 min (estimé par l'IA) → agent non relevé, humain non mesuré | #85 |
+| #20 | Claude Code, Opus 5.5, medium | Empêcher un produit inexistant de faire tomber le serveur | Verdict à confirmer par Maxime : 12 tests vus rouges puis verts, 89 au total | 45 min (estimé par l'IA) → agent non relevé, humain non mesuré | #87 |
+| #13 | Claude Code, Opus 5.5, medium | Relire le prix du panier côté serveur et valider la quantité | Verdict à confirmer par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe | 60 min (estimé par l'IA) → agent non relevé, humain non mesuré | #88 |
