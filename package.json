@@ -8,7 +8,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "measure": "node scripts/measure.js"
   },
   "engines": {
     "node": "^22.12.0"
