@@ -38,6 +38,10 @@ A:hover {
 A:active {
   color: #00ff00;
 }
+/* un SPAN dans un lien prend la couleur du lien (et non le blanc de la regle SPAN) */
+A SPAN {
+  color: inherit;
+}
 
 IMG {
   border: 0px;

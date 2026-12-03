@@ -87,3 +87,15 @@ describe('sources', () => {
     }
   });
 });
+
+describe('couleur des liens', () => {
+  it("un SPAN dans un lien garde la couleur du lien, comme l'ancien FONT sans couleur", async () => {
+    // la regle "TD, TH, P, DIV, SPAN, LI { color: blanc }" s'appliquait aussi aux SPAN
+    // poses dans les liens : "Ajouter" passait de jaune a blanc. A SPAN (0,0,2) l'emporte
+    // sur SPAN (0,0,1) ; une classe de couleur (.vert, .rouge) l'emporte encore sur A SPAN.
+    const html = await (await fetch(server.url + '/?page=catalogue')).text();
+    expect(html).toMatch(/<A HREF="\/\?page=ajout[^>]*><SPAN[^>]*>Ajouter<\/SPAN><\/A>/);
+    const css = fs.readFileSync('public/css/style.css', 'utf8');
+    expect(css).toMatch(/(^|\n)A SPAN \{\s*color: inherit;\s*\}/);
+  });
+});
