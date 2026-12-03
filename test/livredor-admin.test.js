@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -29,10 +30,16 @@ function poster(chemin, champs) {
 
 const lireDonnees = (fichier) => JSON.parse(fs.readFileSync(path.join(server.dir, 'data', fichier), 'utf8'));
 
-// date telle que le serveur l'ecrit aujourd'hui : mois 0-11, annee - 1900
-function dateServeur() {
+// date du jour : stockee en ISO 8601, affichee en JJ/MM/AAAA (#31).
+// Le serveur tourne dans un process enfant : on compare a l'horloge du test.
+const deux = (n) => String(n).padStart(2, '0');
+function dateIsoDuJour() {
   const d = new Date();
-  return d.getDate() + '/' + d.getMonth() + '/' + (d.getFullYear() - 1900);
+  return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate());
+}
+function dateAfficheeDuJour() {
+  const d = new Date();
+  return deux(d.getDate()) + '/' + deux(d.getMonth() + 1) + '/' + d.getFullYear();
 }
 
 describe('livre d\'or', () => {
@@ -50,10 +57,10 @@ describe('livre d\'or', () => {
 
     const entrees = lireDonnees('livredor.json');
     expect(entrees).toHaveLength(4);
-    expect(entrees[3]).toEqual({ nom: 'Testeur', message: 'Bonjour le livre', date: dateServeur() });
+    expect(entrees[3]).toEqual({ nom: 'Testeur', message: 'Bonjour le livre', date: dateIsoDuJour() });
 
     const { html } = await page('/?page=livredor');
-    expect(html).toContain('Testeur - ' + dateServeur());
+    expect(html).toContain('Testeur - ' + dateAfficheeDuJour());
     expect(html).toContain('Bonjour le livre');
     expect(html.indexOf('Testeur')).toBeLessThan(html.indexOf('Mme Lefebvre'));
   });
@@ -161,5 +168,32 @@ describe('compteur de visites', () => {
     await page('/img/bg.gif');
     await page('/page-inexistante');
     expect(compteur()).toBe(avant + 4);
+  });
+});
+
+describe('dates (#31)', () => {
+  it('les anciennes dates du livre d\'or sont affichees en JJ/MM/AAAA', async () => {
+    const { html } = await page('/?page=livredor');
+    expect(html).toContain('Gaston59 - 03/09/2004');
+    expect(html).toContain('Mme Lefebvre - 04/11/2004');
+  });
+
+  it('les anciennes dates des commandes sont affichees en JJ/MM/AAAA dans l\'admin', async () => {
+    const { html } = await page('/?page=admin&pass=admin123');
+    expect(html).toContain('<FONT SIZE=1>15/10/2004</FONT>');
+    expect(html).not.toContain('15/9/104');
+  });
+
+  it('une nouvelle commande est datee du jour, en ISO, et affichee en JJ/MM/AAAA', async () => {
+    const res = await fetch(server.url + '/?page=valider', {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
+      body: new URLSearchParams({ nom: 'Date', email: 'date@test.fr', adresse: '1 rue', cp: '59000', ville: 'Lille', jeton: await jetonCommande(server.url) }).toString(),
+    });
+    expect(lireDonnees('commandes.json').at(-1).date).toMatch(new RegExp('^' + dateIsoDuJour() + '$'));
+    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    const conf = await (await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } })).text();
+    expect(conf).toContain(' du ' + dateAfficheeDuJour() + ' a bien ete enregistree');
   });
 });
