@@ -62,4 +62,12 @@ describe('validerMessage', () => {
     expect(validerMessage({ nom: 'a'.repeat(50), message: 'm'.repeat(1000) }).erreurs).toEqual([]);
     expect(validerMessage({ nom: 'a'.repeat(51), message: 'm'.repeat(1001) }).erreurs.map((e) => e.champ)).toEqual(['nom', 'message']);
   });
+
+  it('un saut de ligne envoye en CRLF compte pour 1, comme MAXLENGTH dans le navigateur', () => {
+    const message = 'ab\r\n'.repeat(250); // 750 caracteres a l'ecran, 1000 octets avec CRLF
+    const r = validerMessage({ nom: 'Paul', message });
+    expect(r.erreurs).toEqual([]);
+    expect(r.valeurs.message).toBe('ab\n'.repeat(249) + 'ab');
+    expect(validerMessage({ nom: 'Paul', message: 'ab\r\n'.repeat(334) }).erreurs.map((e) => e.champ)).toEqual(['message']);
+  });
 });
