@@ -1,0 +1,12 @@
+[
+  {"id": 1, "nom": "Cle USB 128 Mo", "desc": "Cle USB 128 Mo. Compatible Windows 98 (pilote fourni sur disquette). Ultra rapide !!!", "prix": "24.9", "stock": 14, "cat": "stockage", "image": "p1.jpg"},
+  {"id": 2, "nom": "Souris optique 3 boutons PS/2", "desc": "Souris optique, plus besoin de nettoyer la boule ! Livree avec tapis.", "prix": "6.9", "stock": 40, "cat": "peripheriques", "image": "p2.jpg"},
+  {"id": 3, "nom": "Tapis de souris Dragon", "desc": "Tapis de souris decor dragon, antiderapant. Existe aussi en licorne (nous consulter).", "prix": "2.5", "stock": 25, "cat": "peripheriques", "image": "p3.jpg"},
+  {"id": 4, "nom": "Disquettes 3\"1/2 (boite de 10)", "desc": "Boite de 10 disquettes 1,44 Mo formatees PC. Indispensable !", "prix": "4.90", "stock": 120, "cat": "consommables", "image": "p4.jpg"},
+  {"id": 5, "nom": "CD-R 700 Mo (tour de 50)", "desc": "50 CD-R vierges 52x. Gravez vos MP3 en toute liberte.", "prix": "17.90", "stock": 60, "cat": "consommables", "image": "p5.jpg"},
+  {"id": 6, "nom": "Webcam USB 640x480", "desc": "Webcam couleur pour discuter sur MSN. Micro integre. Pied articule.", "prix": "29.9", "stock": 8, "cat": "peripheriques", "image": "p6.jpg"},
+  {"id": 7, "nom": "Ecran CRT 17 pouces", "desc": "Ecran 17 pouces couleur, 1024x768 @ 85 Hz. Garantie 1 an. (Poids : 16 kg)", "prix": "89.00", "stock": 5, "cat": "peripheriques", "image": "p7.jpg"},
+  {"id": 8, "nom": "Modem 56K externe", "desc": "Modem externe 56 000 bps, prise serie. Surfez sur Internet comme jamais !!!", "prix": "19.9", "stock": 3, "cat": "reseau", "image": "p8.jpg"},
+  {"id": 9, "nom": "Clavier PS/2 AZERTY 105 touches", "desc": "Clavier PC standard avec touches Windows. Couleur beige.", "prix": "9.9", "stock": 33, "cat": "peripheriques", "image": "p9.jpg"},
+  {"id": 10, "nom": "Haut-parleurs 2.1 Bass Boost", "desc": "Systeme 2.1 avec caisson de basses, 120 W PMPO (!). Faites trembler les murs.", "prix": "34.5", "stock": 12, "cat": "peripheriques", "image": "p10.jpg"}
+]
