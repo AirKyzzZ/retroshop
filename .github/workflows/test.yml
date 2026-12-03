@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+    branches: [main]   # les branches de travail sont deja testees par leur PR
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # meme ligne majeure que "engines" dans package.json
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm test
