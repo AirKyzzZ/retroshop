@@ -24,6 +24,7 @@ var echecsAdmin = new Map();
 var DUREE_SESSION = 60 * 60 * 1000;    // une heure
 var sessions = new Map();              // perdues au redemarrage du serveur
 var EURO_EN_FRANCS = 6.55957;
+var CORPS_MAX = 10 * 1024;   // taille max d'un corps POST (octets)
 var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
 var nb_visites = 0;
 
@@ -189,6 +190,30 @@ function pageIntrouvable(res) {
   h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
   h = h + bas();
   envoyer(res, h, null, 404);
+}
+
+// lit le corps d'un POST ; au-dela de CORPS_MAX octets, repond 413 et
+// n'appelle pas suite
+function lireCorps(req, res, suite) {
+  var morceaux = [];
+  var taille = 0;
+  var trop = false;
+  req.on('data', function (d) {
+    if (trop) { return; }
+    taille = taille + d.length;
+    if (taille > CORPS_MAX) {
+      trop = true;
+      morceaux = [];
+      res.writeHead(413, { 'Content-Type': 'text/plain; charset=utf-8', 'Connection': 'close' });
+      res.end('Requete trop volumineuse');
+      req.resume();
+      return;
+    }
+    morceaux.push(d);
+  });
+  req.on('end', function () {
+    if (!trop) { suite(Buffer.concat(morceaux).toString()); }
+  });
 }
 
 function rediriger(res, adresse, cookies) {
@@ -642,9 +667,7 @@ function traiter(req, res) {
 
     // ================= VALIDATION COMMANDE ===================
     } else if (page == 'valider') {
-      var corps = '';
-      req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () { proteger(res, function () {
+      lireCorps(req, res, function (corps) { proteger(res, function () {
         var f = lireParametres(corps);
         var panier = lirePanier(req);
         var c = lireCookies(req);
@@ -716,9 +739,7 @@ function traiter(req, res) {
       envoyer(res, h);
 
     } else if (page == 'livredor_ajout') {
-      var corps = '';
-      req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () { proteger(res, function () {
+      lireCorps(req, res, function (corps) { proteger(res, function () {
         var f = lireParametres(corps);
         var m = lireLivreDor();
         var d = new Date();
