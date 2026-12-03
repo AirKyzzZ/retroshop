@@ -145,12 +145,34 @@ describe('fichiers statiques', () => {
 });
 
 describe('pages introuvables', () => {
-  it.each(['/?page=nexistepas', '/nexistepas', '/img/absent.gif'])(
-    'current behaviour: %s repond 200 au lieu de 404',
-    async (chemin) => {
-      const r = await page(chemin);
-      expect(r.status).toBe(200);
-      expect(r.html).toContain('Erreur 404 - Page introuvable');
-    },
-  );
+  it.each([
+    '/?page=nexistepas',
+    '/nexistepas',
+    '/img/absent.gif',
+    '/son/fond.mid',
+    '/img/curseur.cur',
+    '/css/iepngfix.htc',
+  ])('%s repond 404 avec la page d\'erreur', async (chemin) => {
+    const r = await page(chemin);
+    expect(r.status).toBe(404);
+    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.html).toContain('Erreur 404 - Page introuvable');
+  });
+});
+
+describe('fichiers cites', () => {
+  const PAGES = ['/', '/?page=catalogue', '/?page=produit&id=1', '/?page=panier', '/?page=contact'];
+
+  it('tous les fichiers cites par les pages et la feuille de style existent', async () => {
+    const sources = [(await page('/css/style.css')).html];
+    for (const chemin of PAGES) sources.push((await page(chemin)).html);
+    const refs = new Set();
+    for (const s of sources) {
+      for (const m of s.matchAll(/\/(?:img|css|js|son|old)\/[\w./-]+\.\w+/g)) refs.add(m[0]);
+    }
+    expect(refs.size).toBeGreaterThan(10);
+    for (const ref of refs) {
+      expect((await page(ref)).status, ref).toBe(200);
+    }
+  });
 });

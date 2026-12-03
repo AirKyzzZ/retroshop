@@ -103,13 +103,20 @@ function panierEnCookie(panier) {
   return 'panier=' + escape(s) + '; path=/';
 }
 
-function envoyer(res, html, entetes) {
+function envoyer(res, html, entetes, statut) {
   var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
   }
-  res.writeHead(200, e);
+  res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
+}
+
+function pageIntrouvable(res) {
+  var h = haut('Erreur');
+  h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
+  h = h + bas();
+  envoyer(res, h, null, 404);
 }
 
 function rediriger(res, adresse, cookies) {
@@ -135,7 +142,6 @@ function haut(titre) {
   h = h + '<SCRIPT LANGUAGE="JavaScript" SRC="/js/scripts.js"></SCRIPT>\n';
   h = h + '</HEAD>\n';
   h = h + '<BODY BGCOLOR="#000080" TEXT="#FFFFFF" LINK="#FFFF00" VLINK="#FF9900" ALINK="#FF0000" BACKGROUND="/img/bg.gif" onLoad="MM_preloadImages(\'/img/nav_accueil_over.gif\',\'/img/nav_catalogue_over.gif\',\'/img/nav_panier_over.gif\',\'/img/nav_recherche_over.gif\',\'/img/nav_livredor_over.gif\',\'/img/nav_contact_over.gif\');defile();" LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>\n';
-  h = h + '<BGSOUND SRC="/son/fond.mid" LOOP=-1>\n';
   h = h + '<CENTER>\n';
   h = h + '<TABLE WIDTH=780 BORDER=0 CELLSPACING=0 CELLPADDING=0 BGCOLOR=#000080>\n';
   h = h + '<TR><TD COLSPAN=3><IMG SRC="/img/banniere.png" WIDTH=780 HEIGHT=88 BORDER=0 ALT="MEGASHOP 2000"></TD></TR>\n';
@@ -497,16 +503,10 @@ var server = http.createServer(function (req, res) {
 
     // ======================== 404 ============================
     } else {
-      var h = haut('Erreur');
-      h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
-      h = h + bas();
-      envoyer(res, h);
+      pageIntrouvable(res);
     }
   } else {
-    var h = haut('Erreur');
-    h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
-    h = h + bas();
-    envoyer(res, h);
+    pageIntrouvable(res);
   }
 });
 
