@@ -31,7 +31,7 @@ A:visited {
   text-decoration: underline;
 }
 A:hover {
-  color: #ff0000;
+  color: #990000;
   background-color: #ffff00;
   text-decoration: none;
 }
@@ -95,7 +95,7 @@ H3 {
   color: #ffff00;
 }
 .rouge {
-  color: #ff0000;
+  color: #ff9999;
 }
 .gris {
   color: #999999;
@@ -114,6 +114,40 @@ H3 {
   color: #ffff00;
   font-family: Arial, sans-serif;
   padding: 2px 4px;
+}
+
+/* ---- accessibilite (#56) ---- */
+/* lien visite sur le fond rouge de la promo : #ff9900 n'y fait que 3,4:1 */
+.promo A:visited {
+  color: #ffcc66;
+}
+A:focus,
+INPUT:focus,
+TEXTAREA:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+/* lisible par les lecteurs d'ecran seulement */
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* lien d'evitement : visible quand il recoit le focus clavier */
+.evitement {
+  position: absolute;
+  left: -9999px;
+}
+.evitement:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 4px 8px;
+  background-color: #ffff00;
+  color: #000000;
 }
 
 /* ---- impression ---- */
