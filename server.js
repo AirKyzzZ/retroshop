@@ -22,7 +22,6 @@ var PORT = config.PORT;
 var TVA = config.TVA;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var ADMIN_PASS = "admin123";
-var EURO_EN_FRANCS = config.EURO_EN_FRANCS;
 var RACINE_STATIQUE = config.PUBLIC_DIR;
 var CORPS_MAX = config.CORPS_MAX;
 var RECHERCHE_MAX = config.RECHERCHE_MAX;
@@ -129,10 +128,6 @@ function ttc(prix_ht) {
 // texte sans accents et en minuscules, pour comparer une recherche
 function normaliser(texte) {
   return String(texte).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
-function francs(euros) {
-  return euros * EURO_EN_FRANCS;
 }
 
 function lireCookies(req) {
@@ -426,7 +421,7 @@ var server = http.createServer(function (req, res) {
         if (p[i].cat == q.cat || q.cat == undefined) {
           h = h + '<TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0></A></TD>';
           h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
-          h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + ttc(p[i].prix) + ' &euro;</B></FONT><BR><FONT SIZE=1>(' + francs(ttc(p[i].prix)) + ' F)</FONT><BR><A HREF="/?page=ajout&id=' + p[i].id + '&qte=1"><FONT SIZE=1>Ajouter</FONT></A></TD></TR>\n';
+          h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + ttc(p[i].prix) + ' &euro;</B></FONT><BR><A HREF="/?page=ajout&id=' + p[i].id + '&qte=1"><FONT SIZE=1>Ajouter</FONT></A></TD></TR>\n';
         }
       }
       h = h + '</TABLE>\n';
@@ -442,7 +437,7 @@ var server = http.createServer(function (req, res) {
       } else {
         h = h + '<TABLE WIDTH=100%><TR><TD WIDTH=210 VALIGN=top><IMG SRC="/img/produits/' + p.image + '" WIDTH=200 HEIGHT=150 BORDER=3></TD>\n';
         h = h + '<TD VALIGN=top><FONT SIZE=3><B>' + p.nom + '</B></FONT><BR><BR><FONT SIZE=2>' + p.desc + '</FONT><BR><BR>\n';
-        h = h + '<FONT COLOR=#00FF00 SIZE=4><B>' + ttc(p.prix) + ' &euro; TTC</B></FONT><BR><FONT SIZE=1>soit ' + francs(ttc(p.prix)) + ' F</FONT><BR><BR>\n';
+        h = h + '<FONT COLOR=#00FF00 SIZE=4><B>' + ttc(p.prix) + ' &euro; TTC</B></FONT><BR><BR>\n';
         if (p.stock != 0) {
           h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + escapeHtml(p.stock) + ' disponibles)</FONT><BR><BR>\n';
         } else {
@@ -497,7 +492,7 @@ var server = http.createServer(function (req, res) {
           h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + l.prix + '</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + l.subtotal + '</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
-        h = h + '<FONT SIZE=2>Sous-total : ' + cart.subtotal + ' &euro;<BR>Remise : ' + cart.discount + ' %<BR>Frais de port : ' + cart.shipping + ' &euro;<BR></FONT><FONT COLOR=#00FF00 SIZE=3><B>TOTAL A PAYER : ' + cart.total + ' &euro;</B></FONT><BR><FONT SIZE=1>(soit ' + francs(cart.total) + ' F)</FONT><BR><BR>\n';
+        h = h + '<FONT SIZE=2>Sous-total : ' + cart.subtotal + ' &euro;<BR>Remise : ' + cart.discount + ' %<BR>Frais de port : ' + cart.shipping + ' &euro;<BR></FONT><FONT COLOR=#00FF00 SIZE=3><B>TOTAL A PAYER : ' + cart.total + ' &euro;</B></FONT><BR><BR>\n';
         h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=code><FONT SIZE=2>Code promo : </FONT><INPUT TYPE=text NAME=code SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM><BR>\n';
         h = h + '<A HREF="/?page=commande"><IMG SRC="/img/nav_commander.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Commander"></A>\n';
       }
