@@ -18,9 +18,10 @@ async function panierHtml(cookie) {
   return (await get('/?page=panier', cookie)).text();
 }
 
-function valider(cookie) {
+function valider(cookie, options = {}) {
   return fetch(server.url + '/?page=valider', {
     method: 'POST',
+    ...options,
     headers: { cookie },
     body: new URLSearchParams({
       nom: 'Client Test',
@@ -169,13 +170,16 @@ describe('validation de la commande', () => {
     }
   });
 
-  it('affiche la confirmation et vide le panier et la remise', async () => {
-    const res = await valider('panier=3:2; remise=10');
-    const html = await res.text();
+  it('redirige vers la confirmation, qui affiche la commande, et vide le panier et la remise (#35)', async () => {
+    const res = await valider('panier=3:2; remise=10', { redirect: 'manual' });
+    expect(res.status).toBe(303);
+    expect(res.headers.get('location')).toBe('/?page=confirmation');
+    const cookies = res.headers.getSetCookie();
+    expect(cookies.map((c) => c.split(';')[0]).slice(0, 2)).toEqual(['panier=', 'remise=0']);
+    const html = await (await get('/?page=confirmation', cookies.map((c) => c.split(';')[0]).join('; '))).text();
     expect(html).toContain('Merci Client Test !');
     expect(html).toContain('commande n&deg;4');
     expect(html).toMatch(/Montant : <B>11\.28\d* &euro;<\/B>/);
-    expect(res.headers.getSetCookie()).toEqual(['panier=; path=/', 'remise=0; path=/']);
   });
 
   it('current behaviour: le mois commence a 0 (l\'annee est complete depuis #47)', async () => {
@@ -186,9 +190,10 @@ describe('validation de la commande', () => {
     expect(attendues).toContain(lire('commandes.json')[3].date);
   });
 
-  it('current behaviour: un panier vide cree une commande a 5.9 euros', async () => {
-    await valider('');
-    expect(lire('commandes.json')[3]).toMatchObject({ lignes: [], total: 5.9 });
+  it('un panier vide est refuse (#35)', async () => {
+    const res = await valider('');
+    expect(res.status).toBe(400);
+    expect(lire('commandes.json')).toHaveLength(3);
   });
 
   it('current behaviour: le stock devient negatif', async () => {
