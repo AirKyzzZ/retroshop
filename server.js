@@ -72,6 +72,22 @@ function lireParametres(texte) {
   return params;
 }
 
+// req.url est le plus souvent un chemin : on le colle a une origine fictive pour
+// que "//x" ne soit pas pris pour un nom d'hote. Une URL complete ("http://...")
+// est lue telle quelle. Tout le reste donne null.
+function lireAdresse(cible) {
+  if (cible.charAt(0) == '/') {
+    cible = 'http://localhost' + cible;
+  } else if (!/^https?:/i.test(cible)) {
+    return null;
+  }
+  try {
+    return new URL(cible);
+  } catch (e) {
+    return null;
+  }
+}
+
 // un cookie mal encode est garde tel quel au lieu de faire tomber le serveur
 function decoder(valeur) {
   try {
@@ -216,9 +232,12 @@ function bas() {
 //  LE SERVEUR
 // ----------------------------------------------------------
 function traiter(req, res) {
-  // req.url est un chemin : on le colle a une origine fictive pour que "//x"
-  // ne soit pas pris pour un nom d'hote
-  var u = new URL('http://localhost' + (req.url.charAt(0) == '/' ? '' : '/') + req.url);
+  var u = lireAdresse(req.url);
+  if (u === null) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Requete invalide');
+    return;
+  }
   var pathname = u.pathname;
   var q = lireParametres(u.search);
 
