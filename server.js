@@ -125,7 +125,7 @@ function messagesStock(cart) {
   var h = '';
   for (var i = 0; i < cart.missing.length; i++) {
     var p = cart.missing[i].product;
-    h = h + '<FONT COLOR=#FF0000>Stock insuffisant pour ' + p.nom + ' : ' + availableStock(p) + ' disponible(s).</FONT><BR>\n';
+    h = h + '<FONT COLOR=#FF0000>Stock insuffisant pour ' + escapeHtml(p.nom) + ' : ' + availableStock(p) + ' disponible(s).</FONT><BR>\n';
   }
   return h;
 }
@@ -373,7 +373,7 @@ function traiter(req, res) {
         h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=2><B>Produit</B></FONT></TD><TD><FONT SIZE=2><B>Prix</B></FONT></TD><TD><FONT SIZE=2><B>Qte</B></FONT></TD><TD><FONT SIZE=2><B>Total</B></FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cart.lines.length; i++) {
           var l = cart.lines[i];
-          h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.prix) + ' &euro;</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.subtotal) + ' &euro;</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=2>' + escapeHtml(l.product.nom) + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.prix) + ' &euro;</FONT></TD><TD><FONT SIZE=2>' + escapeHtml(l.qte) + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.subtotal) + ' &euro;</FONT></TD><TD><A HREF="/?page=suppr&id=' + escapeHtml(l.id) + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + messagesStock(cart);
