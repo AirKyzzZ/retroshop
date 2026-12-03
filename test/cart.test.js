@@ -32,6 +32,18 @@ describe('computeCart', () => {
     expect(computeCart([ligne('3', '-3'), ligne('7', '0')], products, undefined).lines).toEqual([]);
   });
 
+  it('regroupe les lignes du meme produit', () => {
+    const cart = computeCart([ligne('3', '2'), ligne('03', '1')], products, undefined);
+    expect(cart.lines).toHaveLength(1);
+    expect(cart.lines[0]).toMatchObject({ id: '3', qte: 3, subtotal: ttc('2.5') * 3 });
+    expect(cart.subtotal).toBe(ttc('2.5') * 3);
+  });
+
+  it('des lignes en double ne depassent pas la quantite maximale', () => {
+    const cart = computeCart([ligne('3', '99'), ligne('3', '99')], products, undefined);
+    expect(cart.lines.map((l) => l.qte)).toEqual([99]);
+  });
+
   it.each([
     [undefined, 0, 11.88],
     ['', 0, 11.88],
