@@ -8,6 +8,8 @@ let server;
 
 beforeAll(async () => {
   server = await startServer();
+  // plus aucune page HTML statique dans public/ depuis #48 : on en pose une dans la copie
+  fs.writeFileSync(server.dir + '/public/page.html', '<p>page</p>');
 });
 afterAll(() => stopServer(server));
 
@@ -30,7 +32,7 @@ describe('en-tetes des fichiers statiques', () => {
     ['/img/new.gif', 'image/gif', 'public, max-age=604800'],
     ['/img/produits/p1.jpg', 'image/jpeg', 'public, max-age=604800'],
     ['/img/banniere.webp', 'image/webp', 'public, max-age=604800'],
-    ['/old/menu.html', 'text/html; charset=utf-8', 'no-cache'],
+    ['/page.html', 'text/html; charset=utf-8', 'no-cache'],
   ])('%s : type et cache', async (chemin, type, cache) => {
     const r = await brut(chemin);
     expect(r.status).toBe(200);

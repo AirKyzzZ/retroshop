@@ -77,11 +77,6 @@ function verif(f) {
   return true;
 }
 
-// ---- popup ----
-function popup(page) {
-  window.open(page, "pop", "width=300,height=200,toolbar=no,location=no,status=no,scrollbars=yes,resizable=no");
-}
-
 // ---- pas de clic droit (pour proteger nos images !!!) ----
 function pasdeclicdroit() {
   alert("Clic droit interdit !!! Les images sont protegees.");

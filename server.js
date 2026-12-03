@@ -22,7 +22,6 @@ var config = require('./lib/config.js');
 
 // valeurs dans lib/config.js
 var PORT = config.PORT;
-var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 // sans mot de passe dans l'environnement, l'administration est desactivee
 var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
 var ESSAIS_MAX = 5;                    // echecs admin toleres par adresse IP
@@ -371,7 +370,6 @@ function haut(titre) {
   h = h + '<META NAME="description" CONTENT="vente de materiel informatique pas cher">\n';
   h = h + '<META NAME="GENERATOR" CONTENT="Notepad">\n';
   h = h + '<LINK REL="stylesheet" HREF="/css/style.css" TYPE="text/css">\n';
-  h = h + '<STYLE>\n  TD { font-size: 12px; }\n  .rouge { color: red }\n</STYLE>\n';
   h = h + '<SCRIPT LANGUAGE="JavaScript" SRC="/js/scripts.js"></SCRIPT>\n';
   h = h + '</head>\n';
   h = h + '<body BGCOLOR="#000080" TEXT="#FFFFFF" LINK="#FFFF00" VLINK="#FF9900" ALINK="#FF0000" BACKGROUND="/img/bg.gif" onLoad="MM_preloadImages(\'/img/nav_accueil_over.gif\',\'/img/nav_catalogue_over.gif\',\'/img/nav_panier_over.gif\',\'/img/nav_recherche_over.gif\',\'/img/nav_livredor_over.gif\',\'/img/nav_contact_over.gif\');defile();" LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>\n';
@@ -660,7 +658,6 @@ function traiter(req, res) {
         h = h + '<TD ALIGN=center VALIGN=top WIDTH=33%><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=120 HEIGHT=90 BORDER=2></A><BR><FONT SIZE=2>' + p[i].nom + '</FONT><BR><FONT COLOR=#00FF00 SIZE=2><B>' + ttc(p[i].prix) + ' &euro; TTC</B></FONT></TD>\n';
       }
       h = h + '</TR></TABLE><BR>\n';
-      h = h + '<CENTER><A HREF="/old/frames.html"><FONT SIZE=1>Version a frames (ancienne version du site)</FONT></A></CENTER>\n';
       h = h + bas();
       envoyer(res, h);
 
