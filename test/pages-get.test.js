@@ -17,7 +17,7 @@ async function page(chemin, options) {
   return {
     status: res.status,
     type: res.headers.get('content-type'),
-    html: octets.toString('latin1'),
+    html: octets.toString('utf8'),
     octets,
   };
 }
@@ -44,7 +44,7 @@ describe('pages ?page=', () => {
   ])('%s repond en HTML', async (chemin, contenu) => {
     const r = await page(chemin);
     expect(r.status).toBe(200);
-    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.type).toBe('text/html; charset=utf-8');
     expect(r.html).toContain(contenu);
   });
 });
@@ -155,7 +155,7 @@ describe('pages introuvables', () => {
   ])('%s repond 404 avec la page d\'erreur', async (chemin) => {
     const r = await page(chemin);
     expect(r.status).toBe(404);
-    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.type).toBe('text/html; charset=utf-8');
     expect(r.html).toContain('Erreur 404 - Page introuvable');
   });
 });

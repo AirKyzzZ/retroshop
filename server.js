@@ -222,12 +222,12 @@ function envoyer(res, html, entetes, statut) {
 
 // envoie une page HTML sans compter de visite (page introuvable, fichier absent)
 function repondre(res, html, entetes, statut) {
-  var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
+  var e = { 'Content-Type': 'text/html; charset=utf-8' };
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
   }
   res.writeHead(statut || 200, e);
-  res.end(Buffer.from(html, 'latin1'));
+  res.end(Buffer.from(html, 'utf8'));
 }
 
 function proteger(res, traitement) {
@@ -297,7 +297,7 @@ var HEURE = 'public, max-age=3600';
 var TYPES = {
   css:  { type: 'text/css; charset=utf-8', cache: HEURE, texte: true },
   js:   { type: 'text/javascript; charset=utf-8', cache: HEURE, texte: true },
-  html: { type: 'text/html; charset=iso-8859-1', cache: 'no-cache', texte: true },
+  html: { type: 'text/html; charset=utf-8', cache: 'no-cache', texte: true },
   gif:  { type: 'image/gif', cache: SEMAINE },
   jpg:  { type: 'image/jpeg', cache: SEMAINE },
   png:  { type: 'image/png', cache: SEMAINE },
@@ -344,8 +344,8 @@ function servirFichier(req, res, fichier) {
 function haut(titre) {
   var h = '';
   h = h + '<!doctype html>\n<html lang="fr">\n<head>\n';
-  // meme encodage que l'en-tete HTTP (le passage en UTF-8 releve de #38)
-  h = h + '<meta charset="iso-8859-1">\n';
+  // meme encodage que l'en-tete HTTP
+  h = h + '<meta charset="utf-8">\n';
   h = h + '<meta name="viewport" content="width=device-width, initial-scale=1">\n';
   h = h + '<TITLE>MEGASHOP 2000 - ' + titre + ' - L\'informatique PAS CHER !!!</TITLE>\n';
   h = h + '<META NAME="keywords" CONTENT="informatique, pas cher, ordinateur, pc, vente en ligne, promo, cd, cdr, disquette, modem, imprimante, souris, clavier, ecran, telephone, mp3, jeux, gratuit, gratuit, gratuit">\n';

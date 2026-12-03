@@ -17,7 +17,8 @@ export async function connexionAdmin(server, mdp) {
 
 export async function pageAdmin(server, cookie) {
   const res = await fetch(server.url + '/?page=admin', { headers: cookie ? { Cookie: cookie } : {} });
-  return Buffer.from(await res.arrayBuffer()).toString('latin1');
+  // pages servies en UTF-8 (#38)
+  return Buffer.from(await res.arrayBuffer()).toString('utf8');
 }
 
 export async function actionAdmin(server, session, champs) {

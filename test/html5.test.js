@@ -14,11 +14,11 @@ describe('balisage HTML5 de base', () => {
     '/?page=recherche', '/?page=livredor', '/?page=contact', '/?page=mentions', '/?page=admin', '/nexistepas',
   ])('%s : doctype, langue, encodage et viewport', async (chemin) => {
     const res = await fetch(server.url + chemin);
-    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
-    expect(html.startsWith('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="iso-8859-1">\n')).toBe(true);
+    const html = Buffer.from(await res.arrayBuffer()).toString('utf8');
+    expect(html.startsWith('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n')).toBe(true);
     expect(html).toContain('<meta name="viewport" content="width=device-width, initial-scale=1">');
     expect(html.trimEnd().endsWith('</body>\n</html>')).toBe(true);
     expect(html.match(/<!doctype/gi)).toHaveLength(1);
-    expect(res.headers.get('content-type')).toBe('text/html; charset=iso-8859-1');
+    expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8');
   });
 });
