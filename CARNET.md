@@ -8,7 +8,13 @@ Verdicts, toujours suivis de la raison :
 - **corrigé** : gardé après modification
 - **rejeté** : jeté
 
-| Ticket | Outil, modèle, effort | Ce que j'ai demandé | Verdict et raison | Temps estimé → réel | Commit |
+Le temps « agent » est le temps de travail de l'IA lu dans le journal de session. Le temps humain (relecture comprise) est déclaré par la personne.
+
+| Ticket | Outil, modèle, effort | Ce que j'ai demandé | Verdict et raison | Temps estimé → réel | Commit ou PR |
 |---|---|---|---|---|---|
-| #1 | Claude Code, Opus 5.5, effort à compléter | Faire le point sur le dépôt, les issues et les PR, puis créer le carnet (Sprint 0) | À compléter après relecture | 10-15 min → à compléter | À compléter |
-| #2 | Claude Code, Opus 5.5, effort à compléter | Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé | À compléter après relecture | À compléter | À compléter |
+| #1 | Claude Code, Opus 5.5, medium | Faire le point sur le dépôt, les issues et les PR, puis créer le carnet | Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises | 10-15 min → agent 2 min avec #2, humain à compléter | #77 |
+| #2 | Claude Code, Opus 5.5, medium | Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé | À compléter par Maxime : colonne Claude Code et ligne Données manquantes. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit | À compléter → agent 2 min avec #1, humain à compléter | #78 |
+| #3 | Claude Code, Sonnet 5.5 (trailer du commit), effort à compléter par Simon | Mettre en place Vitest et `npm test` | Verdict à compléter par Simon. Dépendance justifiée : Vitest plutôt que `node:test` pour le mode run/watch, les assertions et `it.each`, limitée au développement | À compléter par Simon | #64 |
+| #10 | Claude Code, Opus 5.5, medium | Écrire les tests de caractérisation du panier, des codes promo et de la commande | Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées | À compléter → agent 2 min avec la review de #63 à #67, humain à compléter | #79 |
+| #27 | Claude Code, Opus 5.5, medium | Corriger le tri par prix, test d'abord | Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite | 20 min → agent 1 min, humain à compléter | #80 |
+| Review #63 à #67 | Claude Code, Opus 5.5, medium | Relire les PR de Simon | Accepté, à confirmer par Maxime : le harnais dépend du `data/` local, prouvé en changeant un stock. Fausse alerte de l'IA sur #72 (« supprime la CI ») : elle avait lu une sortie tronquée, écartée en vérifiant les fichiers de la PR | Non estimé → agent 2 min avec #10, humain à compléter | commentaires sur les PR |
