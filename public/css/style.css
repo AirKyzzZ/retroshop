@@ -117,6 +117,10 @@ H3 {
 }
 
 /* ---- accessibilite (#56) ---- */
+/* lien visite sur le fond rouge de la promo : #ff9900 n'y fait que 3,4:1 */
+.promo A:visited {
+  color: #ffcc66;
+}
 A:focus,
 INPUT:focus,
 TEXTAREA:focus {
