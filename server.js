@@ -273,7 +273,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<TD VALIGN=top><FONT SIZE=3><B>' + p.nom + '</B></FONT><BR><BR><FONT SIZE=2>' + p.desc + '</FONT><BR><BR>\n';
         h = h + '<FONT COLOR=#00FF00 SIZE=4><B>' + ttc(p.prix) + ' &euro; TTC</B></FONT><BR><FONT SIZE=1>soit ' + francs(ttc(p.prix)) + ' F</FONT><BR><BR>\n';
         if (p.stock != 0) {
-          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + p.stock + ' disponibles)</FONT><BR><BR>\n';
+          h = h + '<FONT COLOR=#00FF00 SIZE=2><B>EN STOCK</B> (' + escapeHtml(p.stock) + ' disponibles)</FONT><BR><BR>\n';
         } else {
           h = h + '<FONT COLOR=#FF0000 SIZE=2><B>RUPTURE DE STOCK</B></FONT><BR><BR>\n';
         }
@@ -397,7 +397,7 @@ var server = http.createServer(function (req, res) {
         ecrireCommandes(cmds);
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         var h = haut('Commande enregistree');
-        h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + f.nom + ' !</B></FONT><BR><BR>\n';
+        h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + escapeHtml(f.nom) + ' !</B></FONT><BR><BR>\n';
         h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + cart.total + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
         h = h + bas();
         envoyer(res, h, { 'Set-Cookie': ['panier=; path=/', 'remise=0; path=/'] });
@@ -488,13 +488,13 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cmds.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + cmds[i].id + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].date + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].nom + ' (' + cmds[i].email + ')</FONT></TD><TD><FONT SIZE=1>' + cmds[i].total + '</FONT></TD><TD><FONT SIZE=1>' + cmds[i].statut + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + cmds[i].id + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + '<FONT SIZE=3><B>Stock</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
         for (var i = 0; i < produits.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + produits[i].nom + '</FONT></TD><TD><FONT SIZE=1>' + produits[i].stock + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE=' + q.pass + '><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(produits[i].nom) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(produits[i].stock) + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE=' + q.pass + '><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
         }
         h = h + '</TABLE>\n';
       }
