@@ -47,7 +47,7 @@ function cookieRecu(res) {
 }
 
 function totalAffiche(html) {
-  return Number(html.match(/TOTAL A PAYER : (\S+) &euro;/)[1]);
+  return Number(html.match(/TOTAL A PAYER : (-?\d+,\d{2}) &euro;/)[1].replace(',', '.'));
 }
 
 describe('panier', () => {
@@ -67,8 +67,8 @@ describe('panier', () => {
     const html = await panierHtml('panier=3:2|7:1');
     expect(html).toContain('Tapis de souris Dragon');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('<FONT SIZE=2>5.9799999999999995</FONT>');
-    expect(html).toContain('Sous-total : 112.424 &euro;');
+    expect(html).toContain('<FONT SIZE=2>5,98 &euro;</FONT>');
+    expect(html).toContain('Sous-total : 112,42 &euro;');
   });
 
   it('supprime uniquement la ligne demandee', async () => {
@@ -102,14 +102,14 @@ describe('panier', () => {
 
 describe('frais de port et remise', () => {
   it.each([
-    ['5:2', 48.7168],
-    ['5:3', 64.2252],
+    ['5:2', 48.72],
+    ['5:3', 64.23],
   ])('le panier %s donne %s a payer', async (ligne, total) => {
     expect(totalAffiche(await panierHtml('panier=' + ligne))).toBeCloseTo(total);
   });
 
   it('le seuil de gratuite est teste apres la remise', async () => {
-    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBeCloseTo(51.96992);
+    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBe(51.97);
   });
 
   it('les messages annoncent le meme seuil que le calcul', async () => {
@@ -122,7 +122,7 @@ describe('frais de port et remise', () => {
   it('la remise ne porte pas sur les frais de port', async () => {
     const html = await panierHtml('panier=3:2; remise=NOEL10');
     expect(html).toContain('Remise : 10 %');
-    expect(totalAffiche(html)).toBeCloseTo(11.282);
+    expect(totalAffiche(html)).toBe(11.28);
   });
 });
 
@@ -172,7 +172,7 @@ describe('codes promo', () => {
   it.each(['110', '10', '-50', 'abc', '__proto__'])('un cookie remise force a %s ne donne aucune remise', async (remise) => {
     const html = await panierHtml('panier=7:1; remise=' + remise);
     expect(html).toContain('Remise : 0 %');
-    expect(totalAffiche(html)).toBeCloseTo(106.444);
+    expect(totalAffiche(html)).toBe(106.44);
     await valider('panier=7:1; remise=' + remise);
     expect(lire('commandes.json')[3].total).toBeCloseTo(106.444);
   });
@@ -210,7 +210,7 @@ describe('validation de la commande', () => {
     const html = await res.text();
     expect(html).toContain('Merci Client Test !');
     expect(html).toContain('commande n&deg;4');
-    expect(html).toMatch(/Montant : <B>11\.28\d* &euro;<\/B>/);
+    expect(html).toContain('Montant : <B>11,28 &euro;</B>');
     expect(res.headers.getSetCookie()).toEqual(['panier=; path=/', 'remise=0; path=/']);
   });
 

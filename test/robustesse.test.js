@@ -42,7 +42,7 @@ describe('produit inexistant', () => {
   it('le panier ignore la ligne inconnue et garde les autres', async () => {
     const html = await (await get('/?page=panier', 'panier=999:1|3:2')).text();
     expect(html).toContain('Tapis de souris Dragon');
-    expect(html).toContain('Sous-total : 5.9799999999999995 &euro;');
+    expect(html).toContain('Sous-total : 5,98 &euro;');
     await serveurDebout();
   });
 
