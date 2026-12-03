@@ -132,7 +132,6 @@ describe('recherche', () => {
 describe('fichiers statiques', () => {
   it.each([
     ['/css/style.css', 'text/css; charset=utf-8'],
-    ['/js/scripts.js', 'text/javascript; charset=utf-8'],
     ['/img/new.gif', 'image/gif'],
     ['/img/produits/p1.jpg', 'image/jpeg'],
     ['/img/banniere.webp', 'image/webp'],

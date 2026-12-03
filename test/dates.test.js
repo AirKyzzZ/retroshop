@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 
-const { dateIso, afficherDate } = createRequire(import.meta.url)('../lib/dates.js');
+const { dateIso, afficherDate, dateLongue } = createRequire(import.meta.url)('../lib/dates.js');
 
 describe('dateIso', () => {
   it('formate une date fixe en AAAA-MM-JJ (mois de 1 a 12)', () => {
@@ -29,14 +29,13 @@ describe('afficherDate', () => {
   });
 });
 
-describe('date du pied de page (public/js/scripts.js)', () => {
-  it("dateDuJour affiche l'annee sur 4 chiffres", async () => {
-    const fs = await import('node:fs');
-    const vm = await import('node:vm');
-    const code = fs.readFileSync(new URL('../public/js/scripts.js', import.meta.url), 'utf8');
-    const contexte = { document: {}, window: {}, navigator: {}, Date, Array };
-    vm.runInNewContext(code, contexte);
-    const annee = String(new Date().getFullYear());
-    expect(contexte.dateDuJour()).toMatch(new RegExp(' ' + annee + '$'));
+describe('dateLongue (pied de page)', () => {
+  it("ecrit la date en toutes lettres avec l'annee sur 4 chiffres", () => {
+    expect(dateLongue(new Date(2026, 11, 3))).toBe('jeudi 3 decembre 2026');
+    expect(dateLongue(new Date(2004, 0, 1))).toBe('jeudi 1 janvier 2004');
+  });
+
+  it('sans argument, prend la date du jour', () => {
+    expect(dateLongue()).toBe(dateLongue(new Date()));
   });
 });

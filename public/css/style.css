@@ -9,12 +9,6 @@ BODY {
   font-size: 12px;
   color: #ffffff;
   margin: 0px;
-  scrollbar-face-color: #ffcc00;
-  scrollbar-arrow-color: #ff0000;
-  scrollbar-track-color: #000066;
-  scrollbar-3dlight-color: #ffff00;
-  scrollbar-darkshadow-color: #000000;
-  cursor: crosshair;
 }
 
 TD,
@@ -40,7 +34,6 @@ A:hover {
   color: #ff0000;
   background-color: #ffff00;
   text-decoration: none;
-  cursor: hand;
 }
 A:active {
   color: #00ff00;
@@ -68,7 +61,6 @@ HR {
 H1 {
   font-size: 24px !important;
   color: #ff0000 !important;
-  text-decoration: blink;
 }
 H2 {
   font-size: 18px;
@@ -77,6 +69,47 @@ H2 {
 H3 {
   font-size: 14px;
   color: #00ff00;
+}
+
+/* ---- remplacent les balises FONT, CENTER et MARQUEE (#54) ---- */
+.petit {
+  font-size: 10px;
+}
+.moyen {
+  font-size: 14px;
+}
+.grand {
+  font-size: 18px;
+}
+.titre {
+  font-size: 24px;
+}
+.vert {
+  color: #00ff00;
+}
+.jaune {
+  color: #ffff00;
+}
+.rouge {
+  color: #ff0000;
+}
+.gris {
+  color: #999999;
+}
+.blanc {
+  color: #ffffff;
+}
+.centre {
+  text-align: center;
+}
+.centre > TABLE {
+  margin: 0 auto;
+  text-align: left;
+}
+.bandeau {
+  color: #ffff00;
+  font-family: Arial, sans-serif;
+  padding: 2px 4px;
 }
 
 /* ---- impression ---- */

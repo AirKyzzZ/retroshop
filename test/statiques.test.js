@@ -8,8 +8,11 @@ let server;
 
 beforeAll(async () => {
   server = await startServer();
-  // plus aucune page HTML statique dans public/ depuis #48 : on en pose une dans la copie
+  // plus aucune page HTML statique dans public/ depuis #48, ni de script depuis #54 :
+  // on en pose dans la copie
   fs.writeFileSync(server.dir + '/public/page.html', '<p>page</p>');
+  fs.mkdirSync(server.dir + '/public/js');
+  fs.writeFileSync(server.dir + '/public/js/scripts.js', 'var a = 1;');
 });
 afterAll(() => stopServer(server));
 

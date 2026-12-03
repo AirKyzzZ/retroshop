@@ -70,7 +70,7 @@ describe('panier', () => {
     const html = await panierHtml('panier=3:2|7:1');
     expect(html).toContain('Tapis de souris Dragon');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('<FONT SIZE=2>5.9799999999999995</FONT>');
+    expect(html).toContain('<TD>5.9799999999999995</TD>');
     expect(html).toContain('Sous-total : 112.424 &euro;');
   });
 

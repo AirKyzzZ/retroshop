@@ -93,7 +93,9 @@ describe('URL et formulaires', () => {
 
 describe('API depreciees', () => {
   it('le code ne les utilise plus', () => {
-    const code = fs.readFileSync('server.js', 'utf8') + fs.readFileSync('public/js/scripts.js', 'utf8');
+    // public/js/scripts.js a disparu avec #54 : on lit les scripts qui restent
+    const scripts = fs.existsSync('public/js') ? fs.readdirSync('public/js').map((f) => 'public/js/' + f) : [];
+    const code = ['server.js', ...scripts].map((f) => fs.readFileSync(f, 'utf8')).join('');
     expect(code).not.toMatch(/url\.parse|querystring|\bunescape\(|\bescape\(|getYear/);
   });
 
