@@ -4,8 +4,15 @@
   "description": "boutique en ligne",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": "^22.12.0"
   },
   "author": "jmichel",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
 }
