@@ -52,6 +52,10 @@ describe('lib/config.js', () => {
 
   it('PORT invalide : port par defaut', () => {
     expect(chargerConfig({ PORT: 'abc' }).PORT).toBe(8080);
+    for (const port of ['0', '-1', '70000', '65536', '1e4', '80.5', '8080abc', ' ']) {
+      expect(chargerConfig({ PORT: port }).PORT, 'PORT=' + port).toBe(8080);
+    }
+    expect(chargerConfig({ PORT: '65535' }).PORT).toBe(65535);
   });
 });
 
