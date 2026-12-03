@@ -1,0 +1,83 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { startServer, stopServer } from './helpers/server.js';
+
+let server;
+
+beforeAll(async () => {
+  server = await startServer();
+});
+afterAll(() => stopServer(server));
+
+const get = (chemin, cookie) => fetch(server.url + chemin, {
+  redirect: 'manual',
+  headers: cookie ? { Cookie: cookie } : {},
+});
+
+// requete sans la normalisation d'URL faite par fetch
+const statutBrut = (chemin) => new Promise((resolve, reject) => {
+  http.get({ host: '127.0.0.1', port: 8080, path: chemin }, (res) => {
+    res.resume();
+    resolve(res.statusCode);
+  }).on('error', reject);
+});
+
+describe('cookies', () => {
+  it('garde le panier d\'une requete a la suivante', async () => {
+    const ajout = await get('/?page=ajout&id=1&qte=2');
+    const cookie = ajout.headers.get('set-cookie').split(';')[0];
+    expect(cookie).toMatch(/^panier=1%3A2%3A29\.78/);
+    const html = await (await get('/?page=panier', cookie)).text();
+    expect(html).toContain('Cle USB 128 Mo');
+  });
+
+  it('accepte plusieurs espaces avant le nom', async () => {
+    const html = await (await get('/?page=panier', 'a=1;    panier=1%3A1%3A5')).text();
+    expect(html).toContain('Cle USB 128 Mo');
+  });
+
+  it('ne coupe pas une valeur contenant "="', async () => {
+    const html = await (await get('/?page=panier', 'panier=1:1:5=x')).text();
+    expect(html).toContain('<FONT SIZE=2>5=x</FONT>');
+  });
+
+  it('survit a un encodage invalide', async () => {
+    expect((await get('/?page=panier', 'remise=%E9; x=%; sansvaleur')).status).toBe(200);
+    expect((await get('/')).status).toBe(200);
+  });
+});
+
+describe('URL et formulaires', () => {
+  it.each(['/../server.js', '/%2e%2e/server.js', '/img/..%2f..%2fserver.js', '/img\..\..\server.js'])(
+    '%s ne sort pas de public/',
+    async (chemin) => {
+      expect([403, 404]).toContain(await statutBrut(chemin));
+    },
+  );
+
+  it('decode les formulaires POST et ecrit l\'annee sur quatre chiffres', async () => {
+    await fetch(server.url + '/?page=livredor_ajout', {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'nom=Jean+Test&message=a%3Db%26c',
+    });
+    const message = JSON.parse(fs.readFileSync(server.dir + '/data/livredor.json', 'utf8')).pop();
+    expect(message.nom).toBe('Jean Test');
+    expect(message.message).toBe('a=b&c');
+    expect(message.date.split('/')[2]).toBe(String(new Date().getFullYear()));
+  });
+});
+
+describe('API depreciees', () => {
+  it('le code ne les utilise plus', () => {
+    const code = fs.readFileSync('server.js', 'utf8') + fs.readFileSync('public/js/scripts.js', 'utf8');
+    expect(code).not.toMatch(/url\.parse|querystring|\bunescape\(|\bescape\(|getYear/);
+  });
+
+  it('aucun avertissement Node apres des requetes', async () => {
+    await get('/?page=catalogue');
+    expect(server.logs.stderr).toBe('');
+  });
+});
