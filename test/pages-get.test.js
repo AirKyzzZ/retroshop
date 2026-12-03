@@ -124,9 +124,12 @@ describe('recherche', () => {
     expect(html).toContain('Aucun resultat.');
   });
 
-  it('current behaviour: affiche le prix HT', async () => {
-    const { html } = await page('/?page=recherche&mot=Modem');
-    expect(html).toContain('<B>19,90 &euro;</B>');
+  it('affiche le meme prix TTC que le catalogue', async () => {
+    const recherche = (await page('/?page=recherche&mot=Modem')).html;
+    const catalogue = (await page('/?page=catalogue')).html;
+    const prix = (html) => html.match(/Modem 56K externe[\s\S]*?<B>([\d,]+) &euro;<\/B>/)[1];
+    expect(prix(recherche)).toBe(prix(catalogue));
+    expect(prix(recherche)).toMatch(/^\d+,\d{2}$/);
   });
 });
 
