@@ -1,16 +1,16 @@
 # Audit de MEGASHOP 2000
 
-## Avant : etat initial
+## Avant : état initial
 
 Mesures produites par `npm run measure` (`scripts/measure.js`) sur le dernier commit
 avant nos changements. Le commit est extrait dans un dossier temporaire : le dossier
-`data/` du depot n'est pas modifie (le script le verifie).
+`data/` du dépôt n'est pas modifié (le script le vérifie).
 
 - Date : 2026-12-03
-- Commit mesure : `78ac78e`
+- Commit mesuré : `78ac78e`
 - Node : v22.21.0
 - Machine : AMD Ryzen 5 Microsoft Surface (R) Edition, 12 threads, 15 Go, Windows_NT 10.0.26300
-- Lighthouse 13.6.0, Chrome 158.0.0.0, mediane de 3 executions
+- Lighthouse 13.6.0, Chrome 158.0.0.0, médiane de 3 exécutions
 
 ### Lignes de code
 
@@ -23,7 +23,7 @@ avant nos changements. Le commit est extrait dans un dossier temporaire : le dos
 
 ### Pages
 
-| Page | Mode | Requetes | dont en erreur | Poids transfere | FCP | LCP | Load observe |
+| Page | Mode | Requêtes | dont en erreur | Poids transféré | FCP | LCP | Load observé |
 |---|---|---|---|---|---|---|---|
 | accueil | desktop | 29 | 0 | 2062 Ko | 0.28 s | 0.28 s | 0.13 s |
 | accueil | mobile | 29 | 0 | 2062 Ko | 0.94 s | 0.94 s | 0.12 s |
@@ -36,7 +36,7 @@ avant nos changements. Le commit est extrait dans un dossier temporaire : le dos
 
 ### Lighthouse (score sur 100)
 
-| Page | Mode | Performance | Accessibilite | Bonnes pratiques |
+| Page | Mode | Performance | Accessibilité | Bonnes pratiques |
 |---|---|---|---|---|
 | accueil | desktop | 100 | 43 | 92 |
 | accueil | mobile | 100 | 43 | 88 |
@@ -50,13 +50,13 @@ avant nos changements. Le commit est extrait dans un dossier temporaire : le dos
 ### Tests et avertissements
 
 - Fichiers de test dans le commit : 0
-- Avertissements Node apres une premiere requete : aucun avec Node 22.21.0 ; avec Node 24.23.0, 1 avertissement `DEP0169` (`url.parse`), verifie avec `SKIP_LIGHTHOUSE=1 npx -p node@24 node scripts/measure.js`
+- Avertissements Node après une première requête : aucun avec Node 22.21.0 ; avec Node 24.23.0, 1 avertissement `DEP0169` (`url.parse`), vérifié avec `SKIP_LIGHTHOUSE=1 npx -p node@24 node scripts/measure.js`
 
 ### Lecture des chiffres
 
-- Le catalogue pese environ 5,7 Mo (5884 Ko), presque entierement des photos ; sur mobile
-  simule, son LCP atteint 34,5 s.
-- L'accessibilite est le score le plus faible (43 a 45 sur 100).
-- Les temps "FCP" et "LCP" sont simules par Lighthouse (reseau et processeur brides en
-  mobile) ; "Load observe" est le temps reel en local, sans bride.
-- Panier mesure avec le cookie `1:1:29.7804|4:2:5.8604`.
+- Le catalogue pèse environ 5,7 Mo (5884 Ko), presque entièrement des photos ; sur mobile
+  simulé, son LCP atteint 34,5 s.
+- L'accessibilité est le score le plus faible (43 a 45 sur 100).
+- Les temps "FCP" et "LCP" sont simulés par Lighthouse (réseau et processeur bridés en
+  mobile) ; "Load observé" est le temps réel en local, sans bride.
+- Panier mesuré avec le cookie `1:1:29.7804|4:2:5.8604`.
