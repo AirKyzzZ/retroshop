@@ -24,6 +24,7 @@ var echecsAdmin = new Map();
 var DUREE_SESSION = 60 * 60 * 1000;    // une heure
 var sessions = new Map();              // perdues au redemarrage du serveur
 var EURO_EN_FRANCS = 6.55957;
+var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
 var nb_visites = 0;
 
 try {
@@ -66,6 +67,11 @@ function getProduit(id) {
     }
   }
   return null;
+}
+
+// texte sans accents et en minuscules, pour comparer une recherche
+function normaliser(texte) {
+  return String(texte).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 function francs(euros) {
@@ -677,13 +683,15 @@ function traiter(req, res) {
       var h = haut('Recherche');
       h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=recherche><INPUT TYPE=text NAME=mot SIZE=25> <INPUT TYPE=submit VALUE="Chercher"></FORM><BR>\n';
       var mot = q.mot;
+      if (Array.isArray(mot)) { mot = mot[0]; }
       if (mot) {
-        var re = new RegExp(mot);
+        mot = mot.substring(0, RECHERCHE_MAX);
+        var cherche = normaliser(mot);
         var p = lireProduits();
         h = h + '<FONT SIZE=2>Resultats pour : <B>' + escapeHtml(mot) + '</B></FONT><BR><BR>\n';
         var nb = 0;
         for (var i = 0; i < p.length; i++) {
-          if (re.test(p[i].nom)) {
+          if (normaliser(p[i].nom).indexOf(cherche) != -1) {
             h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0' + differe(nb++) + '></A></TD>';
             h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
             h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + p[i].prix + ' &euro;</B></FONT></TD></TR></TABLE>\n';
