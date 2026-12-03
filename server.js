@@ -21,9 +21,40 @@ var EURO_EN_FRANCS = 6.55957;
 var CORPS_MAX = 10 * 1024;   // taille max d'un corps POST (octets)
 var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
 var nb_visites = 0;
-// confirmations en attente : jeton aleatoire (cookie du client) -> numero de commande.
-// En memoire seulement : apres un redemarrage, la page de confirmation est vide.
+// En memoire seulement : apres un redemarrage, les deux tables sont vides.
+// confirmations : jeton aleatoire (cookie du client) -> copie de sa commande, pour que
+// la page ne depende pas d'un numero qui peut etre reutilise.
 var confirmations = {};
+// formulaires de commande distribues et pas encore envoyes : jeton -> date de creation.
+// Chaque jeton ne sert qu'une fois : un double clic ou un F5 ne cree pas deux commandes.
+var formulaires = {};
+var JETON_DUREE = 2 * 60 * 60 * 1000;   // un jeton vit 2 heures
+var JETONS_MAX = 10000;                 // au-dela, on oublie les plus anciens
+
+// retire les jetons trop vieux, puis les plus anciens si la table est pleine
+function purger(table) {
+  var limite = Date.now() - JETON_DUREE;
+  var cles = Object.keys(table);
+  for (var i = 0; i < cles.length; i++) {
+    if (table[cles[i]].cree < limite || cles.length - i > JETONS_MAX) { delete table[cles[i]]; }
+  }
+}
+
+function nouveauJeton(table, valeur) {
+  purger(table);
+  var jeton = crypto.randomBytes(16).toString('hex');
+  valeur.cree = Date.now();
+  table[jeton] = valeur;
+  return jeton;
+}
+
+// vrai si le jeton etait valide ; il ne pourra plus servir
+function consommerJeton(table, jeton) {
+  if (typeof jeton != 'string' || !Object.prototype.hasOwnProperty.call(table, jeton)) { return false; }
+  var valide = table[jeton].cree >= Date.now() - JETON_DUREE;
+  delete table[jeton];
+  return valide;
+}
 
 try {
   nb_visites = parseInt(fs.readFileSync('data/compteur.txt'));
@@ -100,6 +131,7 @@ function lirePanier(req) {
   if (c.panier && c.panier != '') {
     var lignes = c.panier.split('|');
     for (var i = 0; i < lignes.length; i++) {
+      if (lignes[i] == '') { continue; }   // "panier=|" ne contient aucune ligne
       var l = lignes[i].split(':');
       panier.push({ id: l[0], qte: l[1], prix: l[2] });
     }
@@ -231,6 +263,7 @@ function pageCommande(valeurs, erreurs) {
   h = h + listeErreurs('La commande n\'a pas ete enregistree', erreurs);
   h = h + '<FONT SIZE=2>Remplissez le formulaire ci-dessous. Paiement par cheque a l\'ordre de MEGASHOP 2000 sous 8 jours.</FONT><BR><BR>\n';
   h = h + '<FORM ACTION="/?page=valider" METHOD=POST onSubmit="return verif(this)">\n';
+  h = h + '<INPUT TYPE=hidden NAME=jeton VALUE="' + nouveauJeton(formulaires, {}) + '">\n';
   h = h + '<TABLE CELLPADDING=3>' + champ('Nom', 'nom', 30);
   h = h + champ('Email', 'email', 30);
   h = h + champ('Adresse', 'adresse', 30);
@@ -440,7 +473,15 @@ var server = http.createServer(function (req, res) {
     // ================= VALIDATION COMMANDE ===================
     } else if (page == 'valider') {
       lireCorps(req, res, function (corps) {
-        var saisie = validerCommande(querystring.parse(corps));
+        var champs = querystring.parse(corps);
+        // le jeton est consomme avant tout traitement : un second envoi du meme
+        // formulaire, meme simultane, est refuse (le traitement est synchrone)
+        if (!consommerJeton(formulaires, champs.jeton)) {
+          var deja = [{ champ: 'jeton', message: 'Ce formulaire a deja ete envoye ou a expire : verifiez vos commandes avant de le renvoyer' }];
+          envoyer(res, pageCommande(validerCommande(champs).valeurs, deja), null, 409);
+          return;
+        }
+        var saisie = validerCommande(champs);
         if (saisie.erreurs.length > 0) {
           envoyer(res, pageCommande(saisie.valeurs, saisie.erreurs), null, 400);
           return;
@@ -481,8 +522,7 @@ var server = http.createServer(function (req, res) {
         ecrireCommandes(cmds);
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         // Post/Redirect/Get : recharger la confirmation ne renvoie pas le formulaire
-        var jeton = crypto.randomBytes(16).toString('hex');
-        confirmations[jeton] = cmd.id;
+        var jeton = nouveauJeton(confirmations, { id: cmd.id, nom: cmd.nom, date: cmd.date, total: cmd.total });
         rediriger(res, '/?page=confirmation', ['panier=; path=/', 'remise=0; path=/', 'confirmation=' + jeton + '; path=/'], 303);
       });
 
@@ -490,11 +530,9 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'confirmation') {
       var jeton = lireCookies(req).confirmation;
       var cmd = null;
+      purger(confirmations);
       if (jeton && Object.prototype.hasOwnProperty.call(confirmations, jeton)) {
-        var cmds = lireCommandes();
-        for (var i = 0; i < cmds.length; i++) {
-          if (cmds[i].id == confirmations[jeton]) { cmd = cmds[i]; }
-        }
+        cmd = confirmations[jeton];
       }
       var h = haut('Commande enregistree');
       if (cmd == null) {

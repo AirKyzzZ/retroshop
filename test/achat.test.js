@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -18,7 +19,8 @@ async function panierHtml(cookie) {
   return (await get('/?page=panier', cookie)).text();
 }
 
-function valider(cookie, options = {}) {
+async function valider(cookie, options = {}) {
+  const jeton = await jetonCommande(server.url);
   return fetch(server.url + '/?page=valider', {
     method: 'POST',
     ...options,
@@ -29,6 +31,7 @@ function valider(cookie, options = {}) {
       adresse: '1 rue du Test',
       cp: '59000',
       ville: 'LILLE',
+      jeton,
     }),
   });
 }
