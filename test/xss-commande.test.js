@@ -29,9 +29,9 @@ async function commander(champs) {
     // Post/Redirect/Get (#35) : la confirmation est sur la page suivante
     const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
     const conf = await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } });
-    return { status: conf.status, html: Buffer.from(await conf.arrayBuffer()).toString('latin1') };
+    return { status: conf.status, html: Buffer.from(await conf.arrayBuffer()).toString('utf8') };
   }
-  return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('latin1') };
+  return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('utf8') };
 }
 
 const champsPieges = {
@@ -57,7 +57,7 @@ describe('commande et XSS', () => {
 
   it('l\'admin echappe le nom de la commande', async () => {
     const res = await fetch(server.url + '/?page=admin&pass=admin123');
-    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
+    const html = Buffer.from(await res.arrayBuffer()).toString('utf8');
     expect(html).not.toContain(CHARGE);
     expect(html).toContain('Jean &lt;script&gt;alert(1)&lt;/script&gt; (jean@test.fr)');
   });
@@ -77,7 +77,7 @@ describe('commande et XSS', () => {
   it('l\'admin echappe un stock saisi', async () => {
     await fetch(server.url + '/?page=admin&pass=admin123&action=stock&id=1&val=' + encodeURIComponent(CHARGE));
     const res = await fetch(server.url + '/?page=admin&pass=admin123');
-    const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
+    const html = Buffer.from(await res.arrayBuffer()).toString('utf8');
     expect(html).not.toContain(CHARGE);
   });
 

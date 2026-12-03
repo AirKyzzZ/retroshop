@@ -1,0 +1,60 @@
+// Tout le site en UTF-8 (#38) : en-tetes, <meta charset>, corps POST, donnees.
+import fs from 'node:fs';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { startServer, stopServer } from './helpers/server.js';
+
+let server;
+
+beforeAll(async () => {
+  server = await startServer();
+});
+afterAll(() => stopServer(server));
+
+const lire = (fichier) => JSON.parse(fs.readFileSync(path.join(server.dir, 'data', fichier), 'utf8'));
+const TEXTE = 'Café à 5 € 🎉 Noël';
+
+function poster(page, champs, cookie) {
+  return fetch(server.url + '/?page=' + page, {
+    method: 'POST',
+    redirect: 'manual',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...(cookie ? { Cookie: cookie } : {}) },
+    body: new URLSearchParams(champs).toString(),
+  });
+}
+
+describe('UTF-8', () => {
+  it('les pages sont annoncees en UTF-8 (en-tete et meta)', async () => {
+    const res = await fetch(server.url + '/?page=accueil');
+    expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8');
+    expect(await res.text()).toMatch(/<META HTTP-EQUIV="Content-Type" CONTENT="text\/html; charset=utf-8">/);
+  });
+
+  it('livre d\'or : é, € et emoji stockes et reaffiches intacts', async () => {
+    await poster('livredor_ajout', { nom: 'René', message: TEXTE });
+    expect(lire('livredor.json').at(-1)).toMatchObject({ nom: 'René', message: TEXTE });
+    const html = await (await fetch(server.url + '/?page=livredor')).text();
+    expect(html).toContain('René - ');
+    expect(html).toContain(TEXTE);
+    expect(html).not.toContain('�');
+  });
+
+  it('commande : é, € et emoji stockes et reaffiches intacts', async () => {
+    const res = await poster(
+      'valider',
+      { nom: 'Hélène 🎉', email: 'helene@exemple.fr', adresse: '3 allée des Peupliers', cp: '59000', ville: 'Villeneuve-d’Ascq' },
+      'panier=1:1:29.7804',
+    );
+    expect(lire('commandes.json').at(-1)).toMatchObject({ nom: 'Hélène 🎉', adresse: '3 allée des Peupliers', ville: 'Villeneuve-d’Ascq' });
+    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    const conf = await (await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } })).text();
+    expect(conf).toContain('Merci Hélène 🎉 !');
+    const admin = await (await fetch(server.url + '/?page=admin&pass=admin123')).text();
+    expect(admin).toContain('Hélène 🎉 (helene@exemple.fr)');
+  });
+
+  it('recherche : un terme accentue est reaffiche intact', async () => {
+    const html = await (await fetch(server.url + '/?page=recherche&mot=' + encodeURIComponent('clé'))).text();
+    expect(html).toContain('Resultats pour : <B>clé</B>');
+  });
+});

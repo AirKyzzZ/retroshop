@@ -11,7 +11,7 @@ afterAll(() => stopServer(server));
 
 async function chercher(mot) {
   const res = await fetch(server.url + '/?page=recherche&mot=' + encodeURIComponent(mot));
-  return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('latin1') };
+  return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('utf8') };
 }
 
 // identifiants des produits trouves, dans l'ordre d'affichage
