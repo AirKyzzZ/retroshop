@@ -82,7 +82,8 @@ describe('URL et formulaires', () => {
     const message = JSON.parse(fs.readFileSync(server.dir + '/data/livredor.json', 'utf8')).pop();
     expect(message.nom).toBe('Jean Test');
     expect(message.message).toBe('a=b&c');
-    expect(message.date.split('/')[2]).toBe(String(new Date().getFullYear()));
+    // date en ISO 8601 depuis #31 : l'annee vient en premier
+    expect(message.date.split('-')[0]).toBe(String(new Date().getFullYear()));
   });
 });
 
