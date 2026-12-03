@@ -68,7 +68,12 @@ if (!(nb_visites >= 0)) { nb_visites = 0; }
 // une visite = une page HTML envoyee (pas les images, CSS, JS ni les redirections)
 function compterVisite() {
   nb_visites++;
-  fs.writeFileSync('data/compteur.txt', '' + nb_visites);
+  try {
+    fs.writeFileSync('data/compteur.txt', '' + nb_visites);
+  } catch (e) {
+    // le compteur n'est pas vital : on garde la valeur en memoire et on sert la page
+    console.error('compteur de visites non enregistre : ' + e.message);
+  }
 }
 
 // ----------------------------------------------------------
@@ -157,13 +162,19 @@ function panierEnCookie(panier) {
   return 'panier=' + escape(s) + '; path=/';
 }
 
+// envoie une page HTML et compte une visite
 function envoyer(res, html, entetes, statut) {
+  // compte avant d'envoyer : le fichier est a jour quand le client recoit la page
+  compterVisite();
+  repondre(res, html, entetes, statut);
+}
+
+// envoie une page HTML sans compter de visite (page introuvable, fichier absent)
+function repondre(res, html, entetes, statut) {
   var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
   }
-  // compte avant d'envoyer : le fichier est a jour quand le client recoit la page
-  compterVisite();
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
 }
@@ -172,7 +183,8 @@ function pageIntrouvable(res) {
   var h = haut('Erreur');
   h = h + '<FONT SIZE=3 COLOR=#FF0000><B>Erreur 404 - Page introuvable</B></FONT><BR><BR><A HREF="/?page=accueil">Retour a l\'accueil</A>\n';
   h = h + bas();
-  envoyer(res, h, null, 404);
+  // une page introuvable (fichier absent, favicon) ne compte pas de visite (#34)
+  repondre(res, h, null, 404);
 }
 
 // lit le corps d'un POST ; au-dela de CORPS_MAX octets, repond 413 et

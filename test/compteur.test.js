@@ -18,3 +18,34 @@ describe('compteur illisible (#34)', () => {
     }
   });
 });
+
+describe('compteur et pages introuvables (#34)', () => {
+  it('une page avec des fichiers absents (favicon, image) compte pour une visite', async () => {
+    const autre = await startServer({ donnees: { 'compteur.txt': '10' } });
+    try {
+      await fetch(autre.url + '/?page=contact');
+      await fetch(autre.url + '/favicon.ico');
+      await fetch(autre.url + '/nimg.gif');
+      await fetch(autre.url + '/?page=inconnue');
+      expect(fs.readFileSync(path.join(autre.dir, 'data/compteur.txt'), 'utf8')).toBe('11');
+    } finally {
+      await stopServer(autre);
+    }
+  });
+
+  it("un compteur impossible a ecrire ne fait pas tomber le serveur", async () => {
+    const autre = await startServer({ donnees: { 'compteur.txt': '10' } });
+    const fichier = path.join(autre.dir, 'data/compteur.txt');
+    try {
+      fs.chmodSync(fichier, 0o000);
+      const res = await fetch(autre.url + '/?page=contact');
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain('Vous etes le visiteur n&deg;<BR><B>11</B>');
+      expect((await fetch(autre.url + '/?page=contact')).status).toBe(200);
+      expect(autre.logs.stderr).toContain('compteur');
+    } finally {
+      fs.chmodSync(fichier, 0o644);
+      await stopServer(autre);
+    }
+  });
+});
