@@ -49,7 +49,11 @@ describe('computeCart', () => {
 
   it('un panier vide ne coute que le port', () => {
     expect(computeCart([], products, undefined)).toEqual({
-      lines: [], subtotal: 0, discount: 0, shipping: 5.9, total: 5.9,
+      lines: [],
+      subtotal: 0,
+      discount: 0,
+      shipping: 5.9,
+      total: 5.9,
     });
   });
 

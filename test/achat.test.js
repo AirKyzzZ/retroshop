@@ -160,7 +160,10 @@ describe('validation de la commande', () => {
       adresse: '1 rue du Test',
       cp: '59000',
       ville: 'LILLE',
-      lignes: [{ id: '3', qte: '2', prix: '10' }, { id: '7', qte: '1', prix: '40' }],
+      lignes: [
+        { id: '3', qte: '2', prix: '10' },
+        { id: '7', qte: '1', prix: '40' },
+      ],
       total: 54,
       statut: 'nouvelle',
     });

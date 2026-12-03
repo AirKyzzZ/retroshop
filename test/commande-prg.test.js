@@ -13,7 +13,13 @@ beforeAll(async () => {
 afterAll(() => stopServer(server));
 
 const lire = (fichier) => JSON.parse(fs.readFileSync(path.join(server.dir, 'data', fichier), 'utf8'));
-const valide = { nom: 'Jean Dupont', email: 'jean@exemple.fr', adresse: '1 rue de la Paix', cp: '59000', ville: 'Lille' };
+const valide = {
+  nom: 'Jean Dupont',
+  email: 'jean@exemple.fr',
+  adresse: '1 rue de la Paix',
+  cp: '59000',
+  ville: 'Lille',
+};
 
 async function poster(cookie, champs = valide, jeton) {
   return fetch(server.url + '/?page=valider', {
@@ -28,10 +34,14 @@ const confirmation = async (res) =>
   (await fetch(server.url + '/?page=confirmation', { headers: { Cookie: cookiesDe(res) } })).text();
 
 // cookies "nom=valeur" poses par une reponse, a renvoyer tels quels
-const cookiesDe = (res) => res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+const cookiesDe = (res) =>
+  res.headers
+    .getSetCookie()
+    .map((c) => c.split(';')[0])
+    .join('; ');
 
 describe('commande et panier vide', () => {
-  it('sans panier : refusee avec un message clair, rien n\'est enregistre', async () => {
+  it("sans panier : refusee avec un message clair, rien n'est enregistre", async () => {
     const avant = lire('commandes.json').length;
     const res = await poster();
     const html = await res.text();
@@ -85,12 +95,12 @@ describe('Post/Redirect/Get', () => {
     expect(lire('commandes.json')).toHaveLength(avant);
   });
 
-  it('deux POST simultanes du meme formulaire ne creent qu\'une commande', async () => {
+  it("deux POST simultanes du meme formulaire ne creent qu'une commande", async () => {
     const avant = lire('commandes.json').length;
     const jeton = await jetonCommande(server.url);
-    const statuts = (
-      await Promise.all([1, 2].map(() => poster('panier=1:1:29.7804', valide, jeton)))
-    ).map((r) => r.status);
+    const statuts = (await Promise.all([1, 2].map(() => poster('panier=1:1:29.7804', valide, jeton)))).map(
+      (r) => r.status,
+    );
     expect(statuts.sort()).toEqual([303, 409]);
     expect(lire('commandes.json')).toHaveLength(avant + 1);
   });

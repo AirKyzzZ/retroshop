@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 const { validerCommande, validerMessage } = createRequire(import.meta.url)('../lib/validation.js');
 
-const valide = { nom: 'Jean Dupont', email: 'jean.dupont@exemple.fr', adresse: '1 rue de la Paix', cp: '59000', ville: 'Lille' };
+const valide = {
+  nom: 'Jean Dupont',
+  email: 'jean.dupont@exemple.fr',
+  adresse: '1 rue de la Paix',
+  cp: '59000',
+  ville: 'Lille',
+};
 const champsEnErreur = (f) => validerCommande(f).erreurs.map((e) => e.champ);
 
 describe('validerCommande', () => {
@@ -45,13 +51,18 @@ describe('validerCommande', () => {
   });
 
   it('message lisible par champ', () => {
-    expect(validerCommande({ ...valide, email: 'x' }).erreurs).toEqual([{ champ: 'email', message: 'Email : adresse e-mail invalide' }]);
+    expect(validerCommande({ ...valide, email: 'x' }).erreurs).toEqual([
+      { champ: 'email', message: 'Email : adresse e-mail invalide' },
+    ]);
   });
 });
 
 describe('validerMessage', () => {
   it('accepte un message complet', () => {
-    expect(validerMessage({ nom: ' Paul ', message: 'Bonjour' })).toEqual({ valeurs: { nom: 'Paul', message: 'Bonjour' }, erreurs: [] });
+    expect(validerMessage({ nom: ' Paul ', message: 'Bonjour' })).toEqual({
+      valeurs: { nom: 'Paul', message: 'Bonjour' },
+      erreurs: [],
+    });
   });
 
   it('nom et message obligatoires', () => {
@@ -60,7 +71,10 @@ describe('validerMessage', () => {
 
   it('longueurs max : nom 50, message 1000', () => {
     expect(validerMessage({ nom: 'a'.repeat(50), message: 'm'.repeat(1000) }).erreurs).toEqual([]);
-    expect(validerMessage({ nom: 'a'.repeat(51), message: 'm'.repeat(1001) }).erreurs.map((e) => e.champ)).toEqual(['nom', 'message']);
+    expect(validerMessage({ nom: 'a'.repeat(51), message: 'm'.repeat(1001) }).erreurs.map((e) => e.champ)).toEqual([
+      'nom',
+      'message',
+    ]);
   });
 
   it('un saut de ligne envoye en CRLF compte pour 1, comme MAXLENGTH dans le navigateur', () => {
@@ -68,6 +82,8 @@ describe('validerMessage', () => {
     const r = validerMessage({ nom: 'Paul', message });
     expect(r.erreurs).toEqual([]);
     expect(r.valeurs.message).toBe('ab\n'.repeat(249) + 'ab');
-    expect(validerMessage({ nom: 'Paul', message: 'ab\r\n'.repeat(334) }).erreurs.map((e) => e.champ)).toEqual(['message']);
+    expect(validerMessage({ nom: 'Paul', message: 'ab\r\n'.repeat(334) }).erreurs.map((e) => e.champ)).toEqual([
+      'message',
+    ]);
   });
 });

@@ -42,7 +42,7 @@ function dateAfficheeDuJour() {
   return deux(d.getDate()) + '/' + deux(d.getMonth() + 1) + '/' + d.getFullYear();
 }
 
-describe('livre d\'or', () => {
+describe("livre d'or", () => {
   it('affiche les messages du plus recent au plus ancien', async () => {
     const { html } = await page('/?page=livredor');
     const ordre = ['Mme Lefebvre', 'xX_Kevin_Xx', 'Gaston59'].map((nom) => html.indexOf(nom));
@@ -50,7 +50,7 @@ describe('livre d\'or', () => {
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
   });
 
-  it('POST livredor_ajout enregistre le message puis redirige vers le livre d\'or', async () => {
+  it("POST livredor_ajout enregistre le message puis redirige vers le livre d'or", async () => {
     const r = await poster('/?page=livredor_ajout', { nom: 'Testeur', message: 'Bonjour le livre' });
     expect(r.status).toBe(302);
     expect(r.headers.get('location')).toBe('/?page=livredor');
@@ -85,12 +85,12 @@ describe('livre d\'or', () => {
     expect(r2.html).toContain('>mon &lt;b&gt;texte&lt;/b&gt;</TEXTAREA>');
   });
 
-  it('les espaces de bord sont retires a l\'enregistrement (#42)', async () => {
+  it("les espaces de bord sont retires a l'enregistrement (#42)", async () => {
     await poster('/?page=livredor_ajout', { nom: '  Zoe  ', message: '  Coucou  ' });
     expect(lireDonnees('livredor.json').at(-1)).toMatchObject({ nom: 'Zoe', message: 'Coucou' });
   });
 
-  it('le nom et le message sont echappes a l\'affichage (#16)', async () => {
+  it("le nom et le message sont echappes a l'affichage (#16)", async () => {
     await poster('/?page=livredor_ajout', { nom: '<i>pirate</i>', message: '<script>alert(1)</script>' });
     const { html } = await page('/?page=livredor');
     expect(html).not.toContain('<i>pirate</i>');
@@ -129,7 +129,7 @@ describe('administration', () => {
     expect(server.logs.stdout).toContain('pass=admin123');
   });
 
-  it('les champs des commandes sont echappes dans l\'admin (#17)', async () => {
+  it("les champs des commandes sont echappes dans l'admin (#17)", async () => {
     const { html } = await page('/?page=admin&pass=admin123');
     expect(html).not.toContain('<b>DUPONT</b>');
     expect(html).toContain('&lt;b&gt;DUPONT&lt;/b&gt; Christophe');
@@ -179,13 +179,13 @@ describe('compteur de visites', () => {
 });
 
 describe('dates (#31)', () => {
-  it('les anciennes dates du livre d\'or sont affichees en JJ/MM/AAAA', async () => {
+  it("les anciennes dates du livre d'or sont affichees en JJ/MM/AAAA", async () => {
     const { html } = await page('/?page=livredor');
     expect(html).toContain('Gaston59 - 03/09/2004');
     expect(html).toContain('Mme Lefebvre - 04/11/2004');
   });
 
-  it('les anciennes dates des commandes sont affichees en JJ/MM/AAAA dans l\'admin', async () => {
+  it("les anciennes dates des commandes sont affichees en JJ/MM/AAAA dans l'admin", async () => {
     const { html } = await page('/?page=admin&pass=admin123');
     expect(html).toContain('<FONT SIZE=1>15/10/2004</FONT>');
     expect(html).not.toContain('15/9/104');
@@ -196,10 +196,20 @@ describe('dates (#31)', () => {
       method: 'POST',
       redirect: 'manual',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
-      body: new URLSearchParams({ nom: 'Date', email: 'date@test.fr', adresse: '1 rue', cp: '59000', ville: 'Lille', jeton: await jetonCommande(server.url) }).toString(),
+      body: new URLSearchParams({
+        nom: 'Date',
+        email: 'date@test.fr',
+        adresse: '1 rue',
+        cp: '59000',
+        ville: 'Lille',
+        jeton: await jetonCommande(server.url),
+      }).toString(),
     });
     expect(lireDonnees('commandes.json').at(-1).date).toMatch(new RegExp('^' + dateIsoDuJour() + '$'));
-    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    const cookies = res.headers
+      .getSetCookie()
+      .map((c) => c.split(';')[0])
+      .join('; ');
     const conf = await (await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } })).text();
     expect(conf).toContain(' du ' + dateAfficheeDuJour() + ' a bien ete enregistree');
   });

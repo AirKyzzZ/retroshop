@@ -5,47 +5,88 @@
 BODY {
   background-image: url(/img/bg.gif);
   background-color: #000080;
-  font-family: "Comic Sans MS", Verdana, Arial, Helvetica, sans-serif;
+  font-family: 'Comic Sans MS', Verdana, Arial, Helvetica, sans-serif;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
   margin: 0px;
-  scrollbar-face-color: #FFCC00;
-  scrollbar-arrow-color: #FF0000;
+  scrollbar-face-color: #ffcc00;
+  scrollbar-arrow-color: #ff0000;
   scrollbar-track-color: #000066;
-  scrollbar-3dlight-color: #FFFF00;
+  scrollbar-3dlight-color: #ffff00;
   scrollbar-darkshadow-color: #000000;
   cursor: crosshair;
 }
 
-TD, TH, P, DIV, SPAN, LI {
-  font-family: "Comic Sans MS", Verdana, Arial;
+TD,
+TH,
+P,
+DIV,
+SPAN,
+LI {
+  font-family: 'Comic Sans MS', Verdana, Arial;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
-A:link    { color: #FFFF00; text-decoration: underline; }
-A:visited { color: #FF9900; text-decoration: underline; }
-A:hover   { color: #FF0000; background-color: #FFFF00; text-decoration: none; cursor: hand; }
-A:active  { color: #00FF00; }
+A:link {
+  color: #ffff00;
+  text-decoration: underline;
+}
+A:visited {
+  color: #ff9900;
+  text-decoration: underline;
+}
+A:hover {
+  color: #ff0000;
+  background-color: #ffff00;
+  text-decoration: none;
+  cursor: hand;
+}
+A:active {
+  color: #00ff00;
+}
 
-IMG { border: 0px; }
+IMG {
+  border: 0px;
+}
 
-INPUT, TEXTAREA, SELECT {
-  font-family: "Courier New", Courier;
+INPUT,
+TEXTAREA,
+SELECT {
+  font-family: 'Courier New', Courier;
   font-size: 11px;
   color: #000000;
-  background-color: #FFFFCC;
-  border: 2px solid #FF0000;
+  background-color: #ffffcc;
+  border: 2px solid #ff0000;
 }
 
-HR { color: #FF0000; height: 3px; }
+HR {
+  color: #ff0000;
+  height: 3px;
+}
 
-H1 { font-size: 24px !important; color: #FF0000 !important; text-decoration: blink; }
-H2 { font-size: 18px; color: #FFFF00; }
-H3 { font-size: 14px; color: #00FF00; }
+H1 {
+  font-size: 24px !important;
+  color: #ff0000 !important;
+  text-decoration: blink;
+}
+H2 {
+  font-size: 18px;
+  color: #ffff00;
+}
+H3 {
+  font-size: 14px;
+  color: #00ff00;
+}
 
 /* ---- impression ---- */
 @media print {
-  BODY { background-image: none; background-color: #FFFFFF; color: #000000; }
-  A { color: #000000; }
+  BODY {
+    background-image: none;
+    background-color: #ffffff;
+    color: #000000;
+  }
+  A {
+    color: #000000;
+  }
 }

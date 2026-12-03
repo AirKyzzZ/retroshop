@@ -25,7 +25,9 @@ function brut(chemin) {
   return new Promise((resolve, reject) => {
     const req = http.request({ host: '127.0.0.1', port: 8080, path: chemin }, (res) => {
       let corps = '';
-      res.on('data', (d) => { corps += d; });
+      res.on('data', (d) => {
+        corps += d;
+      });
       res.on('end', () => resolve({ status: res.statusCode, corps }));
     });
     req.on('error', reject);
