@@ -64,11 +64,13 @@ describe('livre d\'or', () => {
     expect(lireDonnees('livredor.json').at(-1)).toMatchObject({ nom: '', message: '' });
   });
 
-  it('current behaviour: le HTML d\'un message est reinjecte tel quel', async () => {
+  it('le nom et le message sont echappes a l\'affichage (#16)', async () => {
     await poster('/?page=livredor_ajout', { nom: '<i>pirate</i>', message: '<script>alert(1)</script>' });
     const { html } = await page('/?page=livredor');
-    expect(html).toContain('<i>pirate</i>');
-    expect(html).toContain('<script>alert(1)</script>');
+    expect(html).not.toContain('<i>pirate</i>');
+    expect(html).not.toContain('<script>alert(1)</script>');
+    expect(html).toContain('&lt;i&gt;pirate&lt;/i&gt;');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
   });
 });
 
