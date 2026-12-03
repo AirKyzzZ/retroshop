@@ -572,7 +572,8 @@ var server = http.createServer(function (req, res) {
       var mot = q.mot;
       if (Array.isArray(mot)) { mot = mot[0]; }
       if (mot) {
-        mot = mot.substring(0, RECHERCHE_MAX);
+        // compte en caracteres, pas en unites UTF-16 : un emoji n'est jamais coupe en deux
+        mot = Array.from(mot).slice(0, RECHERCHE_MAX).join('');
         // un accent seul ou des espaces donnent un terme vide, qui trouverait tout
         var cherche = normaliser(mot).trim();
         var p = lireProduits();

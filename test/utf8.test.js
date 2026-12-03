@@ -54,6 +54,13 @@ describe('UTF-8', () => {
     expect(admin).toContain('Hélène 🎉 (helene@exemple.fr)');
   });
 
+  it('recherche : un emoji a la limite des 50 caracteres n\'est pas coupe en deux', async () => {
+    const mot = 'a'.repeat(49) + '🎉🎉';
+    const html = await (await fetch(server.url + '/?page=recherche&mot=' + encodeURIComponent(mot))).text();
+    expect(html).toContain('Resultats pour : <B>' + 'a'.repeat(49) + '🎉</B>');
+    expect(html).not.toContain('\uFFFD');
+  });
+
   it('recherche : un terme accentue est reaffiche intact', async () => {
     const html = await (await fetch(server.url + '/?page=recherche&mot=' + encodeURIComponent('clé'))).text();
     expect(html).toContain('Resultats pour : <B>clé</B>');
