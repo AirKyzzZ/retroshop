@@ -411,7 +411,7 @@ var server = http.createServer(function (req, res) {
       if (mot) {
         var re = new RegExp(mot);
         var p = lireProduits();
-        h = h + '<FONT SIZE=2>Resultats pour : <B>' + mot + '</B></FONT><BR><BR>\n';
+        h = h + '<FONT SIZE=2>Resultats pour : <B>' + escapeHtml(mot) + '</B></FONT><BR><BR>\n';
         var nb = 0;
         for (var i = 0; i < p.length; i++) {
           if (re.test(p[i].nom)) {
