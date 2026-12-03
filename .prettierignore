@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+# donnees : jamais modifiees par un outil (voir AGENTS.md)
+data/
+test/fixtures/
+# documentation redigee a la main
+*.md
