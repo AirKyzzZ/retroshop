@@ -160,3 +160,17 @@ relecture à la main par un membre de l'équipe reste à faire.
   personnes concernées.
 - **Suite :** le remplacement des données par un jeu d'exemple séparé des données d'exécution est
   suivi dans [#49](https://github.com/AirKyzzZ/retroshop/issues/49).
+
+### HTTPS et paiement par carte : hors périmètre ([#44](https://github.com/AirKyzzZ/retroshop/issues/44))
+
+Les deux sont demandés dans `OLD/NOTES.txt`.
+
+- **HTTPS — non traité.** Il dépend du déploiement (nom de domaine, certificat, hébergement), hors
+  de portée du projet. Conséquence : le mot de passe admin, les cookies et les données de commande
+  circulent en clair. **Piste :** un reverse proxy qui termine le TLS (Caddy ou nginx avec
+  Let's Encrypt) devant le serveur Node, puis cookies `Secure` et en-tête
+  `Strict-Transport-Security`.
+- **Paiement par carte — non traité.** Un paiement réel demande un contrat avec un prestataire et
+  des obligations PCI DSS. Le paiement par chèque est conservé. **Piste :** un prestataire de
+  paiement avec page hébergée (Stripe Checkout, ou l'offre de la banque), pour que les numéros de
+  carte ne passent jamais par le serveur.
