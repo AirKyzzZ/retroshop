@@ -35,7 +35,8 @@ async function attendreDemarrage(child, logs) {
   throw new Error('Le serveur ne repond pas sur le port ' + PORT);
 }
 
-export async function startServer({ env = {} } = {}) {
+// donnees : { 'compteur.txt': '' } remplace des fichiers de data/ dans la copie
+export async function startServer({ env = {}, donnees = {} } = {}) {
   if (await portOuvert()) {
     throw new Error('Le port ' + PORT + ' est deja utilise : arretez le serveur local avant les tests.');
   }
@@ -43,6 +44,9 @@ export async function startServer({ env = {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-test-'));
   for (const [source, nom] of [['server.js', 'server.js'], ['lib', 'lib'], ['public', 'public'], ['test/fixtures/data', 'data']]) {
     fs.cpSync(path.join(ROOT, source), path.join(dir, nom), { recursive: true });
+  }
+  for (const [fichier, contenu] of Object.entries(donnees)) {
+    fs.writeFileSync(path.join(dir, 'data', fichier), contenu);
   }
 
   const logs = { stdout: '', stderr: '' };
