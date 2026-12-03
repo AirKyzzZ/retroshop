@@ -24,6 +24,12 @@ async function commander(champs) {
     },
     body: new URLSearchParams(champs).toString(),
   });
+  if (res.status === 303) {
+    // Post/Redirect/Get (#35) : la confirmation est sur la page suivante
+    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    const conf = await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } });
+    return { status: conf.status, html: Buffer.from(await conf.arrayBuffer()).toString('latin1') };
+  }
   return { status: res.status, html: Buffer.from(await res.arrayBuffer()).toString('latin1') };
 }
 
