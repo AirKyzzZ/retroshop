@@ -18,8 +18,10 @@ var validerCommande = require('./lib/validation.js').validerCommande;
 var validerMessage = require('./lib/validation.js').validerMessage;
 var dates = require('./lib/dates.js');
 var cheminStatique = require('./lib/statique.js').cheminStatique;
+var config = require('./lib/config.js');
 
-var PORT = 8080;
+// valeurs dans lib/config.js
+var PORT = config.PORT;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 // sans mot de passe dans l'environnement, l'administration est desactivee
 var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
@@ -28,10 +30,10 @@ var DUREE_BLOCAGE = 15 * 60 * 1000;    // puis attente de 15 minutes
 var echecsAdmin = new Map();
 var DUREE_SESSION = 60 * 60 * 1000;    // une heure
 var sessions = new Map();              // perdues au redemarrage du serveur
-var EURO_EN_FRANCS = 6.55957;
-var RACINE_STATIQUE = path.resolve('public');
-var CORPS_MAX = 10 * 1024;   // taille max d'un corps POST (octets)
-var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
+var EURO_EN_FRANCS = config.EURO_EN_FRANCS;
+var RACINE_STATIQUE = config.PUBLIC_DIR;
+var CORPS_MAX = config.CORPS_MAX;
+var RECHERCHE_MAX = config.RECHERCHE_MAX;
 var nb_visites = 0;
 // En memoire seulement : apres un redemarrage, les deux tables sont vides.
 // confirmations : jeton aleatoire (cookie du client) -> copie de sa commande, pour que
@@ -68,9 +70,14 @@ function consommerJeton(table, jeton) {
   return valide;
 }
 
+// chemin d'un fichier de donnees (data/ ou DATA_DIR)
+function fichierDonnees(nom) {
+  return path.join(config.DATA_DIR, nom);
+}
+
 // fichier absent, vide ou corrompu : on repart de 0
 try {
-  nb_visites = parseInt(fs.readFileSync('data/compteur.txt', 'utf8'), 10);
+  nb_visites = parseInt(fs.readFileSync(fichierDonnees('compteur.txt'), 'utf8'), 10);
 } catch (e) {
   nb_visites = 0;
 }
@@ -80,7 +87,7 @@ if (!(nb_visites >= 0)) { nb_visites = 0; }
 function compterVisite() {
   nb_visites++;
   try {
-    fs.writeFileSync('data/compteur.txt', '' + nb_visites);
+    fs.writeFileSync(fichierDonnees('compteur.txt'), '' + nb_visites);
   } catch (e) {
     // le compteur n'est pas vital : on garde la valeur en memoire et on sert la page
     console.error('compteur de visites non enregistre : ' + e.message);
@@ -91,25 +98,25 @@ function compterVisite() {
 //  FONCTIONS (on les a mises en haut c'est plus facile)
 // ----------------------------------------------------------
 function lireProduits() {
-  var contenu = fs.readFileSync('data/produits.json', 'utf8');
+  var contenu = fs.readFileSync(fichierDonnees('produits.json'), 'utf8');
   return JSON.parse(contenu);
 }
 
 function ecrireProduits(p) {
-  fs.writeFileSync('data/produits.json', JSON.stringify(p));
+  fs.writeFileSync(fichierDonnees('produits.json'), JSON.stringify(p));
 }
 
 function lireCommandes() {
-  var contenu = fs.readFileSync('data/commandes.json', 'utf8');
+  var contenu = fs.readFileSync(fichierDonnees('commandes.json'), 'utf8');
   return JSON.parse(contenu);
 }
 
 function ecrireCommandes(c) {
-  fs.writeFileSync('data/commandes.json', JSON.stringify(c));
+  fs.writeFileSync(fichierDonnees('commandes.json'), JSON.stringify(c));
 }
 
 function lireLivreDor() {
-  var contenu = fs.readFileSync('data/livredor.json', 'utf8');
+  var contenu = fs.readFileSync(fichierDonnees('livredor.json'), 'utf8');
   return JSON.parse(contenu);
 }
 
@@ -774,10 +781,8 @@ function traiter(req, res) {
       var c = lireCookies(req);
       var remise = 0;
       if (c.remise) { remise = parseInt(c.remise); }
-      if (q.code == 'NOEL10') {
-        remise = remise + 10;
-      } else if (q.code == 'BIENVENUE5') {
-        remise = remise + 5;
+      if (typeof q.code == 'string' && Object.prototype.hasOwnProperty.call(config.CODES_PROMO, q.code)) {
+        remise = remise + config.CODES_PROMO[q.code];
       } else {
         // code invalide : on dit rien
       }
@@ -897,7 +902,7 @@ function traiter(req, res) {
         var f = saisie.valeurs;
         var m = lireLivreDor();
         m.push({ nom: f.nom, message: f.message, date: dates.dateIso() });
-        fs.writeFileSync('data/livredor.json', JSON.stringify(m));
+        fs.writeFileSync(fichierDonnees('livredor.json'), JSON.stringify(m));
         rediriger(res, '/?page=livredor');
       }); });
 
