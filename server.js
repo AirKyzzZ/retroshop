@@ -7,6 +7,7 @@ var http = require('http');
 var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
+var stockage = require('./lib/stockage');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
 var availableStock = cartLib.availableStock;
@@ -38,17 +39,15 @@ try {
 //  FONCTIONS (on les a mises en haut c'est plus facile)
 // ----------------------------------------------------------
 function lireProduits() {
-  var contenu = fs.readFileSync('data/produits.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/produits.json');
 }
 
 function ecrireProduits(p) {
-  fs.writeFileSync('data/produits.json', JSON.stringify(p));
+  stockage.writeJson('data/produits.json', p);
 }
 
 function lireCommandes() {
-  var contenu = fs.readFileSync('data/commandes.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/commandes.json');
 }
 
 function prochainId(cmds) {
@@ -56,12 +55,11 @@ function prochainId(cmds) {
 }
 
 function ecrireCommandes(c) {
-  fs.writeFileSync('data/commandes.json', JSON.stringify(c));
+  stockage.writeJson('data/commandes.json', c);
 }
 
 function lireLivreDor() {
-  var contenu = fs.readFileSync('data/livredor.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/livredor.json');
 }
 
 function getProduit(id) {
@@ -429,7 +427,6 @@ function traiter(req, res) {
         for (var i = 0; i < cart.lines.length; i++) {
           cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
-        ecrireProduits(produits);
         var d = new Date();
         var cmd = {
           id: prochainId(cmds),
@@ -445,6 +442,7 @@ function traiter(req, res) {
         };
         cmds.push(cmd);
         ecrireCommandes(cmds);
+        ecrireProduits(produits);
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         var h = haut('Commande enregistree');
         h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + f.nom + ' !</B></FONT><BR><BR>\n';
@@ -496,7 +494,7 @@ function traiter(req, res) {
         var m = lireLivreDor();
         var d = new Date();
         m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
-        fs.writeFileSync('data/livredor.json', JSON.stringify(m));
+        stockage.writeJson('data/livredor.json', m);
         rediriger(res, '/?page=livredor');
       }); });
 
@@ -573,5 +571,13 @@ var server = http.createServer(function (req, res) {
   proteger(res, function () { traiter(req, res); });
 });
 
+try {
+  stockage.checkList('data/produits.json');
+  stockage.checkList('data/commandes.json');
+  stockage.checkList('data/livredor.json');
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 server.listen(PORT);
 console.log('MEGASHOP 2000 demarre sur le port ' + PORT);
