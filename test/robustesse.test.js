@@ -35,18 +35,18 @@ describe('produit inexistant', () => {
   });
 
   it('un id inconnu deja dans le cookie ne fait pas passer l\'ajout', async () => {
-    expect((await get('/?page=ajout&id=999&qte=1', 'panier=999:1:10')).status).toBe(404);
+    expect((await get('/?page=ajout&id=999&qte=1', 'panier=999:1')).status).toBe(404);
     await serveurDebout();
   });
 
   it('le panier ignore la ligne inconnue et garde les autres', async () => {
-    const html = await (await get('/?page=panier', 'panier=999:1:1000|3:2:10')).text();
+    const html = await (await get('/?page=panier', 'panier=999:1|3:2')).text();
     expect(html).toContain('Tapis de souris Dragon');
-    expect(html).toContain('Sous-total : 20 &euro;');
+    expect(html).toContain('Sous-total : 5.9799999999999995 &euro;');
     await serveurDebout();
   });
 
-  it.each(['panier=999:1:10', 'panier=abc', 'panier=|'])('le cookie %s donne un panier vide', async (cookie) => {
+  it.each(['panier=999:1', 'panier=abc', 'panier=|'])('le cookie %s donne un panier vide', async (cookie) => {
     const res = await get('/?page=panier', cookie);
     expect(res.status).toBe(200);
     expect(await res.text()).toContain('Votre panier est vide');
@@ -54,10 +54,10 @@ describe('produit inexistant', () => {
   });
 
   it('la commande n\'enregistre pas la ligne inconnue', async () => {
-    await valider('panier=999:1:1000|3:2:10');
+    await valider('panier=999:1|3:2');
     const commande = JSON.parse(fs.readFileSync(fichier('commandes.json'), 'utf8'))[3];
-    expect(commande.lignes).toEqual([{ id: '3', qte: '2', prix: '10' }]);
-    expect(commande.total).toBeCloseTo(25.9);
+    expect(commande.lignes).toEqual([{ id: '3', qte: 2, prix: 2.9899999999999998 }]);
+    expect(commande.total).toBeCloseTo(11.88);
   });
 });
 
