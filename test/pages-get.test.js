@@ -55,12 +55,12 @@ describe('accueil', () => {
     expect(html).toContain('Cle USB 128 Mo');
     expect(html).toContain('Souris optique 3 boutons PS/2');
     expect(html).toContain('Tapis de souris Dragon');
-    expect(html).toContain('8.2524 &euro; TTC');
+    expect(html).toContain('8,25 &euro; TTC');
   });
 
-  it('current behaviour: prix TTC non arrondis', async () => {
+  it('prix TTC arrondis a deux decimales', async () => {
     const { html } = await page('/?page=accueil');
-    expect(html).toContain('29.780399999999997 &euro; TTC');
+    expect(html).toContain('29,78 &euro; TTC');
   });
 });
 
@@ -68,8 +68,8 @@ describe('catalogue', () => {
   it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros et en francs', async () => {
     const { html } = await page('/?page=catalogue');
     expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(html).toContain('106.444 &euro;');
-    expect(html).toMatch(/\(698\.\d+ F\)/);
+    expect(html).toContain('106,44 &euro;');
+    expect(html).toContain('(698,23 F)');
   });
 
   it('tri=prix trie par prix numerique croissant', async () => {
@@ -99,8 +99,8 @@ describe('fiche produit', () => {
   it('affiche le nom, le prix, les francs et le stock', async () => {
     const { html } = await page('/?page=produit&id=7');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('106.444 &euro; TTC');
-    expect(html).toMatch(/soit 698\.\d+ F/);
+    expect(html).toContain('106,44 &euro; TTC');
+    expect(html).toContain('soit 698,23 F');
     expect(html).toContain('(5 disponibles)');
   });
 
@@ -125,7 +125,7 @@ describe('recherche', () => {
 
   it('current behaviour: affiche le prix HT', async () => {
     const { html } = await page('/?page=recherche&mot=Modem');
-    expect(html).toContain('<B>19.9 &euro;</B>');
+    expect(html).toContain('<B>19,90 &euro;</B>');
   });
 });
 
