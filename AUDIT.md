@@ -68,7 +68,7 @@ La gravité reprend celle de l'issue quand elle en indique une ; sinon elle est
 estimée selon l'impact (argent ou données, puis fonctionnement, puis confort ou dette).
 
 Rejouer les reproductions : `node scripts/repro-audit.js` (chaque cas tourne sur une
-copie neuve du site). Le cas #47 demande Node 24 :
+copie neuve du site). Le cas #47 est ignoré avant Node 24 ; pour le rejouer :
 `npx -p node@24 node scripts/repro-audit.js`.
 
 **Statut de vérification :** les cas #13 à #24, #26 à #35, #37 à #43 et #47 ont été
@@ -117,7 +117,7 @@ relecture à la main par un membre de l'équipe reste à faire.
 | Mise en page par tableaux, inutilisable sur mobile | `server.js:140-176` | Largeur fixe `WIDTH=780` | [#55](https://github.com/AirKyzzZ/retroshop/issues/55) |
 | Accessibilité faible | `server.js:146-156` | Lighthouse accessibilité : 43 à 45 / 100 | [#56](https://github.com/AirKyzzZ/retroshop/issues/56) |
 
-### Basse (17)
+### Basse (18)
 
 | Problème | Preuve | Reproduction | Issue |
 |---|---|---|---|
@@ -132,6 +132,7 @@ relecture à la main par un membre de l'équipe reste à faire.
 | API dépréciées (`url.parse`, `escape`, `getYear`) | `server.js:77`, `:103`, `:184`, `:395` | Avertissement DEP0169 avec Node 24 (pas avec Node 22) | [#47](https://github.com/AirKyzzZ/retroshop/issues/47) |
 | Fichiers et code morts | `OLD/`, `public/old/`, `public/img/old/`, `server.js:13` | Constat dans le dépôt | [#48](https://github.com/AirKyzzZ/retroshop/issues/48) |
 | Données de démo et d'exécution mélangées | `data/compteur.txt`, `server.js:189` | `compteur.txt` versionné et réécrit à chaque requête | [#49](https://github.com/AirKyzzZ/retroshop/issues/49) |
+| Calcul du panier (total, remise, port) écrit deux fois | `server.js:327-331`, `:387-391` | Constat dans le code : page panier et validation de commande | [#12](https://github.com/AirKyzzZ/retroshop/issues/12) |
 | `server.js` monolithique | `server.js:183-526` | 529 lignes, un seul callback | [#46](https://github.com/AirKyzzZ/retroshop/issues/46) |
 | Montants en flottants, prix en chaînes | `data/produits.json`, `server.js:62-64` | Cause de #26 et #27 | [#50](https://github.com/AirKyzzZ/retroshop/issues/50) |
 | Ni linter ni formateur | `package.json` | Constat | [#51](https://github.com/AirKyzzZ/retroshop/issues/51) |

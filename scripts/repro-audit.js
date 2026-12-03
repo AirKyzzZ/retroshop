@@ -5,7 +5,7 @@
 //
 // Chaque cas demarre le serveur sur une copie neuve du commit, dans un dossier
 // temporaire : data/ du depot n'est jamais touche. Port 8080 libre requis.
-// Le cas #47 (avertissement DEP0169) n'apparait qu'avec Node 24 :
+// Le cas #47 (avertissement DEP0169) est ignore avant Node 24 ; pour le rejouer :
 //   npx -p node@24 node scripts/repro-audit.js
 'use strict';
 
@@ -196,7 +196,7 @@ const CAS = [
     // un navigateur encode le formulaire d'une page latin1 en %E9
     await c.post('/?page=livredor_ajout', 'nom=Ren%E9&message=ok');
     const nom = c.json('livredor.json').pop().nom;
-    return [nom !== 'René', 'saisie "Ren%E9" enregistree : ' + JSON.stringify(nom)];
+    return [nom.includes('\uFFFD'), 'saisie "Ren%E9" enregistree : ' + JSON.stringify(nom)];
   }],
   [39, 'pages introuvables en 200', async (c) => {
     const a = await c.get('/?page=nexistepas');
@@ -224,18 +224,25 @@ const CAS = [
     await c.get('/');
     await pause(200);
     return [c.logs.includes('DEP0169'), 'avertissement DEP0169 (url.parse) apres une requete'];
-  }],
+  }, null, 24], // l'avertissement n'existe qu'a partir de Node 24
 ];
 
 async function main() {
   const modele = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-ref-'));
+  const majeure = Number(process.versions.node.split('.')[0]);
   let echecs = 0;
+  let ignores = 0;
   try {
     execFileSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar',
       '-o', path.join(modele, 'site.tar'), REF], { cwd: ROOT });
     execFileSync('tar', ['-xf', 'site.tar'], { cwd: modele });
     fs.rmSync(path.join(modele, 'site.tar'));
-    for (const [issue, titre, scenario, preparer] of CAS) {
+    for (const [issue, titre, scenario, preparer, nodeMin] of CAS) {
+      if (nodeMin && majeure < nodeMin) {
+        ignores++;
+        console.log('IGNORE       #' + issue + ' ' + titre + ' : demande Node ' + nodeMin + ' ou plus');
+        continue;
+      }
       const [reproduit, detail] = await avecServeur(modele, preparer, scenario);
       if (!reproduit) echecs++;
       console.log((reproduit ? 'REPRODUIT    ' : 'NON REPRODUIT') + ' #' + issue + ' ' + titre + ' : ' + detail);
@@ -243,7 +250,8 @@ async function main() {
   } finally {
     fs.rmSync(modele, { recursive: true, force: true });
   }
-  console.log('\n' + (CAS.length - echecs) + '/' + CAS.length + ' problemes reproduits sur ' + REF);
+  console.log('\n' + (CAS.length - ignores - echecs) + '/' + (CAS.length - ignores) + ' problemes reproduits sur ' + REF
+    + (ignores ? ' (' + ignores + ' ignore avec Node ' + process.versions.node + ')' : ''));
   if (echecs) process.exitCode = 1;
 }
 
