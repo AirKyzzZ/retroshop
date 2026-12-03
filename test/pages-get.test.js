@@ -72,10 +72,9 @@ describe('catalogue', () => {
     expect(html).toContain('(698,23 F)');
   });
 
-  it('current behaviour: tri=prix trie par ordre alphabetique et non numerique', async () => {
+  it('tri=prix trie par prix numerique croissant', async () => {
     const { html } = await page('/?page=catalogue&tri=prix');
-    // "17.90" < "19.9" < "2.5" < "24.9" < ... < "89.00" < "9.9"
-    expect(ordreProduits(html)).toEqual([5, 8, 3, 1, 6, 10, 4, 2, 7, 9]);
+    expect(ordreProduits(html)).toEqual([3, 4, 2, 9, 5, 8, 1, 6, 10, 7]);
   });
 
   it.each([
@@ -92,7 +91,7 @@ describe('catalogue', () => {
 
   it('combine le tri et le filtre', async () => {
     const { html } = await page('/?page=catalogue&tri=prix&cat=consommables');
-    expect(ordreProduits(html)).toEqual([5, 4]);
+    expect(ordreProduits(html)).toEqual([4, 5]);
   });
 });
 
