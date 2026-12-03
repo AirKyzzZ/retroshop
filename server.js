@@ -417,12 +417,13 @@ var server = http.createServer(function (req, res) {
       if (Array.isArray(mot)) { mot = mot[0]; }
       if (mot) {
         mot = mot.substring(0, RECHERCHE_MAX);
-        var cherche = normaliser(mot);
+        // un accent seul ou des espaces donnent un terme vide, qui trouverait tout
+        var cherche = normaliser(mot).trim();
         var p = lireProduits();
         h = h + '<FONT SIZE=2>Resultats pour : <B>' + escapeHtml(mot) + '</B></FONT><BR><BR>\n';
         var nb = 0;
         for (var i = 0; i < p.length; i++) {
-          if (normaliser(p[i].nom).indexOf(cherche) != -1) {
+          if (cherche != '' && normaliser(p[i].nom).indexOf(cherche) != -1) {
             nb++;
             h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0></A></TD>';
             h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
