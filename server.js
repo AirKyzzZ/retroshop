@@ -7,13 +7,12 @@ var http = require('http');
 var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
+var computeCart = require('./lib/cart').computeCart;
 var escapeHtml = require('./lib/html.js').escapeHtml;
 
 var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
-var FRAIS_PORT = 5.9;
-var SEUIL_GRATUIT = 50;
 var ADMIN_PASS = "admin123";
 var EURO_EN_FRANCS = 6.55957;
 var nb_visites = 0;
@@ -310,25 +309,18 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'panier') {
       var panier = lirePanier(req);
       var c = lireCookies(req);
-      var total = 0;
       var h = haut('Mon panier');
       if (panier.length == 0) {
         h = h + '<FONT SIZE=2>Votre panier est vide. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
       } else {
         h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=2><B>Produit</B></FONT></TD><TD><FONT SIZE=2><B>Prix</B></FONT></TD><TD><FONT SIZE=2><B>Qte</B></FONT></TD><TD><FONT SIZE=2><B>Total</B></FONT></TD><TD>&nbsp;</TD></TR>\n';
-        for (var i = 0; i < panier.length; i++) {
-          var p = getProduit(panier[i].id);   // on relit le fichier a chaque ligne
-          var sous = panier[i].prix * panier[i].qte;
-          total = total + sous;
-          h = h + '<TR><TD><FONT SIZE=2>' + p.nom + '</FONT></TD><TD><FONT SIZE=2>' + panier[i].prix + '</FONT></TD><TD><FONT SIZE=2>' + panier[i].qte + '</FONT></TD><TD><FONT SIZE=2>' + sous + '</FONT></TD><TD><A HREF="/?page=suppr&id=' + panier[i].id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
+        var cart = computeCart(panier, lireProduits(), c.remise);
+        for (var i = 0; i < cart.lines.length; i++) {
+          var l = cart.lines[i];
+          h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + l.prix + '</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + l.subtotal + '</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
-        var remise = 0;
-        if (c.remise) { remise = parseInt(c.remise); }
-        var port = 0;
-        if (total > SEUIL_GRATUIT) { port = 0; } else { port = FRAIS_PORT; }
-        var apayer = total - (total * remise / 100) + port;
-        h = h + '<FONT SIZE=2>Sous-total : ' + total + ' &euro;<BR>Remise : ' + remise + ' %<BR>Frais de port : ' + port + ' &euro;<BR></FONT><FONT COLOR=#00FF00 SIZE=3><B>TOTAL A PAYER : ' + apayer + ' &euro;</B></FONT><BR><FONT SIZE=1>(soit ' + francs(apayer) + ' F)</FONT><BR><BR>\n';
+        h = h + '<FONT SIZE=2>Sous-total : ' + cart.subtotal + ' &euro;<BR>Remise : ' + cart.discount + ' %<BR>Frais de port : ' + cart.shipping + ' &euro;<BR></FONT><FONT COLOR=#00FF00 SIZE=3><B>TOTAL A PAYER : ' + cart.total + ' &euro;</B></FONT><BR><FONT SIZE=1>(soit ' + francs(cart.total) + ' F)</FONT><BR><BR>\n';
         h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=code><FONT SIZE=2>Code promo : </FONT><INPUT TYPE=text NAME=code SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM><BR>\n';
         h = h + '<A HREF="/?page=commande"><IMG SRC="/img/nav_commander.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Commander"></A>\n';
       }
@@ -373,9 +365,8 @@ var server = http.createServer(function (req, res) {
         var c = lireCookies(req);
         var cmds = lireCommandes();
         var produits = lireProduits();
-        var total = 0;
+        var cart = computeCart(panier, produits, c.remise);
         for (var i = 0; i < panier.length; i++) {
-          total = total + panier[i].prix * panier[i].qte;
           for (var j = 0; j < produits.length; j++) {
             if (produits[j].id == panier[i].id) {
               produits[j].stock = produits[j].stock - panier[i].qte;
@@ -383,11 +374,6 @@ var server = http.createServer(function (req, res) {
           }
         }
         ecrireProduits(produits);
-        var remise = 0;
-        if (c.remise) { remise = parseInt(c.remise); }
-        var port = 0;
-        if (total > SEUIL_GRATUIT) { port = 0; } else { port = FRAIS_PORT; }
-        var apayer = total - (total * remise / 100) + port;
         var d = new Date();
         var cmd = {
           id: cmds.length + 1,
@@ -398,7 +384,7 @@ var server = http.createServer(function (req, res) {
           cp: f.cp,
           ville: f.ville,
           lignes: panier,
-          total: apayer,
+          total: cart.total,
           statut: 'nouvelle'
         };
         cmds.push(cmd);
@@ -406,7 +392,7 @@ var server = http.createServer(function (req, res) {
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         var h = haut('Commande enregistree');
         h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + f.nom + ' !</B></FONT><BR><BR>\n';
-        h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + apayer + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
+        h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + cart.total + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
         h = h + bas();
         envoyer(res, h, { 'Set-Cookie': ['panier=; path=/', 'remise=0; path=/'] });
       });
