@@ -9,6 +9,7 @@ var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
+var path = require('path');
 var escapeHtml = require('./lib/html.js').escapeHtml;
 var cookies = require('./lib/cookies.js');
 var crypto = require('crypto');
@@ -16,6 +17,7 @@ var zlib = require('zlib');
 var validerCommande = require('./lib/validation.js').validerCommande;
 var validerMessage = require('./lib/validation.js').validerMessage;
 var dates = require('./lib/dates.js');
+var cheminStatique = require('./lib/statique.js').cheminStatique;
 
 var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
@@ -27,6 +29,7 @@ var echecsAdmin = new Map();
 var DUREE_SESSION = 60 * 60 * 1000;    // une heure
 var sessions = new Map();              // perdues au redemarrage du serveur
 var EURO_EN_FRANCS = 6.55957;
+var RACINE_STATIQUE = path.resolve('public');
 var CORPS_MAX = 10 * 1024;   // taille max d'un corps POST (octets)
 var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
 var nb_visites = 0;
@@ -607,12 +610,14 @@ function traiter(req, res) {
 
   // ---- fichiers statiques (css, js, images...) ----
   if (pathname != '/' && pathname != '/index.html') {
-    if (pathname.indexOf('..') != -1) {   // securite
-      res.writeHead(403);
+    // chemin decode puis resolu sous public/ ; "..", fichiers caches et
+    // encodages invalides sont refuses
+    var fichier = cheminStatique(RACINE_STATIQUE, pathname);
+    if (fichier == null) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Interdit');
       return;
     }
-    var fichier = 'public' + pathname;
     if (fs.existsSync(fichier) && fs.statSync(fichier).isFile()) {
       servirFichier(req, res, fichier);
       return;
