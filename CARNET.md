@@ -10,7 +10,7 @@ Verdicts, toujours suivis de la raison :
 
 Le temps « agent » est le temps de travail de l'IA lu dans le journal de session. Le temps humain (relecture comprise) est déclaré par la personne, « non mesuré » s'il n'a pas été relevé. « Estimé par l'IA » : estimation faite par l'IA après coup, à la demande de Maxime.
 
-Autres outils déclarés par Maxime : Hermes Agent comme super-agent, et revue croisée avec DeepSeek Flash v4.1 (dernière version) via OpenRouter, clé nommée « hop ».
+Autres outils déclarés par Maxime : Hermes Agent, un super-agent qui orchestre ses sessions Claude Code depuis sa passerelle Discord, et DeepSeek Flash v4.1 (dernière version) pour des revues croisées à bas coût, via OpenRouter (clé nommée « hop »).
 
 | Ticket | Outil, modèle, effort | Ce que j'ai demandé | Verdict et raison | Temps estimé → réel | Commit ou PR |
 |---|---|---|---|---|---|
