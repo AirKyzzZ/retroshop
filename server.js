@@ -12,6 +12,7 @@ var crypto = require('crypto');
 var escapeHtml = require('./lib/html.js').escapeHtml;
 var validerCommande = require('./lib/validation.js').validerCommande;
 var validerMessage = require('./lib/validation.js').validerMessage;
+var dates = require('./lib/dates.js');
 
 var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
@@ -296,7 +297,7 @@ function pageLivreDor(valeurs, erreurs) {
   h = h + '<FONT SIZE=2>Laissez-nous un petit mot !</FONT><BR><BR>\n';
   h = h + '<FORM ACTION="/?page=livredor_ajout" METHOD=POST><FONT SIZE=2>Nom : </FONT><INPUT TYPE=text NAME=nom SIZE=20 MAXLENGTH=50 VALUE="' + escapeHtml(valeurs.nom) + '"><BR><TEXTAREA NAME=message COLS=40 ROWS=4 MAXLENGTH=1000>' + escapeHtml(valeurs.message) + '</TEXTAREA><BR><INPUT TYPE=submit VALUE="Envoyer"></FORM><BR>\n';
   for (var i = m.length - 1; i >= 0; i--) {
-    h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + escapeHtml(m[i].nom) + ' - ' + escapeHtml(m[i].date) + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + escapeHtml(m[i].message) + '</FONT></TD></TR></TABLE><BR>\n';
+    h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><FONT SIZE=1>' + escapeHtml(m[i].nom) + ' - ' + escapeHtml(dates.afficherDate(m[i].date)) + '</FONT></TD></TR><TR><TD><FONT SIZE=2>' + escapeHtml(m[i].message) + '</FONT></TD></TR></TABLE><BR>\n';
   }
   h = h + bas();
   return h;
@@ -505,10 +506,9 @@ var server = http.createServer(function (req, res) {
           }
         }
         ecrireProduits(produits);
-        var d = new Date();
         var cmd = {
           id: cmds.length + 1,
-          date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
+          date: dates.dateIso(),
           nom: f.nom,
           email: f.email,
           adresse: f.adresse,
@@ -539,7 +539,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=2>Aucune commande recente. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
       } else {
         h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + escapeHtml(cmd.nom) + ' !</B></FONT><BR><BR>\n';
-        h = h + '<FONT SIZE=2>Votre commande n&deg;' + escapeHtml(cmd.id) + ' du ' + escapeHtml(cmd.date) + ' a bien ete enregistree.<BR>Montant : <B>' + escapeHtml(cmd.total) + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
+        h = h + '<FONT SIZE=2>Votre commande n&deg;' + escapeHtml(cmd.id) + ' du ' + escapeHtml(dates.afficherDate(cmd.date)) + ' a bien ete enregistree.<BR>Montant : <B>' + escapeHtml(cmd.total) + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
       }
       h = h + bas();
       envoyer(res, h);
@@ -583,8 +583,7 @@ var server = http.createServer(function (req, res) {
         }
         var f = saisie.valeurs;
         var m = lireLivreDor();
-        var d = new Date();
-        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
+        m.push({ nom: f.nom, message: f.message, date: dates.dateIso() });
         fs.writeFileSync('data/livredor.json', JSON.stringify(m));
         rediriger(res, '/?page=livredor');
       });
@@ -627,7 +626,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cmds.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(dates.afficherDate(cmds[i].date)) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + '<FONT SIZE=3><B>Stock</B></FONT><BR>\n';

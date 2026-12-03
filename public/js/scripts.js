@@ -42,7 +42,7 @@ function dateDuJour() {
   var d = new Date();
   var jours = new Array("dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi");
   var mois = new Array("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre");
-  return jours[d.getDay()] + " " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getYear();
+  return jours[d.getDay()] + " " + d.getDate() + " " + mois[d.getMonth()] + " " + d.getFullYear();
 }
 
 // ---- favoris (IE seulement) ----
