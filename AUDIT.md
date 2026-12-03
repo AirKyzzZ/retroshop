@@ -145,3 +145,18 @@ relecture à la main par un membre de l'équipe reste à faire.
 |---|---|---|---|
 | Données personnelles et ancien mot de passe dans l'historique Git | commits `ba2d29e`, `3547b90` | `git show ba2d29e:server.js` : `ADMIN_PASS = "test"` | [#25](https://github.com/AirKyzzZ/retroshop/issues/25) |
 | Ni HTTPS ni paiement par carte | `server.js:6`, `:183`, `:226` | Serveur HTTP seul, paiement par chèque | [#44](https://github.com/AirKyzzZ/retroshop/issues/44) |
+
+## Risques connus non traités
+
+### Données personnelles et ancien mot de passe dans l'historique Git ([#25](https://github.com/AirKyzzZ/retroshop/issues/25))
+
+- **Constat :** `data/commandes.json` (noms, e-mails, adresses) est commité depuis `3547b90`.
+  L'ancien mot de passe admin `test` est visible dans `ba2d29e`, et son remplaçant dans les
+  commits suivants.
+- **Décision :** non traité. L'historique n'est pas réécrit.
+- **Raison :** l'énoncé impose de conserver l'historique, et les données d'exemple sont fictives.
+- **En production réelle :** changer le mot de passe (tout mot de passe passé par Git est
+  considéré comme compromis), sortir `data/` du dépôt, purger l'historique et prévenir les
+  personnes concernées.
+- **Suite :** le remplacement des données par un jeu d'exemple séparé des données d'exécution est
+  suivi dans [#49](https://github.com/AirKyzzZ/retroshop/issues/49).
