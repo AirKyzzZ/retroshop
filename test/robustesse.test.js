@@ -77,7 +77,8 @@ describe('filet global', () => {
     fs.writeFileSync(fichier('commandes.json'), '{');
     fs.writeFileSync(fichier('livredor.json'), '{');
     const corps = page == 'valider' ? COMMANDE : 'nom=a&message=b';
-    const res = await fetch(server.url + '/?page=' + page, { method: 'POST', body: corps });
+    // panier non vide (#35) : la commande va jusqu'a la lecture de commandes.json
+    const res = await fetch(server.url + '/?page=' + page, { method: 'POST', headers: { cookie: 'panier=3:1' }, body: corps });
     expect(res.status).toBe(500);
     await serveurDebout();
   });

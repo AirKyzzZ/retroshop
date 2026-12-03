@@ -29,6 +29,9 @@ var EURO_EN_FRANCS = 6.55957;
 var CORPS_MAX = 10 * 1024;   // taille max d'un corps POST (octets)
 var RECHERCHE_MAX = 50;      // longueur max du terme de recherche
 var nb_visites = 0;
+// confirmations en attente : jeton aleatoire (cookie du client) -> numero de commande.
+// En memoire seulement : apres un redemarrage, la page de confirmation est vide.
+var confirmations = {};
 
 try {
   nb_visites = parseInt(fs.readFileSync('data/compteur.txt'));
@@ -218,10 +221,10 @@ function lireCorps(req, res, suite) {
   });
 }
 
-function rediriger(res, adresse, cookies) {
+function rediriger(res, adresse, cookies, statut) {
   var e = { 'Location': adresse };
   if (cookies) { e['Set-Cookie'] = cookies; }
-  res.writeHead(302, e);
+  res.writeHead(statut || 302, e);
   res.end();
 }
 
@@ -717,9 +720,15 @@ function traiter(req, res) {
         var f = saisie.valeurs;
         var panier = lirePanier(req);
         var c = lireCookies(req);
-        var cmds = lireCommandes();
         var produits = lireProduits();
         var cart = computeCart(panier, produits, c.remise);
+        // panier vide, ou dont aucune ligne n'est valide
+        if (cart.lines.length == 0) {
+          var vide = [{ champ: 'panier', message: 'Votre panier est vide : ajoutez un produit avant de commander' }];
+          envoyer(res, pageCommande(saisie.valeurs, vide), null, 400);
+          return;
+        }
+        var cmds = lireCommandes();
         for (var i = 0; i < cart.lines.length; i++) {
           cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
@@ -740,12 +749,31 @@ function traiter(req, res) {
         cmds.push(cmd);
         ecrireCommandes(cmds);
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
-        var h = haut('Commande enregistree');
-        h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + escapeHtml(f.nom) + ' !</B></FONT><BR><BR>\n';
-        h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + cart.total + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
-        h = h + bas();
-        envoyer(res, h, { 'Set-Cookie': ['panier=; path=/', 'remise=0; path=/'] });
+        // Post/Redirect/Get : recharger la confirmation ne renvoie pas le formulaire
+        var jeton = crypto.randomBytes(16).toString('hex');
+        confirmations[jeton] = cmd.id;
+        rediriger(res, '/?page=confirmation', ['panier=; path=/', 'remise=0; path=/', 'confirmation=' + jeton + '; path=/'], 303);
       }); });
+
+    // ================= CONFIRMATION COMMANDE =================
+    } else if (page == 'confirmation') {
+      var jeton = lireCookies(req).confirmation;
+      var cmd = null;
+      if (jeton && Object.prototype.hasOwnProperty.call(confirmations, jeton)) {
+        var cmds = lireCommandes();
+        for (var i = 0; i < cmds.length; i++) {
+          if (cmds[i].id == confirmations[jeton]) { cmd = cmds[i]; }
+        }
+      }
+      var h = haut('Commande enregistree');
+      if (cmd == null) {
+        h = h + '<FONT SIZE=2>Aucune commande recente. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
+      } else {
+        h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + escapeHtml(cmd.nom) + ' !</B></FONT><BR><BR>\n';
+        h = h + '<FONT SIZE=2>Votre commande n&deg;' + escapeHtml(cmd.id) + ' du ' + escapeHtml(cmd.date) + ' a bien ete enregistree.<BR>Montant : <B>' + escapeHtml(cmd.total) + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
+      }
+      h = h + bas();
+      envoyer(res, h);
 
     // ===================== RECHERCHE =========================
     } else if (page == 'recherche') {
