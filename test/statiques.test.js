@@ -29,7 +29,7 @@ describe('en-tetes des fichiers statiques', () => {
     ['/js/scripts.js', 'text/javascript; charset=utf-8', 'public, max-age=3600'],
     ['/img/new.gif', 'image/gif', 'public, max-age=604800'],
     ['/img/produits/p1.jpg', 'image/jpeg', 'public, max-age=604800'],
-    ['/img/banniere.png', 'image/png', 'public, max-age=604800'],
+    ['/img/banniere.webp', 'image/webp', 'public, max-age=604800'],
     ['/old/menu.html', 'text/html; charset=iso-8859-1', 'no-cache'],
   ])('%s : type et cache', async (chemin, type, cache) => {
     const r = await brut(chemin);
