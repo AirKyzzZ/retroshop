@@ -192,6 +192,11 @@ function rediriger(res, adresse, cookies) {
   res.end();
 }
 
+// attribut a ajouter aux images d'une liste, a partir de la 4e (hors ecran)
+function differe(rang) {
+  return rang >= 3 ? ' LOADING=lazy' : '';
+}
+
 // ----------------------------------------------------------
 //  FICHIERS STATIQUES
 // ----------------------------------------------------------
@@ -260,7 +265,7 @@ function haut(titre) {
   h = h + '<BODY BGCOLOR="#000080" TEXT="#FFFFFF" LINK="#FFFF00" VLINK="#FF9900" ALINK="#FF0000" BACKGROUND="/img/bg.gif" onLoad="MM_preloadImages(\'/img/nav_accueil_over.gif\',\'/img/nav_catalogue_over.gif\',\'/img/nav_panier_over.gif\',\'/img/nav_recherche_over.gif\',\'/img/nav_livredor_over.gif\',\'/img/nav_contact_over.gif\');defile();" LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>\n';
   h = h + '<CENTER>\n';
   h = h + '<TABLE WIDTH=780 BORDER=0 CELLSPACING=0 CELLPADDING=0 BGCOLOR=#000080>\n';
-  h = h + '<TR><TD COLSPAN=3><IMG SRC="/img/banniere.png" WIDTH=780 HEIGHT=88 BORDER=0 ALT="MEGASHOP 2000"></TD></TR>\n';
+  h = h + '<TR><TD COLSPAN=3><IMG SRC="/img/banniere.webp" WIDTH=780 HEIGHT=88 BORDER=0 ALT="MEGASHOP 2000"></TD></TR>\n';
   h = h + '<TR><TD COLSPAN=3 BGCOLOR=#FF0000 ALIGN=center><MARQUEE BEHAVIOR=scroll SCROLLAMOUNT=4 WIDTH=770><FONT FACE="Arial" SIZE=2 COLOR=#FFFF00><B>*** PROMO NOEL : -10% avec le code NOEL10 *** Livraison GRATUITE des 40 euros d\'achat *** Paiement par cheque accepte *** Nouveaux produits toutes les semaines ***</B></FONT></MARQUEE></TD></TR>\n';
   h = h + '<TR>\n';
   // ---- colonne de gauche (menu) ----
@@ -292,7 +297,7 @@ function bas() {
   h = h + '<SCRIPT LANGUAGE="JavaScript">document.write("<FONT SIZE=1>Nous sommes le " + dateDuJour() + "</FONT>");</SCRIPT><BR><BR>\n';
   h = h + '<A HREF="#" onClick="this.style.behavior=\'url(#default#homepage)\';this.setHomePage(\'http://www.megashop2000.fr\');return false;"><FONT SIZE=1>Definir comme page d\'accueil</FONT></A><BR>\n';
   h = h + '<A HREF="javascript:favoris()"><FONT SIZE=1>Ajouter aux favoris</FONT></A><BR><BR>\n';
-  h = h + '<IMG SRC="/img/ie.gif" WIDTH=88 HEIGHT=31><BR><IMG SRC="/img/res800.gif" WIDTH=88 HEIGHT=31><BR><IMG SRC="/img/notepad.gif" WIDTH=88 HEIGHT=31><BR>\n';
+  h = h + '<IMG SRC="/img/ie.gif" WIDTH=88 HEIGHT=31 LOADING=lazy><BR><IMG SRC="/img/res800.gif" WIDTH=88 HEIGHT=31 LOADING=lazy><BR><IMG SRC="/img/notepad.gif" WIDTH=88 HEIGHT=31 LOADING=lazy><BR>\n';
   h = h + '</TD></TR>\n';
   h = h + '<TR><TD COLSPAN=3 BGCOLOR=#000066 ALIGN=center><FONT SIZE=1 COLOR=#999999>(c) 1999-2004 MEGASHOP 2000 - Tous droits reserves - Site optimise pour Internet Explorer 6 en 800x600 - <A HREF="/?page=mentions">Mentions legales</A> - <A HREF="/?page=admin">.</A></FONT></TD></TR>\n';
   h = h + '</TABLE>\n</CENTER>\n</BODY>\n</HTML>\n';
@@ -503,9 +508,10 @@ function traiter(req, res) {
       var h = haut('Catalogue');
       h = h + '<FONT SIZE=2>Trier par : <A HREF="/?page=catalogue">defaut</A> | <A HREF="/?page=catalogue&tri=prix">prix</A> &nbsp;&nbsp; Categorie : <A HREF="/?page=catalogue&cat=stockage">stockage</A> | <A HREF="/?page=catalogue&cat=peripheriques">peripheriques</A> | <A HREF="/?page=catalogue&cat=reseau">reseau</A> | <A HREF="/?page=catalogue&cat=consommables">consommables</A></FONT><BR><BR>\n';
       h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4>\n';
+      var affiches = 0;
       for (var i = 0; i < p.length; i++) {
         if (p[i].cat == q.cat || q.cat == undefined) {
-          h = h + '<TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0></A></TD>';
+          h = h + '<TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0' + differe(affiches++) + '></A></TD>';
           h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
           h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + ttc(p[i].prix) + ' &euro;</B></FONT><BR><FONT SIZE=1>(' + francs(ttc(p[i].prix)) + ' F)</FONT><BR><A HREF="/?page=ajout&id=' + p[i].id + '&qte=1"><FONT SIZE=1>Ajouter</FONT></A></TD></TR>\n';
         }
@@ -675,8 +681,7 @@ function traiter(req, res) {
         var nb = 0;
         for (var i = 0; i < p.length; i++) {
           if (re.test(p[i].nom)) {
-            nb++;
-            h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0></A></TD>';
+            h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0' + differe(nb++) + '></A></TD>';
             h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
             h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + p[i].prix + ' &euro;</B></FONT></TD></TR></TABLE>\n';
           }

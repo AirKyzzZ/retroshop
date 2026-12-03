@@ -135,7 +135,7 @@ describe('fichiers statiques', () => {
     ['/js/scripts.js', 'text/javascript; charset=utf-8'],
     ['/img/new.gif', 'image/gif'],
     ['/img/produits/p1.jpg', 'image/jpeg'],
-    ['/img/banniere.png', 'image/png'],
+    ['/img/banniere.webp', 'image/webp'],
   ])('%s est servi avec le type %s', async (chemin, type) => {
     const r = await page(chemin);
     expect(r.status).toBe(200);
