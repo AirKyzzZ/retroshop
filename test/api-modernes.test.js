@@ -49,12 +49,22 @@ describe('cookies', () => {
 });
 
 describe('URL et formulaires', () => {
-  it.each(['/../server.js', '/%2e%2e/server.js', '/img/..%2f..%2fserver.js', '/img\..\..\server.js'])(
+  it.each(['/../server.js', '/%2e%2e/server.js', '/img/..%2f..%2fserver.js', String.raw`/img\..\..\server.js`])(
     '%s ne sort pas de public/',
     async (chemin) => {
       expect([403, 404]).toContain(await statutBrut(chemin));
     },
   );
+
+  it('accepte une requete avec une URL complete', async () => {
+    expect(await statutBrut('http://exemple.test/?page=contact')).toBe(200);
+    expect(await statutBrut('http://exemple.test/css/style.css')).toBe(200);
+  });
+
+  it.each(['http://[', 'ftp://exemple.test/', 'x:../server.js'])('refuse %s sans tomber', async (cible) => {
+    expect(await statutBrut(cible)).toBe(400);
+    expect((await get('/')).status).toBe(200);
+  });
 
   it('decode les formulaires POST et ecrit l\'annee sur quatre chiffres', async () => {
     await fetch(server.url + '/?page=livredor_ajout', {
