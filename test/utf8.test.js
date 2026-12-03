@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -42,7 +43,7 @@ describe('UTF-8', () => {
   it('commande : é, € et emoji stockes et reaffiches intacts', async () => {
     const res = await poster(
       'valider',
-      { nom: 'Hélène 🎉', email: 'helene@exemple.fr', adresse: '3 allée des Peupliers', cp: '59000', ville: 'Villeneuve-d’Ascq' },
+      { nom: 'Hélène 🎉', email: 'helene@exemple.fr', adresse: '3 allée des Peupliers', cp: '59000', ville: 'Villeneuve-d’Ascq', jeton: await jetonCommande(server.url) },
       'panier=1:1:29.7804',
     );
     expect(lire('commandes.json').at(-1)).toMatchObject({ nom: 'Hélène 🎉', adresse: '3 allée des Peupliers', ville: 'Villeneuve-d’Ascq' });
