@@ -17,7 +17,7 @@ afterAll(() => stopServer(server));
 async function page(chemin, options) {
   const res = await fetch(server.url + chemin, { redirect: 'manual', ...options });
   const octets = Buffer.from(await res.arrayBuffer());
-  return { status: res.status, headers: res.headers, html: octets.toString('latin1') };
+  return { status: res.status, headers: res.headers, html: octets.toString('utf8') };
 }
 
 function poster(chemin, champs) {

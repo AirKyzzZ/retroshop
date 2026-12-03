@@ -171,12 +171,12 @@ function envoyer(res, html, entetes, statut) {
 
 // envoie une page HTML sans compter de visite (page introuvable, fichier absent)
 function repondre(res, html, entetes, statut) {
-  var e = { 'Content-Type': 'text/html; charset=iso-8859-1' };
+  var e = { 'Content-Type': 'text/html; charset=utf-8' };
   if (entetes) {
     for (var k in entetes) { e[k] = entetes[k]; }
   }
   res.writeHead(statut || 200, e);
-  res.end(Buffer.from(html, 'latin1'));
+  res.end(Buffer.from(html, 'utf8'));
 }
 
 function pageIntrouvable(res) {
@@ -227,7 +227,7 @@ function haut(titre) {
   h = h + '<TITLE>MEGASHOP 2000 - ' + titre + ' - L\'informatique PAS CHER !!!</TITLE>\n';
   h = h + '<META NAME="keywords" CONTENT="informatique, pas cher, ordinateur, pc, vente en ligne, promo, cd, cdr, disquette, modem, imprimante, souris, clavier, ecran, telephone, mp3, jeux, gratuit, gratuit, gratuit">\n';
   h = h + '<META NAME="description" CONTENT="vente de materiel informatique pas cher">\n';
-  h = h + '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">\n';
+  h = h + '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">\n';
   h = h + '<META NAME="GENERATOR" CONTENT="Notepad">\n';
   h = h + '<LINK REL="stylesheet" HREF="/css/style.css" TYPE="text/css">\n';
   h = h + '<STYLE>\n  TD { font-size: 12px; }\n  .rouge { color: red }\n</STYLE>\n';
@@ -572,7 +572,8 @@ var server = http.createServer(function (req, res) {
       var mot = q.mot;
       if (Array.isArray(mot)) { mot = mot[0]; }
       if (mot) {
-        mot = mot.substring(0, RECHERCHE_MAX);
+        // compte en caracteres, pas en unites UTF-16 : un emoji n'est jamais coupe en deux
+        mot = Array.from(mot).slice(0, RECHERCHE_MAX).join('');
         // un accent seul ou des espaces donnent un terme vide, qui trouverait tout
         var cherche = normaliser(mot).trim();
         var p = lireProduits();
