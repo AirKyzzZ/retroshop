@@ -51,5 +51,5 @@ L'IA propose, l'humain valide.
 |---|---|---|
 | Coût | À compléter | Plan étudiant, avec de bonnes limites |
 | Données | À compléter | À compléter |
-| Intégration | À compléter | CLI utilisable dans le terminal |
-| Fiabilité | À compléter | Accès à de bons modèles |
+| Intégration | S'intègre très bien avec les meilleurs modèles d'Anthropic | CLI utilisable dans le terminal |
+| Fiabilité | Le meilleur harnais, selon nous, pour travailler en autonomie | Accès à de bons modèles |
