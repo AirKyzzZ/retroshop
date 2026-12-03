@@ -201,3 +201,24 @@ machine et mêmes conditions que « Avant » (la compression de #57 est incluse)
 
 Le catalogue passe de 5884 Ko à 178 Ko. La requête en erreur désormais signalée par page
 est `/favicon.ico`, qui n'existe pas et répond 404 depuis #39.
+
+## Mise en page responsive ([#55](https://github.com/AirKyzzZ/retroshop/issues/55))
+
+Les tableaux de présentation sont remplacés par grid et flexbox, et la navigation en boutons
+image par du texte. Les tableaux restants sont des tableaux de données (panier, administration).
+
+Dans Chrome en émulation mobile de 375 px, la largeur du document passe de 781 px (page
+dézoomée) à 375 px sur les dix écrans vérifiés : accueil, catalogue, fiche produit, panier,
+commande, recherche, livre d'or, contact, connexion et tableau de bord admin. Aucun
+défilement horizontal, aucune erreur JavaScript.
+
+Les trois colonnes s'empilent à partir de 780 px, la largeur du site. Vérifié sur accueil,
+catalogue, fiche produit et panier à 375, 601, 640, 700, 780, 781, 800 et 1000 px : aucun
+défilement horizontal, aucun prix du catalogue coupé (colonne de texte du catalogue : 166 px au
+plus étroit).
+
+| Page | Avant (375 px) | Après (375 px) |
+|---|---|---|
+| accueil | ![accueil avant](docs/captures/accueil-avant.png) | ![accueil après](docs/captures/accueil-apres.png) |
+| catalogue | ![catalogue avant](docs/captures/catalogue-avant.png) | ![catalogue après](docs/captures/catalogue-apres.png) |
+| panier | ![panier avant](docs/captures/panier-avant.png) | ![panier après](docs/captures/panier-apres.png) |
