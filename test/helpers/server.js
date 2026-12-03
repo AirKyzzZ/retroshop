@@ -27,7 +27,7 @@ async function attendreDemarrage(child, logs, port) {
   const limite = Date.now() + 5000;
   while (Date.now() < limite) {
     if (child.exitCode !== null) {
-      throw new Error('Le serveur s\'est arrete au demarrage :\n' + logs.stderr);
+      throw new Error("Le serveur s'est arrete au demarrage :\n" + logs.stderr);
     }
     if (await portOuvert(port)) return;
     await new Promise((r) => setTimeout(r, 50));
@@ -43,7 +43,12 @@ export async function startServer({ env = {}, donnees = {}, port = PORT, cwd } =
   }
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-test-'));
-  for (const [source, nom] of [['server.js', 'server.js'], ['lib', 'lib'], ['public', 'public'], ['test/fixtures/data', 'data']]) {
+  for (const [source, nom] of [
+    ['server.js', 'server.js'],
+    ['lib', 'lib'],
+    ['public', 'public'],
+    ['test/fixtures/data', 'data'],
+  ]) {
     fs.cpSync(path.join(ROOT, source), path.join(dir, nom), { recursive: true });
   }
   for (const [fichier, contenu] of Object.entries(donnees)) {
@@ -58,8 +63,12 @@ export async function startServer({ env = {}, donnees = {}, port = PORT, cwd } =
     env: { ...envMachine, PORT: String(port), ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  child.stdout.on('data', (d) => { logs.stdout += d; });
-  child.stderr.on('data', (d) => { logs.stderr += d; });
+  child.stdout.on('data', (d) => {
+    logs.stdout += d;
+  });
+  child.stderr.on('data', (d) => {
+    logs.stderr += d;
+  });
 
   const server = { url: 'http://127.0.0.1:' + port, dir, logs, child };
   try {

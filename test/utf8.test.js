@@ -31,7 +31,7 @@ describe('UTF-8', () => {
     expect(await res.text()).toMatch(/<META HTTP-EQUIV="Content-Type" CONTENT="text\/html; charset=utf-8">/);
   });
 
-  it('livre d\'or : é, € et emoji stockes et reaffiches intacts', async () => {
+  it("livre d'or : é, € et emoji stockes et reaffiches intacts", async () => {
     await poster('livredor_ajout', { nom: 'René', message: TEXTE });
     expect(lire('livredor.json').at(-1)).toMatchObject({ nom: 'René', message: TEXTE });
     const html = await (await fetch(server.url + '/?page=livredor')).text();
@@ -43,11 +43,25 @@ describe('UTF-8', () => {
   it('commande : é, € et emoji stockes et reaffiches intacts', async () => {
     const res = await poster(
       'valider',
-      { nom: 'Hélène 🎉', email: 'helene@exemple.fr', adresse: '3 allée des Peupliers', cp: '59000', ville: 'Villeneuve-d’Ascq', jeton: await jetonCommande(server.url) },
+      {
+        nom: 'Hélène 🎉',
+        email: 'helene@exemple.fr',
+        adresse: '3 allée des Peupliers',
+        cp: '59000',
+        ville: 'Villeneuve-d’Ascq',
+        jeton: await jetonCommande(server.url),
+      },
       'panier=1:1:29.7804',
     );
-    expect(lire('commandes.json').at(-1)).toMatchObject({ nom: 'Hélène 🎉', adresse: '3 allée des Peupliers', ville: 'Villeneuve-d’Ascq' });
-    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    expect(lire('commandes.json').at(-1)).toMatchObject({
+      nom: 'Hélène 🎉',
+      adresse: '3 allée des Peupliers',
+      ville: 'Villeneuve-d’Ascq',
+    });
+    const cookies = res.headers
+      .getSetCookie()
+      .map((c) => c.split(';')[0])
+      .join('; ');
     const conf = await (await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } })).text();
     expect(conf).toContain('Merci Hélène 🎉 !');
     const admin = await (await fetch(server.url + '/?page=admin&pass=admin123')).text();

@@ -30,7 +30,7 @@ describe('afficherDate', () => {
 });
 
 describe('date du pied de page (public/js/scripts.js)', () => {
-  it('dateDuJour affiche l\'annee sur 4 chiffres', async () => {
+  it("dateDuJour affiche l'annee sur 4 chiffres", async () => {
     const fs = await import('node:fs');
     const vm = await import('node:vm');
     const code = fs.readFileSync(new URL('../public/js/scripts.js', import.meta.url), 'utf8');
