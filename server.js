@@ -5,8 +5,6 @@
 // ==========================================================
 var http = require('http');
 var fs = require('fs');
-var url = require('url');
-var querystring = require('querystring');
 
 var PORT = 8080;
 var TVA = 19.6;            // taux de TVA
@@ -67,14 +65,49 @@ function francs(euros) {
   return euros * EURO_EN_FRANCS;
 }
 
+// parametres d'une URL ou d'un formulaire ; en cas de doublon, le premier gagne
+function lireParametres(texte) {
+  var params = Object.create(null);
+  new URLSearchParams(texte).forEach(function (valeur, nom) {
+    if (!(nom in params)) { params[nom] = valeur; }
+  });
+  return params;
+}
+
+// req.url est le plus souvent un chemin : on le colle a une origine fictive pour
+// que "//x" ne soit pas pris pour un nom d'hote. Une URL complete ("http://...")
+// est lue telle quelle. Tout le reste donne null.
+function lireAdresse(cible) {
+  if (cible.charAt(0) == '/') {
+    cible = 'http://localhost' + cible;
+  } else if (!/^https?:/i.test(cible)) {
+    return null;
+  }
+  try {
+    return new URL(cible);
+  } catch (e) {
+    return null;
+  }
+}
+
+// un cookie mal encode est garde tel quel au lieu de faire tomber le serveur
+function decoder(valeur) {
+  try {
+    return decodeURIComponent(valeur);
+  } catch (e) {
+    return valeur;
+  }
+}
+
 function lireCookies(req) {
   var c = {};
   var h = req.headers.cookie;
   if (h) {
     var parts = h.split(';');
     for (var i = 0; i < parts.length; i++) {
-      var kv = parts[i].split('=');
-      c[kv[0].replace(' ', '')] = unescape(kv[1]);
+      var egal = parts[i].indexOf('=');
+      if (egal == -1) { continue; }
+      c[parts[i].slice(0, egal).trim()] = decoder(parts[i].slice(egal + 1).trim());
     }
   }
   return c;
@@ -100,7 +133,7 @@ function panierEnCookie(panier) {
     if (i > 0) { s = s + '|'; }
     s = s + panier[i].id + ':' + panier[i].qte + ':' + panier[i].prix;
   }
-  return 'panier=' + escape(s) + '; path=/';
+  return 'panier=' + encodeURIComponent(s) + '; path=/';
 }
 
 function envoyer(res, html, entetes, statut) {
@@ -187,9 +220,14 @@ function bas() {
 //  LE SERVEUR
 // ----------------------------------------------------------
 var server = http.createServer(function (req, res) {
-  var u = url.parse(req.url, true);
+  var u = lireAdresse(req.url);
+  if (u === null) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Requete invalide');
+    return;
+  }
   var pathname = u.pathname;
-  var q = u.query;
+  var q = lireParametres(u.search);
 
   nb_visites++;
   fs.writeFileSync('data/compteur.txt', '' + nb_visites);
@@ -375,7 +413,7 @@ var server = http.createServer(function (req, res) {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
       req.on('end', function () {
-        var f = querystring.parse(corps);
+        var f = lireParametres(corps);
         var panier = lirePanier(req);
         var c = lireCookies(req);
         var cmds = lireCommandes();
@@ -398,7 +436,7 @@ var server = http.createServer(function (req, res) {
         var d = new Date();
         var cmd = {
           id: cmds.length + 1,
-          date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
+          date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear(),
           nom: f.nom,
           email: f.email,
           adresse: f.adresse,
@@ -457,10 +495,10 @@ var server = http.createServer(function (req, res) {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
       req.on('end', function () {
-        var f = querystring.parse(corps);
+        var f = lireParametres(corps);
         var m = lireLivreDor();
         var d = new Date();
-        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
+        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear() });
         fs.writeFileSync('data/livredor.json', JSON.stringify(m));
         rediriger(res, '/?page=livredor');
       });
