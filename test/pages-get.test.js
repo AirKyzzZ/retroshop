@@ -7,7 +7,7 @@ import { startServer, stopServer } from './helpers/server.js';
 let server;
 
 beforeAll(async () => {
-  server = await startServer();
+  server = await startServer({ env: { ADMIN_PASSWORD: 'mot-de-passe-de-test' } });
 });
 afterAll(() => stopServer(server));
 
