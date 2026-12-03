@@ -2,7 +2,8 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/', 'coverage/', '.vitest/'] },
+  // support/ : application separee du support de l'oral (Vite + React), hors du site
+  { ignores: ['node_modules/', 'coverage/', '.vitest/', 'support/'] },
   js.configs.recommended,
   {
     // serveur et modules : CommonJS, Node

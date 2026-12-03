@@ -13,21 +13,25 @@ beforeAll(async () => {
 });
 afterAll(() => stopServer(server));
 
-const get = (chemin, cookie) => fetch(server.url + chemin, {
-  redirect: 'manual',
-  headers: cookie ? { Cookie: cookie } : {},
-});
+const get = (chemin, cookie) =>
+  fetch(server.url + chemin, {
+    redirect: 'manual',
+    headers: cookie ? { Cookie: cookie } : {},
+  });
 
 // requete sans la normalisation d'URL faite par fetch
-const statutBrut = (chemin) => new Promise((resolve, reject) => {
-  http.get({ host: '127.0.0.1', port: new URL(server.url).port, path: chemin }, (res) => {
-    res.resume();
-    resolve(res.statusCode);
-  }).on('error', reject);
-});
+const statutBrut = (chemin) =>
+  new Promise((resolve, reject) => {
+    http
+      .get({ host: '127.0.0.1', port: new URL(server.url).port, path: chemin }, (res) => {
+        res.resume();
+        resolve(res.statusCode);
+      })
+      .on('error', reject);
+  });
 
 describe('cookies', () => {
-  it('garde le panier d\'une requete a la suivante', async () => {
+  it("garde le panier d'une requete a la suivante", async () => {
     const ajout = await get('/?page=ajout&id=1&qte=2');
     const cookie = ajout.headers.get('set-cookie').split(';')[0];
     expect(cookie).toBe('panier=1%3A2'); // le prix n'est plus dans le cookie depuis #13
@@ -72,7 +76,7 @@ describe('URL et formulaires', () => {
     expect((await get('/')).status).toBe(200);
   });
 
-  it('decode les formulaires POST et ecrit l\'annee sur quatre chiffres', async () => {
+  it("decode les formulaires POST et ecrit l'annee sur quatre chiffres", async () => {
     await fetch(server.url + '/?page=livredor_ajout', {
       method: 'POST',
       redirect: 'manual',

@@ -20,7 +20,7 @@ function trouves(html) {
 }
 
 describe('recherche et XSS', () => {
-  it('le terme cherche est echappe a l\'affichage', async () => {
+  it("le terme cherche est echappe a l'affichage", async () => {
     const { html } = await chercher('<script>alert(1)</script>');
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(html).toContain('Resultats pour : <B>&lt;script&gt;alert(1)&lt;/script&gt;</B>');

@@ -97,7 +97,7 @@ describe('panier', () => {
     expect(res.headers.getSetCookie()).toEqual([]);
   });
 
-  it('une quantite illisible dans le cookie est remplacee par l\'ajout', async () => {
+  it("une quantite illisible dans le cookie est remplacee par l'ajout", async () => {
     const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:abc');
     expect(cookieRecu(res)).toBe('panier=3:2');
   });
@@ -158,7 +158,10 @@ describe('validation de la commande', () => {
       adresse: '1 rue du Test',
       cp: '59000',
       ville: 'LILLE',
-      lignes: [{ id: '3', qte: 2, prix: 2.9899999999999998 }, { id: '7', qte: 1, prix: 106.444 }],
+      lignes: [
+        { id: '3', qte: 2, prix: 2.9899999999999998 },
+        { id: '7', qte: 1, prix: 106.444 },
+      ],
       total: 101.1816,
       statut: 'nouvelle',
     });

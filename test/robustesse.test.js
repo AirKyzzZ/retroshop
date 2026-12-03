@@ -20,7 +20,11 @@ const COMMANDE = 'nom=Client&email=client%40test.fr&adresse=1+rue+des+Lilas&cp=5
 
 async function valider(cookie) {
   const jeton = await jetonCommande(server.url);
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: COMMANDE + '&jeton=' + jeton });
+  return fetch(server.url + '/?page=valider', {
+    method: 'POST',
+    headers: { cookie },
+    body: COMMANDE + '&jeton=' + jeton,
+  });
 }
 
 function fichier(nom) {
@@ -39,7 +43,7 @@ describe('produit inexistant', () => {
     await serveurDebout();
   });
 
-  it('un id inconnu deja dans le cookie ne fait pas passer l\'ajout', async () => {
+  it("un id inconnu deja dans le cookie ne fait pas passer l'ajout", async () => {
     expect((await get('/?page=ajout&id=999&qte=1', 'panier=999:1')).status).toBe(404);
     await serveurDebout();
   });
@@ -58,7 +62,7 @@ describe('produit inexistant', () => {
     await serveurDebout();
   });
 
-  it('la commande n\'enregistre pas la ligne inconnue', async () => {
+  it("la commande n'enregistre pas la ligne inconnue", async () => {
     await valider('panier=999:1|3:2');
     const commande = JSON.parse(fs.readFileSync(fichier('commandes.json'), 'utf8'))[3];
     expect(commande.lignes).toEqual([{ id: '3', qte: 2, prix: 2.9899999999999998 }]);
@@ -80,7 +84,11 @@ describe('filet global', () => {
     fs.writeFileSync(fichier('livredor.json'), '{');
     const corps = page == 'valider' ? COMMANDE + '&jeton=' + (await jetonCommande(server.url)) : 'nom=a&message=b';
     // panier non vide (#35) : la commande va jusqu'a la lecture de commandes.json
-    const res = await fetch(server.url + '/?page=' + page, { method: 'POST', headers: { cookie: 'panier=3:1' }, body: corps });
+    const res = await fetch(server.url + '/?page=' + page, {
+      method: 'POST',
+      headers: { cookie: 'panier=3:1' },
+      body: corps,
+    });
     expect(res.status).toBe(500);
     await serveurDebout();
   });

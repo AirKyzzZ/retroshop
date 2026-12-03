@@ -28,7 +28,10 @@ async function commander(champs) {
   });
   if (res.status === 303) {
     // Post/Redirect/Get (#35) : la confirmation est sur la page suivante
-    const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    const cookies = res.headers
+      .getSetCookie()
+      .map((c) => c.split(';')[0])
+      .join('; ');
     const conf = await fetch(server.url + res.headers.get('location'), { headers: { Cookie: cookies } });
     return { status: conf.status, html: Buffer.from(await conf.arrayBuffer()).toString('utf8') };
   }
@@ -50,19 +53,19 @@ describe('commande et XSS', () => {
     expect(html).toContain('Merci Jean &lt;script&gt;alert(1)&lt;/script&gt; !');
   });
 
-  it('un e-mail piege est refuse a l\'entree (#19), sans etre reinjecte', async () => {
+  it("un e-mail piege est refuse a l'entree (#19), sans etre reinjecte", async () => {
     const r = await commander({ ...champsPieges, email: 'x"><img src=x onerror=alert(2)>@test.fr' });
     expect(r.status).toBe(400);
     expect(r.html).not.toContain('<img src=x');
   });
 
-  it('l\'admin echappe le nom de la commande', async () => {
+  it("l'admin echappe le nom de la commande", async () => {
     const { html } = await connexionAdmin(server, 'admin123');
     expect(html).not.toContain(CHARGE);
     expect(html).toContain('Jean &lt;script&gt;alert(1)&lt;/script&gt; (jean@test.fr)');
   });
 
-  it('l\'admin echappe l\'e-mail d\'une commande enregistree avant la validation (#19)', async () => {
+  it("l'admin echappe l'e-mail d'une commande enregistree avant la validation (#19)", async () => {
     // une commande ancienne, ecrite avant que #19 refuse ces e-mails a l'entree
     const fichier = path.join(server.dir, 'data', 'commandes.json');
     const commandes = JSON.parse(fs.readFileSync(fichier, 'utf8'));
@@ -73,13 +76,13 @@ describe('commande et XSS', () => {
     expect(html).toContain('Ancien (x&quot;&gt;&lt;img src=x onerror=alert(2)&gt;@test.fr)');
   });
 
-  it('l\'admin echappe un stock saisi', async () => {
+  it("l'admin echappe un stock saisi", async () => {
     const session = await connexionAdmin(server, 'admin123');
     const { html } = await actionAdmin(server, session, { action: 'stock', id: '1', val: CHARGE });
     expect(html).not.toContain(CHARGE);
   });
 
-  it('la fiche produit echappe un stock saisi dans l\'admin', async () => {
+  it("la fiche produit echappe un stock saisi dans l'admin", async () => {
     const session = await connexionAdmin(server, 'admin123');
     await actionAdmin(server, session, { action: 'stock', id: '1', val: CHARGE });
     const res = await fetch(server.url + '/?page=produit&id=1');

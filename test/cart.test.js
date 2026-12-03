@@ -58,7 +58,11 @@ describe('computeCart', () => {
 
   it('un panier vide ne coute que le port', () => {
     expect(computeCart([], products, undefined)).toEqual({
-      lines: [], subtotal: 0, discount: 0, shipping: 5.9, total: 5.9,
+      lines: [],
+      subtotal: 0,
+      discount: 0,
+      shipping: 5.9,
+      total: 5.9,
     });
   });
 
@@ -75,7 +79,11 @@ describe('computeCart', () => {
 });
 
 describe('shippingFor', () => {
-  it.each([[0, 5.9], [49.99, 5.9], [50.01, 0]])('un sous-total de %s donne un port de %s', (subtotal, port) => {
+  it.each([
+    [0, 5.9],
+    [49.99, 5.9],
+    [50.01, 0],
+  ])('un sous-total de %s donne un port de %s', (subtotal, port) => {
     expect(shippingFor(subtotal)).toBe(port);
   });
 
@@ -85,7 +93,11 @@ describe('shippingFor', () => {
 });
 
 describe('parseQuantity', () => {
-  it.each([['1', 1], ['99', 99], [2, 2]])('%s est valide', (qte, n) => {
+  it.each([
+    ['1', 1],
+    ['99', 99],
+    [2, 2],
+  ])('%s est valide', (qte, n) => {
     expect(parseQuantity(qte)).toBe(n);
   });
 

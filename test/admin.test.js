@@ -39,9 +39,13 @@ describe('sans ADMIN_PASSWORD', () => {
   beforeAll(demarrer(''));
   afterAll(arreter);
 
-  it('refuse l\'affichage, la connexion et les actions', async () => {
-    for (const res of [await get('/?page=admin'), await post({ pass: '' }), await post({ pass: 'admin123' }),
-      await post({ action: 'supprimer', id: '1' })]) {
+  it("refuse l'affichage, la connexion et les actions", async () => {
+    for (const res of [
+      await get('/?page=admin'),
+      await post({ pass: '' }),
+      await post({ pass: 'admin123' }),
+      await post({ action: 'supprimer', id: '1' }),
+    ]) {
       expect(res.status).toBe(503);
       expect(res.headers.get('set-cookie')).toBeNull();
       expect(await res.text()).toContain('Administration desactivee');
@@ -67,7 +71,7 @@ describe('connexion', () => {
     expect(res.headers.get('set-cookie')).toBeNull();
   });
 
-  it('ignore un mot de passe passe dans l\'URL', async () => {
+  it("ignore un mot de passe passe dans l'URL", async () => {
     const html = await (await get('/?page=admin&pass=' + encodeURIComponent(MDP))).text();
     expect(html).not.toContain('Commandes');
   });
@@ -168,7 +172,7 @@ describe('limite de tentatives', () => {
     expect(res.headers.get('set-cookie')).toBeNull();
   });
 
-  it('n\'empeche pas le reste du site de fonctionner', async () => {
+  it("n'empeche pas le reste du site de fonctionner", async () => {
     expect((await get('/')).status).toBe(200);
   });
 });

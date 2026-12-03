@@ -24,7 +24,7 @@ function poster(page, corps, cookie) {
 }
 
 describe('taille du corps POST', () => {
-  it('livre d\'or : 413 au-dela de 10 Ko, rien n\'est ajoute', async () => {
+  it("livre d'or : 413 au-dela de 10 Ko, rien n'est ajoute", async () => {
     const avant = lire('livredor.json').length;
     const res = await poster('livredor_ajout', 'nom=a&message=' + 'x'.repeat(11 * 1024));
     expect(res.status).toBe(413);
@@ -61,7 +61,9 @@ describe('taille du corps POST', () => {
       const s = net.connect(port, '127.0.0.1', async () => {
         s.write(
           'POST /?page=livredor_ajout HTTP/1.1\r\nHost: x\r\nConnection: close\r\n' +
-            'Content-Type: application/x-www-form-urlencoded\r\nContent-Length: ' + taille + '\r\n\r\n',
+            'Content-Type: application/x-www-form-urlencoded\r\nContent-Length: ' +
+            taille +
+            '\r\n\r\n',
         );
         for (const p of paquets) {
           s.write(p);

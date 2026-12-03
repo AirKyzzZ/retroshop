@@ -17,11 +17,13 @@ afterAll(() => stopServer(server));
 function brut(chemin, accepte) {
   return new Promise((resolve, reject) => {
     const headers = accepte === undefined ? {} : { 'Accept-Encoding': accepte };
-    http.get({ host: '127.0.0.1', port: 8080, path: chemin, headers }, (res) => {
-      const morceaux = [];
-      res.on('data', (d) => morceaux.push(d));
-      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, octets: Buffer.concat(morceaux) }));
-    }).on('error', reject);
+    http
+      .get({ host: '127.0.0.1', port: 8080, path: chemin, headers }, (res) => {
+        const morceaux = [];
+        res.on('data', (d) => morceaux.push(d));
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, octets: Buffer.concat(morceaux) }));
+      })
+      .on('error', reject);
   });
 }
 

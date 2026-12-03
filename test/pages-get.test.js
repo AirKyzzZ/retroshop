@@ -65,7 +65,7 @@ describe('accueil', () => {
 });
 
 describe('catalogue', () => {
-  it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros seulement (#58)', async () => {
+  it("liste les 10 produits dans l'ordre du fichier, avec prix en euros seulement (#58)", async () => {
     const { html } = await page('/?page=catalogue');
     expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(html).toContain('106.444 &euro;');
@@ -152,7 +152,7 @@ describe('pages introuvables', () => {
     '/son/fond.mid',
     '/img/curseur.cur',
     '/css/iepngfix.htc',
-  ])('%s repond 404 avec la page d\'erreur', async (chemin) => {
+  ])("%s repond 404 avec la page d'erreur", async (chemin) => {
     const r = await page(chemin);
     expect(r.status).toBe(404);
     expect(r.type).toBe('text/html; charset=utf-8');

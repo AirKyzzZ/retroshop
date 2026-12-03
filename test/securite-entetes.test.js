@@ -27,7 +27,7 @@ describe('cookies', () => {
     verifierCookies(await get('/?page=ajout&id=1&qte=1'));
   });
 
-  it('suppression d\'une ligne : HttpOnly et SameSite=Lax', async () => {
+  it("suppression d'une ligne : HttpOnly et SameSite=Lax", async () => {
     verifierCookies(await get('/?page=suppr&id=1', { headers: { Cookie: 'panier=1:1:29.7804' } }));
   });
 
@@ -39,7 +39,14 @@ describe('cookies', () => {
     const res = await get('/?page=valider', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
-      body: new URLSearchParams({ nom: 'A', email: 'a@b.fr', adresse: '1 rue', cp: '59000', ville: 'Lille', jeton: await jetonCommande(server.url) }).toString(),
+      body: new URLSearchParams({
+        nom: 'A',
+        email: 'a@b.fr',
+        adresse: '1 rue',
+        cp: '59000',
+        ville: 'Lille',
+        jeton: await jetonCommande(server.url),
+      }).toString(),
     });
     expect(res.status).toBe(303);
     verifierCookies(res);
@@ -47,14 +54,21 @@ describe('cookies', () => {
 });
 
 describe('en-tetes de securite', () => {
-  it.each(['/?page=accueil', '/?page=panier', '/?page=ajout&id=1&qte=1', '/css/style.css', '/img/new.gif', '/../server.js', '/inexistant'])(
-    '%s',
-    async (chemin) => {
-      const res = await get(chemin);
-      expect(res.headers.get('x-content-type-options')).toBe('nosniff');
-      expect(res.headers.get('x-frame-options')).toBe('DENY');
-      expect(res.headers.get('referrer-policy')).toBe('same-origin');
-      expect(res.headers.get('content-security-policy')).toBe("frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
-    },
-  );
+  it.each([
+    '/?page=accueil',
+    '/?page=panier',
+    '/?page=ajout&id=1&qte=1',
+    '/css/style.css',
+    '/img/new.gif',
+    '/../server.js',
+    '/inexistant',
+  ])('%s', async (chemin) => {
+    const res = await get(chemin);
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('x-frame-options')).toBe('DENY');
+    expect(res.headers.get('referrer-policy')).toBe('same-origin');
+    expect(res.headers.get('content-security-policy')).toBe(
+      "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+    );
+  });
 });

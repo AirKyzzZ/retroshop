@@ -5,7 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 
 describe('compteur illisible (#34)', () => {
-  it.each([['vide', ''], ['corrompu', 'abc'], ['negatif', '-5']])('fichier %s : repart de 0 sans planter (premier visiteur : n°1)', async (_, contenu) => {
+  it.each([
+    ['vide', ''],
+    ['corrompu', 'abc'],
+    ['negatif', '-5'],
+  ])('fichier %s : repart de 0 sans planter (premier visiteur : n°1)', async (_, contenu) => {
     const autre = await startServer({ donnees: { 'compteur.txt': contenu } }).catch((e) => e);
     try {
       expect(autre).not.toBeInstanceOf(Error);
@@ -33,7 +37,7 @@ describe('compteur et pages introuvables (#34)', () => {
     }
   });
 
-  it("un compteur impossible a ecrire ne fait pas tomber le serveur", async () => {
+  it('un compteur impossible a ecrire ne fait pas tomber le serveur', async () => {
     const autre = await startServer({ donnees: { 'compteur.txt': '10' } });
     const fichier = path.join(autre.dir, 'data/compteur.txt');
     try {

@@ -9,7 +9,9 @@ export async function connexionAdmin(server, mdp) {
     body: new URLSearchParams({ pass: mdp }).toString(),
   });
   const setCookie = res.headers.get('set-cookie');
-  if (!setCookie) { return null; }
+  if (!setCookie) {
+    return null;
+  }
   const cookie = setCookie.split(';')[0];
   const html = await pageAdmin(server, cookie);
   return { cookie, csrf: html.match(/NAME=csrf VALUE=([0-9a-f]+)/)[1], html };

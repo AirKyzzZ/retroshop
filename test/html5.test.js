@@ -10,8 +10,17 @@ afterAll(() => stopServer(server));
 
 describe('balisage HTML5 de base', () => {
   it.each([
-    '/', '/?page=catalogue', '/?page=produit&id=1', '/?page=panier', '/?page=commande',
-    '/?page=recherche', '/?page=livredor', '/?page=contact', '/?page=mentions', '/?page=admin', '/nexistepas',
+    '/',
+    '/?page=catalogue',
+    '/?page=produit&id=1',
+    '/?page=panier',
+    '/?page=commande',
+    '/?page=recherche',
+    '/?page=livredor',
+    '/?page=contact',
+    '/?page=mentions',
+    '/?page=admin',
+    '/nexistepas',
   ])('%s : doctype, langue, encodage et viewport', async (chemin) => {
     const res = await fetch(server.url + chemin);
     const html = Buffer.from(await res.arrayBuffer()).toString('utf8');

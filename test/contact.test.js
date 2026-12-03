@@ -10,13 +10,13 @@ beforeAll(async () => {
 afterAll(() => stopServer(server));
 
 describe('page contact', () => {
-  it('n\'a plus de formulaire mort', async () => {
+  it("n'a plus de formulaire mort", async () => {
     const html = await (await fetch(server.url + '/?page=contact')).text();
     expect(html).not.toMatch(/<FORM/i);
     expect(html).not.toContain('formmail');
   });
 
-  it('invite a ecrire a l\'adresse e-mail affichee', async () => {
+  it("invite a ecrire a l'adresse e-mail affichee", async () => {
     const html = await (await fetch(server.url + '/?page=contact')).text();
     expect(html).toContain('Pour nous ecrire');
     expect(html).toContain('<A HREF="mailto:jm@megashop2000.fr">jm@megashop2000.fr</A>');

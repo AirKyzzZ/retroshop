@@ -40,7 +40,7 @@ describe('lib/config.js', () => {
     expect(c.CODES_PROMO).toEqual({ NOEL10: 10, BIENVENUE5: 5 });
   });
 
-  it('PORT et DATA_DIR surchargeables par variable d\'environnement', () => {
+  it("PORT et DATA_DIR surchargeables par variable d'environnement", () => {
     const c = chargerConfig({ PORT: '9000', DATA_DIR: '/tmp/ailleurs' });
     expect(c.PORT).toBe(9000);
     expect(c.DATA_DIR).toBe('/tmp/ailleurs');
@@ -76,7 +76,7 @@ describe('serveur lance depuis un autre dossier', () => {
   });
 });
 
-describe('variables d\'environnement', () => {
+describe("variables d'environnement", () => {
   it('DATA_DIR : le serveur lit et ecrit dans ce dossier', async () => {
     const autre = fs.mkdtempSync(path.join(os.tmpdir(), 'megashop-data-'));
     fs.cpSync('test/fixtures/data', autre, { recursive: true });

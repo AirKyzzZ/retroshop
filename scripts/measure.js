@@ -48,8 +48,11 @@ function empreinte(dossier) {
 
 function extraire(ref, dest) {
   // autocrlf=false : memes octets que dans le depot, quelle que soit la machine
-  execFileSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar',
-    '-o', path.join(dest, 'site.tar'), ref], { cwd: ROOT });
+  execFileSync(
+    'git',
+    ['-c', 'core.autocrlf=false', 'archive', '--format=tar', '-o', path.join(dest, 'site.tar'), ref],
+    { cwd: ROOT },
+  );
   execFileSync('tar', ['-xf', 'site.tar'], { cwd: dest });
   fs.rmSync(path.join(dest, 'site.tar'));
 }
@@ -67,7 +70,10 @@ function compterLignes(dest, fichiers) {
 function portOuvert() {
   return new Promise((resolve) => {
     const s = net.connect({ port: PORT, host: '127.0.0.1' });
-    s.once('connect', () => { s.destroy(); resolve(true); });
+    s.once('connect', () => {
+      s.destroy();
+      resolve(true);
+    });
     s.once('error', () => resolve(false));
   });
 }
@@ -78,7 +84,9 @@ async function demarrer(dossier) {
   // finirait par se remplir et figer le serveur au milieu de la serie
   const child = spawn(process.execPath, ['server.js'], { cwd: dossier, stdio: ['ignore', 'ignore', 'pipe'] });
   const logs = { stderr: '' };
-  child.stderr.on('data', (d) => { logs.stderr += d; });
+  child.stderr.on('data', (d) => {
+    logs.stderr += d;
+  });
   for (let i = 0; i < 100; i++) {
     if (child.exitCode !== null) throw new Error('Serveur arrete :\n' + logs.stderr);
     if (await portOuvert()) return { child, logs };
@@ -98,7 +106,9 @@ function lighthouse(page, mode, tmp) {
   const sortie = path.join(tmp, 'lh.json');
   fs.rmSync(sortie, { force: true });
   const args = [
-    '--output=json', '--output-path="' + sortie + '"', '--quiet',
+    '--output=json',
+    '--output-path="' + sortie + '"',
+    '--quiet',
     '--only-categories=performance,accessibility,best-practices',
     '--chrome-flags="--headless=new"',
   ];
@@ -109,8 +119,10 @@ function lighthouse(page, mode, tmp) {
     args.push('--extra-headers="' + entetes + '"');
   }
   try {
-    execSync('npx --yes ' + LIGHTHOUSE + ' "' + BASE + page.chemin + '" ' + args.join(' '),
-      { cwd: tmp, stdio: 'pipe' });
+    execSync('npx --yes ' + LIGHTHOUSE + ' "' + BASE + page.chemin + '" ' + args.join(' '), {
+      cwd: tmp,
+      stdio: 'pipe',
+    });
   } catch (e) {
     // sous Windows, Lighthouse peut echouer en nettoyant le profil Chrome
     // alors que le rapport est deja ecrit
@@ -170,7 +182,17 @@ async function main() {
             essais.push(lighthouse(page, mode, tmp));
           }
           const r = { page: page.nom, mode };
-          for (const cle of ['requetes', 'echecs', 'poids', 'performance', 'accessibilite', 'pratiques', 'fcp', 'lcp', 'load']) {
+          for (const cle of [
+            'requetes',
+            'echecs',
+            'poids',
+            'performance',
+            'accessibilite',
+            'pratiques',
+            'fcp',
+            'lcp',
+            'load',
+          ]) {
             r[cle] = mediane(essais.map((e) => e[cle]));
           }
           outils = essais[0];
@@ -185,24 +207,54 @@ async function main() {
     sortie.push('- Date : ' + new Date().toISOString().slice(0, 10));
     sortie.push('- Commit mesure : `' + commit + '`');
     sortie.push('- Node : ' + process.version);
-    sortie.push('- Machine : ' + os.cpus()[0].model.trim() + ', ' + os.cpus().length + ' threads, '
-      + Math.round(os.totalmem() / 2 ** 30) + ' Go, ' + os.type() + ' ' + os.release());
+    sortie.push(
+      '- Machine : ' +
+        os.cpus()[0].model.trim() +
+        ', ' +
+        os.cpus().length +
+        ' threads, ' +
+        Math.round(os.totalmem() / 2 ** 30) +
+        ' Go, ' +
+        os.type() +
+        ' ' +
+        os.release(),
+    );
     if (outils) {
-      sortie.push('- Lighthouse ' + outils.version + ', Chrome ' + outils.chrome
-        + ', mediane de ' + RUNS + ' executions');
+      sortie.push(
+        '- Lighthouse ' + outils.version + ', Chrome ' + outils.chrome + ', mediane de ' + RUNS + ' executions',
+      );
     }
     sortie.push('', '### Lignes de code', '');
-    sortie.push(tableau(['Fichier', 'Lignes'],
-      compterLignes(site, fichiers).map((l) => ['`' + l.fichier + '`', l.lignes])));
+    sortie.push(
+      tableau(
+        ['Fichier', 'Lignes'],
+        compterLignes(site, fichiers).map((l) => ['`' + l.fichier + '`', l.lignes]),
+      ),
+    );
     if (resultats.length) {
       sortie.push('', '### Pages', '');
-      sortie.push(tableau(
-        ['Page', 'Mode', 'Requetes', 'dont en erreur', 'Poids transfere', 'FCP', 'LCP', 'Load observe'],
-        resultats.map((r) => [r.page, r.mode, r.requetes, r.echecs,
-          Math.round(r.poids / 1024) + ' Ko', sec(r.fcp), sec(r.lcp), sec(r.load)])));
+      sortie.push(
+        tableau(
+          ['Page', 'Mode', 'Requetes', 'dont en erreur', 'Poids transfere', 'FCP', 'LCP', 'Load observe'],
+          resultats.map((r) => [
+            r.page,
+            r.mode,
+            r.requetes,
+            r.echecs,
+            Math.round(r.poids / 1024) + ' Ko',
+            sec(r.fcp),
+            sec(r.lcp),
+            sec(r.load),
+          ]),
+        ),
+      );
       sortie.push('', '### Lighthouse (score sur 100)', '');
-      sortie.push(tableau(['Page', 'Mode', 'Performance', 'Accessibilite', 'Bonnes pratiques'],
-        resultats.map((r) => [r.page, r.mode, r.performance, r.accessibilite, r.pratiques])));
+      sortie.push(
+        tableau(
+          ['Page', 'Mode', 'Performance', 'Accessibilite', 'Bonnes pratiques'],
+          resultats.map((r) => [r.page, r.mode, r.performance, r.accessibilite, r.pratiques]),
+        ),
+      );
     }
     sortie.push('', '### Tests et avertissements', '');
     sortie.push('- Fichiers de test dans le commit : ' + tests.length);

@@ -47,9 +47,12 @@ describe('balises images', () => {
     },
   );
 
-  it.each(['/?page=catalogue', '/?page=recherche&mot=a'])('%s : chargement differe a partir du 4e produit', async (chemin) => {
-    const produits = (await balises(chemin)).filter((img) => img.includes('/img/produits/'));
-    expect(produits.length).toBeGreaterThan(3);
-    produits.forEach((img, rang) => expect(img.includes('LOADING=lazy'), img).toBe(rang >= 3));
-  });
+  it.each(['/?page=catalogue', '/?page=recherche&mot=a'])(
+    '%s : chargement differe a partir du 4e produit',
+    async (chemin) => {
+      const produits = (await balises(chemin)).filter((img) => img.includes('/img/produits/'));
+      expect(produits.length).toBeGreaterThan(3);
+      produits.forEach((img, rang) => expect(img.includes('LOADING=lazy'), img).toBe(rang >= 3));
+    },
+  );
 });

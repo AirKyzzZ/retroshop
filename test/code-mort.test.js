@@ -9,7 +9,18 @@ beforeAll(async () => {
 });
 afterAll(() => stopServer(server));
 
-const PAGES = ['accueil', 'catalogue', 'produit&id=1', 'panier', 'commande', 'recherche&mot=a', 'livredor', 'contact', 'mentions', 'admin'];
+const PAGES = [
+  'accueil',
+  'catalogue',
+  'produit&id=1',
+  'panier',
+  'commande',
+  'recherche&mot=a',
+  'livredor',
+  'contact',
+  'mentions',
+  'admin',
+];
 
 // fichiers locaux cites par une page HTML ou une feuille de style
 function fichiersCites(texte) {
@@ -25,7 +36,9 @@ describe('aucun lien local casse', () => {
   it('chaque fichier cite par les pages et le CSS est servi', async () => {
     const cites = new Set();
     for (const page of PAGES) {
-      const html = await (await fetch(server.url + '/?page=' + page, { headers: { Cookie: 'panier=1:1:29.7804' } })).text();
+      const html = await (
+        await fetch(server.url + '/?page=' + page, { headers: { Cookie: 'panier=1:1:29.7804' } })
+      ).text();
       fichiersCites(html).forEach((f) => cites.add(f));
     }
     const css = await (await fetch(server.url + '/css/style.css')).text();
@@ -45,16 +58,19 @@ describe('aucun lien local casse', () => {
 });
 
 describe('fichiers supprimes', () => {
-  it.each(['/old/frames.html', '/old/menu.html', '/old/haut.html', '/img/old/photo_vacances_2003.bmp', '/css/style2.css'])(
-    '%s n\'est plus servi',
-    async (chemin) => {
-      const res = await fetch(server.url + chemin);
-      expect(res.headers.get('content-type')).toMatch(/^text\/html/);
-      expect(await res.text()).toContain('Page introuvable');
-    },
-  );
+  it.each([
+    '/old/frames.html',
+    '/old/menu.html',
+    '/old/haut.html',
+    '/img/old/photo_vacances_2003.bmp',
+    '/css/style2.css',
+  ])("%s n'est plus servi", async (chemin) => {
+    const res = await fetch(server.url + chemin);
+    expect(res.headers.get('content-type')).toMatch(/^text\/html/);
+    expect(await res.text()).toContain('Page introuvable');
+  });
 
-  it('l\'accueil ne propose plus la version a frames', async () => {
+  it("l'accueil ne propose plus la version a frames", async () => {
     const html = await (await fetch(server.url + '/?page=accueil')).text();
     expect(html).not.toContain('frames');
   });
