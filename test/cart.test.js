@@ -48,8 +48,10 @@ describe('computeCart', () => {
     [undefined, 0, 11.88],
     ['', 0, 11.88],
     ['0', 0, 11.88],
-    ['10', 10, 11.282],
-    ['15', 15, 10.983],
+    ['10', 0, 11.88],
+    ['constructor', 0, 11.88],
+    ['NOEL10', 10, 11.282],
+    ['BIENVENUE5', 5, 11.581],
   ])('une remise de %s donne %s %%', (promo, discount, total) => {
     const cart = computeCart([ligne('3', '2')], products, promo);
     expect(cart.discount).toBe(discount);
@@ -69,7 +71,7 @@ describe('computeCart', () => {
   it('ne modifie pas ses arguments', () => {
     const lines = [ligne('3', '2')];
     const copie = structuredClone({ lines, products });
-    computeCart(lines, products, '10');
+    computeCart(lines, products, 'NOEL10');
     expect({ lines, products }).toEqual(copie);
   });
 });

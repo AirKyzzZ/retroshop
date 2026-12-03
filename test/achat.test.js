@@ -108,11 +108,11 @@ describe('frais de port et remise', () => {
   });
 
   it('current behaviour: le seuil de gratuite est teste avant la remise', async () => {
-    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=10'))).toBeCloseTo(46.06992);
+    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBeCloseTo(46.06992);
   });
 
   it('la remise ne porte pas sur les frais de port', async () => {
-    const html = await panierHtml('panier=3:2; remise=10');
+    const html = await panierHtml('panier=3:2; remise=NOEL10');
     expect(html).toContain('Remise : 10 %');
     expect(totalAffiche(html)).toBeCloseTo(11.282);
   });
@@ -120,31 +120,59 @@ describe('frais de port et remise', () => {
 
 describe('codes promo', () => {
   it.each([
-    ['NOEL10', 'remise=10'],
-    ['BIENVENUE5', 'remise=5'],
-    ['INCONNU', 'remise=0'],
-    ['noel10', 'remise=0'],
-  ])('%s donne %s', async (code, cookie) => {
+    ['NOEL10', 'remise=NOEL10'],
+    ['BIENVENUE5', 'remise=BIENVENUE5'],
+  ])('%s est enregistre dans le cookie', async (code, cookie) => {
     const res = await get('/?page=code&code=' + code);
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe('/?page=panier');
+    expect(res.headers.get('location')).toBe('/?page=panier&promo=ok');
     expect(cookieRecu(res)).toBe(cookie);
   });
 
-  it('current behaviour: un code se cumule avec lui-meme', async () => {
-    const res = await get('/?page=code&code=NOEL10', 'remise=10');
-    expect(cookieRecu(res)).toBe('remise=20');
+  it.each(['INCONNU', 'noel10', '', '__proto__', 'constructor'])('le code "%s" est inconnu', async (code) => {
+    const res = await get('/?page=code&code=' + code, 'remise=NOEL10');
+    expect(res.headers.get('location')).toBe('/?page=panier&promo=inconnu');
+    expect(res.headers.getSetCookie()).toEqual([]);
   });
 
-  it('current behaviour: la remise peut rendre le total negatif', async () => {
-    const html = await panierHtml('panier=7:1; remise=110');
-    expect(totalAffiche(html)).toBeCloseTo(-10.6444);
+  it('un code deja applique est signale', async () => {
+    const res = await get('/?page=code&code=NOEL10', 'remise=NOEL10');
+    expect(res.headers.get('location')).toBe('/?page=panier&promo=deja');
+    expect(res.headers.getSetCookie()).toEqual([]);
+  });
+
+  it('un autre code remplace le premier', async () => {
+    const res = await get('/?page=code&code=BIENVENUE5', 'remise=NOEL10');
+    expect(cookieRecu(res)).toBe('remise=BIENVENUE5');
+  });
+
+  it.each([
+    ['ok', 'Code promo applique.'],
+    ['inconnu', 'Code promo inconnu.'],
+    ['deja', 'Ce code promo est deja applique.'],
+  ])('le panier affiche le message %s', async (promo, message) => {
+    const html = await (await get('/?page=panier&promo=' + promo, 'panier=3:1')).text();
+    expect(html).toContain(message);
+  });
+
+  it('un message inconnu n\'est pas affiche', async () => {
+    const html = await (await get('/?page=panier&promo=%3Cscript%3Ealert(1)%3C/script%3E', 'panier=3:1')).text();
+    expect(html).not.toContain('alert(1)');
+    expect(html).not.toContain('undefined');
+  });
+
+  it.each(['110', '10', '-50', 'abc', '__proto__'])('un cookie remise force a %s ne donne aucune remise', async (remise) => {
+    const html = await panierHtml('panier=7:1; remise=' + remise);
+    expect(html).toContain('Remise : 0 %');
+    expect(totalAffiche(html)).toBeCloseTo(106.444);
+    await valider('panier=7:1; remise=' + remise);
+    expect(lire('commandes.json')[3].total).toBeCloseTo(106.444);
   });
 });
 
 describe('validation de la commande', () => {
   it('enregistre la commande', async () => {
-    const res = await valider('panier=3:2|7:1; remise=10');
+    const res = await valider('panier=3:2|7:1; remise=NOEL10');
     expect(res.status).toBe(200);
     expect(lire('commandes.json')).toHaveLength(4);
     expect(lire('commandes.json')[3]).toMatchObject({
@@ -170,7 +198,7 @@ describe('validation de la commande', () => {
   });
 
   it('affiche la confirmation et vide le panier et la remise', async () => {
-    const res = await valider('panier=3:2; remise=10');
+    const res = await valider('panier=3:2; remise=NOEL10');
     const html = await res.text();
     expect(html).toContain('Merci Client Test !');
     expect(html).toContain('commande n&deg;4');
