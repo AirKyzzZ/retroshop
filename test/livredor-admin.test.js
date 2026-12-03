@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -188,7 +189,7 @@ describe('dates (#31)', () => {
       method: 'POST',
       redirect: 'manual',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: 'panier=1:1:29.7804' },
-      body: new URLSearchParams({ nom: 'Date', email: 'date@test.fr', adresse: '1 rue', cp: '59000', ville: 'Lille' }).toString(),
+      body: new URLSearchParams({ nom: 'Date', email: 'date@test.fr', adresse: '1 rue', cp: '59000', ville: 'Lille', jeton: await jetonCommande(server.url) }).toString(),
     });
     expect(lireDonnees('commandes.json').at(-1).date).toMatch(new RegExp('^' + dateIsoDuJour() + '$'));
     const cookies = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
