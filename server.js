@@ -668,15 +668,15 @@ var server = http.createServer(function (req, res) {
         var p = lireProduits();
         h = h + '<FONT SIZE=2>Resultats pour : <B>' + mot + '</B></FONT><BR><BR>\n';
         var nb = 0;
-        h = h + '<UL CLASS="liste-produits">\n';
+        var liste = '';
         for (var i = 0; i < p.length; i++) {
           if (re.test(p[i].nom)) {
-            h = h + '<LI CLASS="article"><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0' + differe(nb++) + '></A>';
-            h = h + '<DIV CLASS="article-texte"><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></DIV>';
-            h = h + '<DIV CLASS="article-prix"><FONT COLOR=#00FF00 SIZE=2><B>' + p[i].prix + ' &euro;</B></FONT></DIV></LI>\n';
+            liste = liste + '<LI CLASS="article"><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0' + differe(nb++) + '></A>';
+            liste = liste + '<DIV CLASS="article-texte"><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></DIV>';
+            liste = liste + '<DIV CLASS="article-prix"><FONT COLOR=#00FF00 SIZE=2><B>' + p[i].prix + ' &euro;</B></FONT></DIV></LI>\n';
           }
         }
-        h = h + '</UL>\n';
+        if (nb > 0) { h = h + '<UL CLASS="liste-produits">\n' + liste + '</UL>\n'; }
         if (nb == 0) { h = h + '<FONT SIZE=2>Aucun resultat.</FONT>\n'; }
       }
       h = h + bas();
