@@ -14,8 +14,11 @@ function get(chemin, cookie = '') {
   return fetch(server.url + chemin, { redirect: 'manual', headers: { cookie } });
 }
 
+// une saisie complete et valide (#19) : seul le panier change d'un test a l'autre
+const COMMANDE = 'nom=Client&email=client%40test.fr&adresse=1+rue+des+Lilas&cp=59000&ville=Lille';
+
 function valider(cookie) {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: 'nom=Client' });
+  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: COMMANDE });
 }
 
 function fichier(nom) {
@@ -73,7 +76,8 @@ describe('filet global', () => {
   it.each(['valider', 'livredor_ajout'])('une exception pendant le POST %s repond 500', async (page) => {
     fs.writeFileSync(fichier('commandes.json'), '{');
     fs.writeFileSync(fichier('livredor.json'), '{');
-    const res = await fetch(server.url + '/?page=' + page, { method: 'POST', body: 'nom=a' });
+    const corps = page == 'valider' ? COMMANDE : 'nom=a&message=b';
+    const res = await fetch(server.url + '/?page=' + page, { method: 'POST', body: corps });
     expect(res.status).toBe(500);
     await serveurDebout();
   });

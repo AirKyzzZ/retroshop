@@ -14,8 +14,11 @@ function get(chemin, cookie = '') {
   return fetch(server.url + chemin, { redirect: 'manual', headers: { cookie } });
 }
 
+// une saisie complete et valide (#19) : seul le panier change d'un test a l'autre
+const COMMANDE = 'nom=Client&email=client%40test.fr&adresse=1+rue+des+Lilas&cp=59000&ville=Lille';
+
 function valider(cookie) {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: 'nom=Client' });
+  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: COMMANDE });
 }
 
 function lire(nom) {

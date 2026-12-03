@@ -13,6 +13,7 @@ var escapeHtml = require('./lib/html.js').escapeHtml;
 var cookies = require('./lib/cookies.js');
 var crypto = require('crypto');
 var zlib = require('zlib');
+var validerCommande = require('./lib/validation.js').validerCommande;
 
 var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
@@ -479,6 +480,33 @@ function pageAdmin(req, res, q) {
 }
 
 // ----------------------------------------------------------
+//  HTML : le formulaire de commande, avec la saisie et les erreurs
+// ----------------------------------------------------------
+function pageCommande(valeurs, erreurs) {
+  function champ(libelle, nom, taille) {
+    return '<TR><TD><FONT SIZE=2>' + libelle + ' :</FONT></TD><TD><INPUT TYPE=text NAME=' + nom + ' SIZE=' + taille + ' VALUE="' + escapeHtml(valeurs[nom]) + '"></TD></TR>\n';
+  }
+  var h = haut('Commander');
+  if (erreurs.length > 0) {
+    h = h + '<FONT SIZE=2 COLOR=#FF0000><B>La commande n\'a pas ete enregistree :</B></FONT><UL>\n';
+    for (var i = 0; i < erreurs.length; i++) {
+      h = h + '<LI><FONT SIZE=2 COLOR=#FF0000>' + escapeHtml(erreurs[i].message) + '</FONT></LI>\n';
+    }
+    h = h + '</UL>\n';
+  }
+  h = h + '<FONT SIZE=2>Remplissez le formulaire ci-dessous. Paiement par cheque a l\'ordre de MEGASHOP 2000 sous 8 jours.</FONT><BR><BR>\n';
+  h = h + '<FORM ACTION="/?page=valider" METHOD=POST onSubmit="return verif(this)">\n';
+  h = h + '<TABLE CELLPADDING=3>' + champ('Nom', 'nom', 30);
+  h = h + champ('Email', 'email', 30);
+  h = h + champ('Adresse', 'adresse', 30);
+  h = h + champ('Code postal', 'cp', 6);
+  h = h + champ('Ville', 'ville', 20);
+  h = h + '<TR><TD COLSPAN=2 ALIGN=center><INPUT TYPE=submit VALUE="Valider la commande"></TD></TR></TABLE></FORM>\n';
+  h = h + bas();
+  return h;
+}
+
+// ----------------------------------------------------------
 //  LE SERVEUR
 // ----------------------------------------------------------
 function traiter(req, res) {
@@ -653,22 +681,17 @@ function traiter(req, res) {
 
     // ===================== COMMANDE ==========================
     } else if (page == 'commande') {
-      var h = haut('Commander');
-      h = h + '<FONT SIZE=2>Remplissez le formulaire ci-dessous. Paiement par cheque a l\'ordre de MEGASHOP 2000 sous 8 jours.</FONT><BR><BR>\n';
-      h = h + '<FORM ACTION="/?page=valider" METHOD=POST onSubmit="return verif(this)">\n';
-      h = h + '<TABLE CELLPADDING=3><TR><TD><FONT SIZE=2>Nom :</FONT></TD><TD><INPUT TYPE=text NAME=nom SIZE=30></TD></TR>\n';
-      h = h + '<TR><TD><FONT SIZE=2>Email :</FONT></TD><TD><INPUT TYPE=text NAME=email SIZE=30></TD></TR>\n';
-      h = h + '<TR><TD><FONT SIZE=2>Adresse :</FONT></TD><TD><INPUT TYPE=text NAME=adresse SIZE=30></TD></TR>\n';
-      h = h + '<TR><TD><FONT SIZE=2>Code postal :</FONT></TD><TD><INPUT TYPE=text NAME=cp SIZE=6></TD></TR>\n';
-      h = h + '<TR><TD><FONT SIZE=2>Ville :</FONT></TD><TD><INPUT TYPE=text NAME=ville SIZE=20></TD></TR>\n';
-      h = h + '<TR><TD COLSPAN=2 ALIGN=center><INPUT TYPE=submit VALUE="Valider la commande"></TD></TR></TABLE></FORM>\n';
-      h = h + bas();
-      envoyer(res, h);
+      envoyer(res, pageCommande({}, []));
 
     // ================= VALIDATION COMMANDE ===================
     } else if (page == 'valider') {
       lireCorps(req, res, function (corps) { proteger(res, function () {
-        var f = lireParametres(corps);
+        var saisie = validerCommande(lireParametres(corps));
+        if (saisie.erreurs.length > 0) {
+          envoyer(res, pageCommande(saisie.valeurs, saisie.erreurs), null, 400);
+          return;
+        }
+        var f = saisie.valeurs;
         var panier = lirePanier(req);
         var c = lireCookies(req);
         var cmds = lireCommandes();
