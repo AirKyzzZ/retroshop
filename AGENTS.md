@@ -49,7 +49,7 @@ L'IA propose, l'humain valide.
 
 | Critère | Principal : Claude Code | Secours gratuit : Antigravity CLI (`agy`) |
 |---|---|---|
-| Coût | À compléter | Plan étudiant, avec de bonnes limites |
+| Coût | Abonnement Claude Ultra | Plan étudiant, avec de bonnes limites |
 | Données | À compléter | À compléter |
 | Intégration | S'intègre très bien avec les meilleurs modèles d'Anthropic | CLI utilisable dans le terminal |
 | Fiabilité | Le meilleur harnais, selon nous, pour travailler en autonomie | Accès à de bons modèles |
