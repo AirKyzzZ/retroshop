@@ -12,6 +12,7 @@ var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
 var cookies = require('./lib/cookies.js');
 var crypto = require('crypto');
+var zlib = require('zlib');
 
 var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
@@ -189,6 +190,56 @@ function rediriger(res, adresse, cookies) {
   if (cookies) { e['Set-Cookie'] = cookies; }
   res.writeHead(302, e);
   res.end();
+}
+
+// ----------------------------------------------------------
+//  FICHIERS STATIQUES
+// ----------------------------------------------------------
+// les noms de fichiers ne changent pas avec leur contenu : durees de cache moderees
+var SEMAINE = 'public, max-age=604800';
+var HEURE = 'public, max-age=3600';
+var TYPES = {
+  css:  { type: 'text/css; charset=utf-8', cache: HEURE, texte: true },
+  js:   { type: 'text/javascript; charset=utf-8', cache: HEURE, texte: true },
+  html: { type: 'text/html; charset=iso-8859-1', cache: 'no-cache', texte: true },
+  gif:  { type: 'image/gif', cache: SEMAINE },
+  jpg:  { type: 'image/jpeg', cache: SEMAINE },
+  png:  { type: 'image/png', cache: SEMAINE },
+  webp: { type: 'image/webp', cache: SEMAINE },
+  bmp:  { type: 'image/bmp', cache: SEMAINE }
+};
+
+// 'br', 'gzip' ou null selon l'en-tete Accept-Encoding (q=0 signifie refuse)
+function choisirEncodage(accepte) {
+  var acceptes = {};
+  String(accepte || '').toLowerCase().split(',').forEach(function (element) {
+    var morceaux = element.split(';');
+    var q = /q=([0-9.]+)/.exec(morceaux[1] || '');
+    acceptes[morceaux[0].trim()] = !q || Number(q[1]) > 0;
+  });
+  if (acceptes.br) { return 'br'; }
+  if (acceptes.gzip) { return 'gzip'; }
+  return null;
+}
+
+function servirFichier(req, res, fichier) {
+  var ext = fichier.substring(fichier.lastIndexOf('.') + 1).toLowerCase();
+  var t = TYPES[ext] || { type: 'application/octet-stream', cache: 'no-cache' };
+  var contenu = fs.readFileSync(fichier);
+  var e = { 'Content-Type': t.type, 'Cache-Control': t.cache };
+  if (t.texte) {
+    e['Vary'] = 'Accept-Encoding';
+    var encodage = choisirEncodage(req.headers['accept-encoding']);
+    if (encodage == 'br') {
+      contenu = zlib.brotliCompressSync(contenu, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+    } else if (encodage == 'gzip') {
+      contenu = zlib.gzipSync(contenu);
+    }
+    if (encodage) { e['Content-Encoding'] = encodage; }
+  }
+  e['Content-Length'] = contenu.length;
+  res.writeHead(200, e);
+  res.end(contenu);
 }
 
 // ----------------------------------------------------------
@@ -410,17 +461,7 @@ function traiter(req, res) {
     }
     var fichier = 'public' + pathname;
     if (fs.existsSync(fichier) && fs.statSync(fichier).isFile()) {
-      var ext = pathname.substring(pathname.lastIndexOf('.') + 1);
-      var type = 'text/plain';
-      if (ext == 'css') { type = 'text/css'; }
-      else if (ext == 'js') { type = 'text/javascript'; }
-      else if (ext == 'gif') { type = 'image/gif'; }
-      else if (ext == 'jpg') { type = 'image/jpeg'; }
-      else if (ext == 'png') { type = 'image/png'; }
-      else if (ext == 'bmp') { type = 'image/bmp'; }
-      else if (ext == 'html') { type = 'text/html'; }
-      res.writeHead(200, { 'Content-Type': type });
-      res.end(fs.readFileSync(fichier));
+      servirFichier(req, res, fichier);
       return;
     }
   }
