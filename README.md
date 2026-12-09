@@ -15,7 +15,22 @@ ATTENTION : il faut lancer la commande DEPUIS le dossier du site, sinon il
 ne trouve pas les fichiers data/ et ca plante.
 
 Pages : accueil, catalogue, panier, commande, livre d'or, contact, recherche.
-Administration : voir avec Jean-Michel.
+Administration
+--------------
+
+Le mot de passe est lu dans la variable d'environnement ADMIN_PASSWORD.
+Sans elle, l'administration est desactivee.
+
+Avec un fichier .env (copie de .env.example, jamais commite) :
+
+    node --env-file=.env server.js
+
+Ou pour une seule session :
+
+    ADMIN_PASSWORD='un-mot-de-passe-long' npm start          (Linux, macOS)
+    $env:ADMIN_PASSWORD='un-mot-de-passe-long'; npm start    (PowerShell)
+
+Apres 5 echecs depuis la meme adresse IP, il faut attendre 15 minutes.
 
 Le site est optimise pour Internet Explorer 6 en 800x600.
 
