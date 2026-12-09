@@ -1,0 +1,178 @@
+# Audit de MEGASHOP 2000
+
+## Avant : état initial
+
+Mesures produites par `npm run measure` (`scripts/measure.js`) sur le dernier commit
+avant nos changements. Le commit est extrait dans un dossier temporaire : le dossier
+`data/` du dépôt n'est pas modifié (le script le vérifie).
+
+- Date : 2026-12-03
+- Commit mesuré : `78ac78e`
+- Node : v22.21.0
+- Machine : AMD Ryzen 5 Microsoft Surface (R) Edition, 12 threads, 15 Go, Windows_NT 10.0.26300
+- Lighthouse 13.6.0, Chrome 158.0.0.0, médiane de 3 exécutions
+
+### Lignes de code
+
+| Fichier | Lignes |
+|---|---|
+| `public/css/style.css` | 135 |
+| `public/css/style2.css` | 9 |
+| `public/js/scripts.js` | 97 |
+| `server.js` | 529 |
+
+### Pages
+
+| Page | Mode | Requêtes | dont en erreur | Poids transféré | FCP | LCP | Load observé |
+|---|---|---|---|---|---|---|---|
+| accueil | desktop | 29 | 0 | 2062 Ko | 0.28 s | 0.28 s | 0.13 s |
+| accueil | mobile | 29 | 0 | 2062 Ko | 0.94 s | 0.94 s | 0.12 s |
+| catalogue | desktop | 36 | 0 | 5884 Ko | 0.28 s | 2.77 s | 0.21 s |
+| catalogue | mobile | 36 | 0 | 5884 Ko | 0.97 s | 34.50 s | 0.16 s |
+| produit | desktop | 27 | 0 | 966 Ko | 0.28 s | 1.24 s | 0.12 s |
+| produit | mobile | 27 | 0 | 966 Ko | 0.94 s | 6.52 s | 0.14 s |
+| panier | desktop | 27 | 0 | 398 Ko | 0.28 s | 0.28 s | 0.12 s |
+| panier | mobile | 27 | 0 | 398 Ko | 0.93 s | 0.93 s | 0.10 s |
+
+### Lighthouse (score sur 100)
+
+| Page | Mode | Performance | Accessibilité | Bonnes pratiques |
+|---|---|---|---|---|
+| accueil | desktop | 100 | 43 | 92 |
+| accueil | mobile | 100 | 43 | 88 |
+| catalogue | desktop | 85 | 43 | 92 |
+| catalogue | mobile | 75 | 43 | 88 |
+| produit | desktop | 97 | 45 | 92 |
+| produit | mobile | 77 | 45 | 88 |
+| panier | desktop | 100 | 45 | 92 |
+| panier | mobile | 100 | 45 | 88 |
+
+### Tests et avertissements
+
+- Fichiers de test dans le commit : 0
+- Avertissements Node après une première requête : aucun avec Node 22.21.0 ; avec Node 24.23.0, 1 avertissement `DEP0169` (`url.parse`), vérifié avec `SKIP_LIGHTHOUSE=1 npx -p node@24 node scripts/measure.js`
+
+### Lecture des chiffres
+
+- Le catalogue pèse environ 5,7 Mo (5884 Ko), presque entièrement des photos ; sur mobile
+  simulé, son LCP atteint 34,5 s.
+- L'accessibilité est le score le plus faible (43 a 45 sur 100).
+- Les temps "FCP" et "LCP" sont simulés par Lighthouse (réseau et processeur bridés en
+  mobile) ; "Load observé" est le temps réel en local, sans bride.
+- Panier mesuré avec le cookie `1:1:29.7804|4:2:5.8604`.
+
+## Inventaire des problèmes
+
+Constats faits sur le commit `78ac78e`. Les numéros de ligne renvoient à ce commit.
+La gravité reprend celle de l'issue quand elle en indique une ; sinon elle est
+estimée selon l'impact (argent ou données, puis fonctionnement, puis confort ou dette).
+
+Rejouer les reproductions : `node scripts/repro-audit.js` (chaque cas tourne sur une
+copie neuve du site). Le cas #47 est ignoré avant Node 24 ; pour le rejouer :
+`npx -p node@24 node scripts/repro-audit.js`.
+
+**Statut de vérification :** les cas #13 à #24, #26 à #35, #37 à #43, #47 et #86 ont été
+reproduits par ce script (rédigé avec une IA) le 2026-12-03. La
+relecture à la main par un membre de l'équipe reste à faire.
+
+### Critique (1)
+
+| Problème | Preuve | Reproduction | Issue |
+|---|---|---|---|
+| Mot de passe admin en dur, passé dans l'URL, écrit dans les logs, essais illimités | `server.js:16`, `:190`, `:481` | 20 essais faux sans aucun blocage ; `pass=admin123` visible dans la console | [#14](https://github.com/AirKyzzZ/retroshop/issues/14) |
+
+### Haute (11)
+
+| Problème | Preuve | Reproduction | Issue |
+|---|---|---|---|
+| Le prix du panier vient du cookie | `server.js:91`, `:322` | Cookie `panier=7:1:0.01` : total 5,91 € pour un écran à 106 € | [#13](https://github.com/AirKyzzZ/retroshop/issues/13) |
+| Actions admin en GET avec le mot de passe | `server.js:485-496`, `:500` | Un simple GET supprime une commande | [#15](https://github.com/AirKyzzZ/retroshop/issues/15) |
+| XSS stockée (livre d'or) | `server.js:445` | Message `<script>alert(1)</script>` restitué tel quel | [#16](https://github.com/AirKyzzZ/retroshop/issues/16) |
+| XSS via la commande (confirmation et admin) | `server.js:409`, `:500` | Nom `<script>…` restitué dans les deux pages | [#17](https://github.com/AirKyzzZ/retroshop/issues/17) |
+| XSS réfléchie (recherche) | `server.js:423` | `?page=recherche&mot=<script>…` | [#18](https://github.com/AirKyzzZ/retroshop/issues/18) |
+| XSS réfléchie par la quantité ajoutée au panier | `server.js:289`, `:294`, `:324` | `?page=ajout&id=3&qte=<script>alert(1)</script>` : le script ressort tel quel dans `?page=panier` | [#86](https://github.com/AirKyzzZ/retroshop/issues/86) |
+| Produit inexistant : le serveur s'arrête | `server.js:294` | `?page=ajout&id=999&qte=1` : `TypeError`, process arrêté | [#20](https://github.com/AirKyzzZ/retroshop/issues/20) |
+| Recherche : regex construite avec la saisie | `server.js:421` | `?page=recherche&mot=(` : `SyntaxError`, process arrêté | [#21](https://github.com/AirKyzzZ/retroshop/issues/21) |
+| Commandes perdues : crashs et écriture JSON non atomique | `server.js:35`, `:44`, `:458` | Constat dans le code ; les deux crashs ci-dessus tuent le process. Perte d'une écriture en cours non reproduite | [#36](https://github.com/AirKyzzZ/retroshop/issues/36) |
+| Stock jamais vérifié, devient négatif | `server.js:271`, `:382` | Commande de 100 modems (3 en stock) : stock à -97 | [#33](https://github.com/AirKyzzZ/retroshop/issues/33) |
+| Codes promo cumulables à l'infini | `server.js:344-351` | Remise de 160 % : total négatif | [#29](https://github.com/AirKyzzZ/retroshop/issues/29) |
+
+### Moyenne (16)
+
+| Problème | Preuve | Reproduction | Issue |
+|---|---|---|---|
+| Commande sans aucune validation | `server.js:368-406` | Commande sans nom ni adresse enregistrée | [#19](https://github.com/AirKyzzZ/retroshop/issues/19) |
+| Commande avec panier vide | `server.js:368-406` | Commande sans ligne, total 5,90 € | [#35](https://github.com/AirKyzzZ/retroshop/issues/35) |
+| Corps POST sans limite de taille | `server.js:370`, `:452` | Message de 5 Mo accepté et écrit sur disque | [#22](https://github.com/AirKyzzZ/retroshop/issues/22) |
+| Quantités concaténées | `server.js:289` | 1 + 1 donne 11 | [#28](https://github.com/AirKyzzZ/retroshop/issues/28) |
+| Prix non arrondis | `server.js:62-64` | Accueil : `29.780399999999997 €` | [#26](https://github.com/AirKyzzZ/retroshop/issues/26) |
+| Tri par prix alphabétique | `server.js:240-245` | `tri=prix` : 17.90 avant 9.9 | [#27](https://github.com/AirKyzzZ/retroshop/issues/27) |
+| Seuil de livraison gratuite incohérent | `server.js:15`, `:142`, `:330` | 45 € paie le port malgré le bandeau « 40 € » ; 51 € - 10 % ne le paie pas | [#30](https://github.com/AirKyzzZ/retroshop/issues/30) |
+| TVA à 19,6 % | `server.js:12`, `:473` | 24,90 € HT affiché 29,78 € TTC | [#40](https://github.com/AirKyzzZ/retroshop/issues/40) |
+| Date de commande fausse | `server.js:395`, `:457` | Date enregistrée `3/11/126` pour un 3 décembre 2026 | [#31](https://github.com/AirKyzzZ/retroshop/issues/31) |
+| Identifiants de commande dupliqués | `server.js:394` | Supprimer la commande 1 puis commander : ids `2,3,3` | [#37](https://github.com/AirKyzzZ/retroshop/issues/37) |
+| Accents cassés (UTF-8 / Latin-1) | `server.js:107-112`, `:372` | `nom=Ren%E9` stocké avec le caractère U+FFFD | [#38](https://github.com/AirKyzzZ/retroshop/issues/38) |
+| Port, taux et chemins en dur, relatifs au dossier courant | `server.js:11-17`, `:21`, `:30` | Constat dans le code (le README impose de lancer depuis le dossier) | [#45](https://github.com/AirKyzzZ/retroshop/issues/45) |
+| Photos et bannière surdimensionnées | `public/img/produits/*.jpg` (491 à 573 Ko), `banniere.png` (350 Ko) | Catalogue : 5884 Ko (voir « Avant ») | [#52](https://github.com/AirKyzzZ/retroshop/issues/52) |
+| Pas de doctype ni de viewport, tableau fixe de 780 px | `server.js:125-140` | Lecture du HTML servi | [#53](https://github.com/AirKyzzZ/retroshop/issues/53) |
+| Mise en page par tableaux, inutilisable sur mobile | `server.js:140-176` | Largeur fixe `WIDTH=780` | [#55](https://github.com/AirKyzzZ/retroshop/issues/55) |
+| Accessibilité faible | `server.js:146-156` | Lighthouse accessibilité : 43 à 45 / 100 | [#56](https://github.com/AirKyzzZ/retroshop/issues/56) |
+
+### Basse (18)
+
+| Problème | Preuve | Reproduction | Issue |
+|---|---|---|---|
+| Cookies sans `HttpOnly`, aucun en-tête de sécurité | `server.js:103`, `:351` | `Set-Cookie: panier=…; path=/` | [#24](https://github.com/AirKyzzZ/retroshop/issues/24) |
+| Fichiers inutiles servis | `server.js:200-214` | `/img/old/photo_vacances_2003.bmp` et `/old/frames.html` répondent 200 | [#23](https://github.com/AirKyzzZ/retroshop/issues/23) |
+| Recherche en prix HT | `server.js:430` | Modem à 19,90 € en recherche, 23,80 € ailleurs | [#32](https://github.com/AirKyzzZ/retroshop/issues/32) |
+| Compteur de visites incrémenté par les fichiers statiques | `server.js:188-189` | Deux fichiers statiques : compteur +2 | [#34](https://github.com/AirKyzzZ/retroshop/issues/34) |
+| Pages introuvables en 200 | `server.js:514-524` | `?page=nexistepas` et `/son/fond.mid` répondent 200 | [#39](https://github.com/AirKyzzZ/retroshop/issues/39) |
+| Formulaire de contact sans destinataire | `server.js:466` | Envoi : page « Erreur 404 » | [#41](https://github.com/AirKyzzZ/retroshop/issues/41) |
+| Livre d'or sans validation | `server.js:454-458` | Message vide enregistré | [#42](https://github.com/AirKyzzZ/retroshop/issues/42) |
+| Accueil : crash avec moins de 3 produits | `server.js:229-230` | Catalogue réduit à 2 produits : process arrêté | [#43](https://github.com/AirKyzzZ/retroshop/issues/43) |
+| API dépréciées (`url.parse`, `escape`, `getYear`) | `server.js:77`, `:103`, `:184`, `:395` | Avertissement DEP0169 avec Node 24 (pas avec Node 22) | [#47](https://github.com/AirKyzzZ/retroshop/issues/47) |
+| Fichiers et code morts | `OLD/`, `public/old/`, `public/img/old/`, `server.js:13` | Constat dans le dépôt | [#48](https://github.com/AirKyzzZ/retroshop/issues/48) |
+| Données de démo et d'exécution mélangées | `data/compteur.txt`, `server.js:189` | `compteur.txt` versionné et réécrit à chaque requête | [#49](https://github.com/AirKyzzZ/retroshop/issues/49) |
+| Calcul du panier (total, remise, port) écrit deux fois | `server.js:327-331`, `:387-391` | Constat dans le code : page panier et validation de commande | [#12](https://github.com/AirKyzzZ/retroshop/issues/12) |
+| `server.js` monolithique | `server.js:183-526` | 529 lignes, un seul callback | [#46](https://github.com/AirKyzzZ/retroshop/issues/46) |
+| Montants en flottants, prix en chaînes | `data/produits.json`, `server.js:62-64` | Cause de #26 et #27 | [#50](https://github.com/AirKyzzZ/retroshop/issues/50) |
+| Ni linter ni formateur | `package.json` | Constat | [#51](https://github.com/AirKyzzZ/retroshop/issues/51) |
+| Balises obsolètes et JavaScript IE | `server.js:138`, `:142`, `:156`, `:170` | Constat dans le code | [#54](https://github.com/AirKyzzZ/retroshop/issues/54) |
+| Pas de cache ni de compression | `server.js:211` | Seul `Content-Type` est envoyé | [#57](https://github.com/AirKyzzZ/retroshop/issues/57) |
+| Prix encore affichés en francs | `server.js:66-68`, `:254`, `:270`, `:332` | Constat | [#58](https://github.com/AirKyzzZ/retroshop/issues/58) |
+
+### Connus, hors périmètre (2)
+
+| Problème | Preuve | Reproduction | Issue |
+|---|---|---|---|
+| Données personnelles et ancien mot de passe dans l'historique Git | commits `ba2d29e`, `3547b90` | `git show ba2d29e:server.js` : `ADMIN_PASS = "test"` | [#25](https://github.com/AirKyzzZ/retroshop/issues/25) |
+| Ni HTTPS ni paiement par carte | `server.js:6`, `:183`, `:226` | Serveur HTTP seul, paiement par chèque | [#44](https://github.com/AirKyzzZ/retroshop/issues/44) |
+
+## Risques connus non traités
+
+### Données personnelles et ancien mot de passe dans l'historique Git ([#25](https://github.com/AirKyzzZ/retroshop/issues/25))
+
+- **Constat :** `data/commandes.json` (noms, e-mails, adresses) est commité depuis `3547b90`.
+  L'ancien mot de passe admin `test` est visible dans `ba2d29e`, et son remplaçant dans les
+  commits suivants.
+- **Décision :** non traité. L'historique n'est pas réécrit.
+- **Raison :** l'énoncé impose de conserver l'historique, et les données d'exemple sont fictives.
+- **En production réelle :** changer le mot de passe (tout mot de passe passé par Git est
+  considéré comme compromis), sortir `data/` du dépôt, purger l'historique et prévenir les
+  personnes concernées.
+- **Suite :** le remplacement des données par un jeu d'exemple séparé des données d'exécution est
+  suivi dans [#49](https://github.com/AirKyzzZ/retroshop/issues/49).
+
+### HTTPS et paiement par carte : hors périmètre ([#44](https://github.com/AirKyzzZ/retroshop/issues/44))
+
+Les deux sont demandés dans `OLD/NOTES.txt`.
+
+- **HTTPS — non traité.** Il dépend du déploiement (nom de domaine, certificat, hébergement), hors
+  de portée du projet. Conséquence : le mot de passe admin, les cookies et les données de commande
+  circulent en clair. **Piste :** un reverse proxy qui termine le TLS (Caddy ou nginx avec
+  Let's Encrypt) devant le serveur Node, puis cookies `Secure` et en-tête
+  `Strict-Transport-Security`.
+- **Paiement par carte — non traité.** Un paiement réel demande un contrat avec un prestataire et
+  des obligations PCI DSS. Le paiement par chèque est conservé. **Piste :** un prestataire de
+  paiement avec page hébergée (Stripe Checkout, ou l'offre de la banque), pour que les numéros de
+  carte ne passent jamais par le serveur.
