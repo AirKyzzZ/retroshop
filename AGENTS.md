@@ -22,7 +22,7 @@ L'IA propose, l'humain valide.
 2. Faire une seule modification, avec un test qui établit le problème.
 3. Lancer `npm test` : tout doit être vert.
 4. Un humain relit le diff en entier et sait l'expliquer.
-5. Commiter, puis compléter `CARNET.md`.
+5. Commiter, puis compléter `CARNET.md` et le commiter aussi (dans la même PR ou une PR `docs:`).
 
 ## Conventions
 
