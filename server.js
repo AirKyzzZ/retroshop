@@ -10,6 +10,7 @@ var computeCart = cartLib.computeCart;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
+var cookies = require('./lib/cookies.js');
 var crypto = require('crypto');
 
 var PORT = 8080;
@@ -93,27 +94,8 @@ function lireAdresse(cible) {
   }
 }
 
-// un cookie mal encode est garde tel quel au lieu de faire tomber le serveur
-function decoder(valeur) {
-  try {
-    return decodeURIComponent(valeur);
-  } catch (e) {
-    return valeur;
-  }
-}
-
 function lireCookies(req) {
-  var c = {};
-  var h = req.headers.cookie;
-  if (h) {
-    var parts = h.split(';');
-    for (var i = 0; i < parts.length; i++) {
-      var egal = parts[i].indexOf('=');
-      if (egal == -1) { continue; }
-      c[parts[i].slice(0, egal).trim()] = decoder(parts[i].slice(egal + 1).trim());
-    }
-  }
-  return c;
+  return cookies.lireCookies(req.headers.cookie);
 }
 
 // le panier est stocke dans un cookie : id:qte|id:qte

@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import http from 'node:http';
+import { createRequire } from 'node:module';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+
+const { lireCookies } = createRequire(import.meta.url)('../lib/cookies.js');
 
 let server;
 
@@ -17,7 +20,7 @@ const get = (chemin, cookie) => fetch(server.url + chemin, {
 
 // requete sans la normalisation d'URL faite par fetch
 const statutBrut = (chemin) => new Promise((resolve, reject) => {
-  http.get({ host: '127.0.0.1', port: 8080, path: chemin }, (res) => {
+  http.get({ host: '127.0.0.1', port: new URL(server.url).port, path: chemin }, (res) => {
     res.resume();
     resolve(res.statusCode);
   }).on('error', reject);
@@ -37,9 +40,12 @@ describe('cookies', () => {
     expect(html).toContain('Cle USB 128 Mo');
   });
 
-  it('ne coupe pas une valeur contenant "="', async () => {
-    const html = await (await get('/?page=panier', 'panier=1:1:5=x')).text();
-    expect(html).toContain('<FONT SIZE=2>5=x</FONT>');
+  it('ne coupe pas une valeur contenant "="', () => {
+    expect(lireCookies('panier=1:1:5=x; remise=10')).toEqual({ panier: '1:1:5=x', remise: '10' });
+  });
+
+  it('garde tel quel un cookie mal encode et ignore un morceau sans "="', () => {
+    expect(lireCookies('remise=%E9; x=%; sansvaleur; a=%C3%A9')).toEqual({ remise: '%E9', x: '%', a: '\u00e9' });
   });
 
   it('survit a un encodage invalide', async () => {
