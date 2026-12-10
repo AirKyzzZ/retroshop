@@ -7,11 +7,13 @@ var http = require('http');
 var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
-var computeCart = require('./lib/cart').computeCart;
+var cartLib = require('./lib/cart');
+var computeCart = cartLib.computeCart;
+var parseQuantity = cartLib.parseQuantity;
+var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
 
 var PORT = 8080;
-var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var ADMIN_PASS = "admin123";
 var EURO_EN_FRANCS = 6.55957;
@@ -59,10 +61,6 @@ function getProduit(id) {
   return null;
 }
 
-function ttc(prix_ht) {
-  return prix_ht * (1 + TVA / 100);
-}
-
 function francs(euros) {
   return euros * EURO_EN_FRANCS;
 }
@@ -80,7 +78,7 @@ function lireCookies(req) {
   return c;
 }
 
-// le panier est stocke dans un cookie : id:qte:prix|id:qte:prix
+// le panier est stocke dans un cookie : id:qte|id:qte
 function lirePanier(req) {
   var c = lireCookies(req);
   var panier = [];
@@ -88,7 +86,7 @@ function lirePanier(req) {
     var lignes = c.panier.split('|');
     for (var i = 0; i < lignes.length; i++) {
       var l = lignes[i].split(':');
-      panier.push({ id: l[0], qte: l[1], prix: l[2] });
+      panier.push({ id: l[0], qte: l[1] });
     }
   }
   return panier;
@@ -98,7 +96,7 @@ function panierEnCookie(panier) {
   var s = '';
   for (var i = 0; i < panier.length; i++) {
     if (i > 0) { s = s + '|'; }
-    s = s + panier[i].id + ':' + panier[i].qte + ':' + panier[i].prix;
+    s = s + panier[i].id + ':' + panier[i].qte;
   }
   return 'panier=' + escape(s) + '; path=/';
 }
@@ -110,6 +108,20 @@ function envoyer(res, html, entetes, statut) {
   }
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
+}
+
+function proteger(res, traitement) {
+  try {
+    traitement();
+  } catch (e) {
+    console.error(e);
+    if (res.headersSent) {
+      res.end();
+      return;
+    }
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Erreur interne du serveur');
+  }
 }
 
 function pageIntrouvable(res) {
@@ -186,7 +198,7 @@ function bas() {
 // ----------------------------------------------------------
 //  LE SERVEUR
 // ----------------------------------------------------------
-var server = http.createServer(function (req, res) {
+function traiter(req, res) {
   var u = url.parse(req.url, true);
   var pathname = u.pathname;
   var q = u.query;
@@ -287,15 +299,28 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'ajout') {
       var panier = lirePanier(req);
       var p = getProduit(q.id);
-      var trouve = 0;
-      for (var i = 0; i < panier.length; i++) {
-        if (panier[i].id == q.id) {
-          panier[i].qte = panier[i].qte + q.qte;
-          trouve = 1;
-        }
+      if (p == null) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Produit inconnu !!!</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 404);
+        return;
       }
-      if (trouve == 0) {
-        panier.push({ id: q.id, qte: q.qte, prix: ttc(p.prix) });
+      var ligne = null;
+      for (var i = 0; i < panier.length; i++) {
+        if (panier[i].id == p.id) { ligne = panier[i]; }
+      }
+      if (ligne == null) {
+        ligne = { id: p.id, qte: '' };
+        panier.push(ligne);
+      }
+      ligne.qte = ligne.qte + q.qte;
+      if (parseQuantity(q.qte) == null || parseQuantity(ligne.qte) == null) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Quantite invalide : entre 1 et 99.</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 400);
+        return;
       }
       console.log('DEBUG panier = ' + JSON.stringify(panier));
       rediriger(res, '/?page=panier', panierEnCookie(panier));
@@ -315,12 +340,12 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'panier') {
       var panier = lirePanier(req);
       var c = lireCookies(req);
+      var cart = computeCart(panier, lireProduits(), c.remise);
       var h = haut('Mon panier');
-      if (panier.length == 0) {
+      if (cart.lines.length == 0) {
         h = h + '<FONT SIZE=2>Votre panier est vide. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
       } else {
         h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=2><B>Produit</B></FONT></TD><TD><FONT SIZE=2><B>Prix</B></FONT></TD><TD><FONT SIZE=2><B>Qte</B></FONT></TD><TD><FONT SIZE=2><B>Total</B></FONT></TD><TD>&nbsp;</TD></TR>\n';
-        var cart = computeCart(panier, lireProduits(), c.remise);
         for (var i = 0; i < cart.lines.length; i++) {
           var l = cart.lines[i];
           h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + l.prix + '</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + l.subtotal + '</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
@@ -365,19 +390,15 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'valider') {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () {
+      req.on('end', function () { proteger(res, function () {
         var f = querystring.parse(corps);
         var panier = lirePanier(req);
         var c = lireCookies(req);
         var cmds = lireCommandes();
         var produits = lireProduits();
         var cart = computeCart(panier, produits, c.remise);
-        for (var i = 0; i < panier.length; i++) {
-          for (var j = 0; j < produits.length; j++) {
-            if (produits[j].id == panier[i].id) {
-              produits[j].stock = produits[j].stock - panier[i].qte;
-            }
-          }
+        for (var i = 0; i < cart.lines.length; i++) {
+          cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
         ecrireProduits(produits);
         var d = new Date();
@@ -389,7 +410,7 @@ var server = http.createServer(function (req, res) {
           adresse: f.adresse,
           cp: f.cp,
           ville: f.ville,
-          lignes: panier,
+          lignes: cart.lines.map(function (l) { return { id: l.id, qte: l.qte, prix: l.prix }; }),
           total: cart.total,
           statut: 'nouvelle'
         };
@@ -401,7 +422,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + cart.total + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
         h = h + bas();
         envoyer(res, h, { 'Set-Cookie': ['panier=; path=/', 'remise=0; path=/'] });
-      });
+      }); });
 
     // ===================== RECHERCHE =========================
     } else if (page == 'recherche') {
@@ -441,14 +462,14 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'livredor_ajout') {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () {
+      req.on('end', function () { proteger(res, function () {
         var f = querystring.parse(corps);
         var m = lireLivreDor();
         var d = new Date();
         m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
         fs.writeFileSync('data/livredor.json', JSON.stringify(m));
         rediriger(res, '/?page=livredor');
-      });
+      }); });
 
     // ====================== CONTACT ==========================
     } else if (page == 'contact') {
@@ -508,6 +529,10 @@ var server = http.createServer(function (req, res) {
   } else {
     pageIntrouvable(res);
   }
+}
+
+var server = http.createServer(function (req, res) {
+  proteger(res, function () { traiter(req, res); });
 });
 
 server.listen(PORT);

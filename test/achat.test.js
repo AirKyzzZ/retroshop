@@ -54,69 +54,56 @@ describe('panier', () => {
     const res = await get('/?page=ajout&id=3&qte=2');
     expect(res.status).toBe(302);
     expect(res.headers.get('location')).toBe('/?page=panier');
-    expect(cookieRecu(res)).toBe('panier=3:2:2.9899999999999998');
+    expect(cookieRecu(res)).toBe('panier=3:2');
   });
 
   it('garde les lignes deja presentes', async () => {
-    const res = await get('/?page=ajout&id=3&qte=1', 'panier=7:1:100');
-    expect(cookieRecu(res)).toMatch(/^panier=7:1:100\|3:1:2\.98/);
+    const res = await get('/?page=ajout&id=3&qte=1', 'panier=7:1');
+    expect(cookieRecu(res)).toBe('panier=7:1|3:1');
   });
 
   it('affiche le nom, la quantite et le sous-total de chaque ligne', async () => {
-    const html = await panierHtml('panier=3:2:10|7:1:5');
+    const html = await panierHtml('panier=3:2|7:1');
     expect(html).toContain('Tapis de souris Dragon');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('<FONT SIZE=2>20</FONT>');
-    expect(html).toContain('Sous-total : 25 &euro;');
+    expect(html).toContain('<FONT SIZE=2>5.9799999999999995</FONT>');
+    expect(html).toContain('Sous-total : 112.424 &euro;');
   });
 
   it('supprime uniquement la ligne demandee', async () => {
-    const res = await get('/?page=suppr&id=3', 'panier=3:2:10|7:1:5');
+    const res = await get('/?page=suppr&id=3', 'panier=3:2|7:1');
     expect(res.status).toBe(302);
-    expect(cookieRecu(res)).toBe('panier=7:1:5');
+    expect(cookieRecu(res)).toBe('panier=7:1');
   });
 
   it('est vide apres suppression de la derniere ligne', async () => {
-    const res = await get('/?page=suppr&id=3', 'panier=3:2:10');
+    const res = await get('/?page=suppr&id=3', 'panier=3:2');
     expect(cookieRecu(res)).toBe('panier=');
     expect(await panierHtml('panier=')).toContain('Votre panier est vide');
   });
 
   it('current behaviour: deux ajouts concatenent les quantites (1 + 1 = 11)', async () => {
-    const res = await get('/?page=ajout&id=3&qte=1', 'panier=3:1:10');
-    expect(cookieRecu(res)).toBe('panier=3:11:10');
-  });
-
-  it('current behaviour: une quantite absente est stockee comme undefined', async () => {
-    const res = await get('/?page=ajout&id=3');
-    expect(cookieRecu(res)).toMatch(/^panier=3:undefined:/);
-  });
-
-  it('current behaviour: le prix du cookie est utilise pour le total', async () => {
-    expect(totalAffiche(await panierHtml('panier=7:1:0.01'))).toBeCloseTo(5.91);
+    const res = await get('/?page=ajout&id=3&qte=1', 'panier=3:1');
+    expect(cookieRecu(res)).toBe('panier=3:11');
   });
 });
 
 describe('frais de port et remise', () => {
   it.each([
-    [49.99, 55.89],
-    [50.01, 50.01],
-  ])('un sous-total de %s donne %s a payer', async (prix, total) => {
-    expect(totalAffiche(await panierHtml('panier=7:1:' + prix))).toBeCloseTo(total);
-  });
-
-  it('current behaviour: le port est paye a 50 euros pile', async () => {
-    expect(totalAffiche(await panierHtml('panier=7:1:50'))).toBeCloseTo(55.9);
+    ['5:2', 48.7168],
+    ['5:3', 64.2252],
+  ])('le panier %s donne %s a payer', async (ligne, total) => {
+    expect(totalAffiche(await panierHtml('panier=' + ligne))).toBeCloseTo(total);
   });
 
   it('current behaviour: le seuil de gratuite est teste avant la remise', async () => {
-    expect(totalAffiche(await panierHtml('panier=7:1:51; remise=10'))).toBeCloseTo(45.9);
+    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=10'))).toBeCloseTo(46.06992);
   });
 
   it('la remise ne porte pas sur les frais de port', async () => {
-    const html = await panierHtml('panier=7:1:20; remise=10');
+    const html = await panierHtml('panier=3:2; remise=10');
     expect(html).toContain('Remise : 10 %');
-    expect(totalAffiche(html)).toBeCloseTo(23.9);
+    expect(totalAffiche(html)).toBeCloseTo(11.282);
   });
 });
 
@@ -139,14 +126,14 @@ describe('codes promo', () => {
   });
 
   it('current behaviour: la remise peut rendre le total negatif', async () => {
-    const html = await panierHtml('panier=7:1:106.444; remise=110');
+    const html = await panierHtml('panier=7:1; remise=110');
     expect(totalAffiche(html)).toBeCloseTo(-10.6444);
   });
 });
 
 describe('validation de la commande', () => {
   it('enregistre la commande', async () => {
-    const res = await valider('panier=3:2:10|7:1:40; remise=10');
+    const res = await valider('panier=3:2|7:1; remise=10');
     expect(res.status).toBe(200);
     expect(lire('commandes.json')).toHaveLength(4);
     expect(lire('commandes.json')[3]).toMatchObject({
@@ -156,15 +143,15 @@ describe('validation de la commande', () => {
       adresse: '1 rue du Test',
       cp: '59000',
       ville: 'LILLE',
-      lignes: [{ id: '3', qte: '2', prix: '10' }, { id: '7', qte: '1', prix: '40' }],
-      total: 54,
+      lignes: [{ id: '3', qte: 2, prix: 2.9899999999999998 }, { id: '7', qte: 1, prix: 106.444 }],
+      total: 101.1816,
       statut: 'nouvelle',
     });
   });
 
   it('decremente uniquement le stock des produits commandes', async () => {
     const avant = lire('produits.json');
-    await valider('panier=3:2:10|7:1:40');
+    await valider('panier=3:2|7:1');
     const attendu = { 3: 23, 7: 4 };
     for (const p of avant) {
       expect(stock(p.id)).toBe(attendu[p.id] ?? p.stock);
@@ -172,17 +159,17 @@ describe('validation de la commande', () => {
   });
 
   it('affiche la confirmation et vide le panier et la remise', async () => {
-    const res = await valider('panier=3:2:10; remise=10');
+    const res = await valider('panier=3:2; remise=10');
     const html = await res.text();
     expect(html).toContain('Merci Client Test !');
     expect(html).toContain('commande n&deg;4');
-    expect(html).toContain('Montant : <B>23.9 &euro;</B>');
+    expect(html).toMatch(/Montant : <B>11\.28\d* &euro;<\/B>/);
     expect(res.headers.getSetCookie()).toEqual(['panier=; path=/', 'remise=0; path=/']);
   });
 
   it('current behaviour: le mois commence a 0 et l\'annee est comptee depuis 1900', async () => {
     const jours = [new Date()];
-    await valider('panier=3:1:10');
+    await valider('panier=3:1');
     jours.push(new Date());
     const attendues = jours.map((d) => `${d.getDate()}/${d.getMonth()}/${d.getFullYear() - 1900}`);
     expect(attendues).toContain(lire('commandes.json')[3].date);
@@ -194,13 +181,7 @@ describe('validation de la commande', () => {
   });
 
   it('current behaviour: le stock devient negatif', async () => {
-    await valider('panier=8:11:10');
+    await valider('panier=8:11');
     expect(stock(8)).toBe(-8);
-  });
-
-  it('current behaviour: une quantite negative augmente le stock', async () => {
-    await valider('panier=8:-3:10');
-    expect(stock(8)).toBe(6);
-    expect(lire('commandes.json')[3].total).toBeCloseTo(-24.1);
   });
 });
