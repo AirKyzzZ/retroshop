@@ -30,7 +30,7 @@ describe('cookies', () => {
   it('garde le panier d\'une requete a la suivante', async () => {
     const ajout = await get('/?page=ajout&id=1&qte=2');
     const cookie = ajout.headers.get('set-cookie').split(';')[0];
-    expect(cookie).toMatch(/^panier=1%3A2%3A29\.78/);
+    expect(cookie).toBe('panier=1%3A2'); // le prix n'est plus dans le cookie depuis #13
     const html = await (await get('/?page=panier', cookie)).text();
     expect(html).toContain('Cle USB 128 Mo');
   });
