@@ -1,0 +1,3363 @@
+{
+ "reviews": {
+  "Maël": 29,
+  "Simon": 33,
+  "Maxime": 17
+ },
+ "activity": [
+  {
+   "qui": "Simon",
+   "creee": "2026-12-09T20:50:14Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-09T20:47:33Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T11:49:51Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T11:48:54Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T11:16:29Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T11:16:26Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T11:16:23Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T11:04:02Z",
+   "fusionnee": "2026-12-06T12:09:33Z",
+   "main": true
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T11:02:45Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T11:00:07Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:56:17Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:53:46Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:51:53Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:48:10Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:46:54Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:46:07Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:44:18Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:43:37Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:42:31Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:41:48Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:39:15Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:38:31Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:38:20Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:37:55Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:37:13Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:37:08Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:35:43Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:34:22Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:33:12Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:31:01Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:30:24Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:29:24Z",
+   "fusionnee": "2026-12-06T16:33:48Z",
+   "main": true
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:28:31Z",
+   "fusionnee": "2026-12-03T11:56:38Z",
+   "main": true
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:25:42Z",
+   "fusionnee": "2026-12-03T11:14:05Z",
+   "main": true
+  },
+  {
+   "qui": "Maël",
+   "creee": "2026-12-03T10:24:56Z",
+   "fusionnee": "2026-12-03T10:36:10Z",
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:24:30Z",
+   "fusionnee": "2026-12-06T12:08:56Z",
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:22:58Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T10:18:24Z",
+   "fusionnee": "2026-12-03T11:45:00Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T10:16:23Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:47:18Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:44:45Z",
+   "fusionnee": "2026-12-09T20:23:24Z",
+   "main": false
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:42:33Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T09:39:10Z",
+   "fusionnee": "2026-12-03T10:51:13Z",
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T09:39:07Z",
+   "fusionnee": "2026-12-03T10:31:53Z",
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T09:39:03Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-03T09:38:59Z",
+   "fusionnee": "2026-12-03T10:13:22Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:32:47Z",
+   "fusionnee": "2026-12-09T20:23:17Z",
+   "main": false
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:31:59Z",
+   "fusionnee": null,
+   "main": false
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:31:40Z",
+   "fusionnee": "2026-12-09T20:23:11Z",
+   "main": false
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:29:59Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:29:03Z",
+   "fusionnee": "2026-12-03T11:50:33Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:27:59Z",
+   "fusionnee": "2026-12-03T11:47:26Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:27:52Z",
+   "fusionnee": "2026-12-03T11:45:43Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:27:46Z",
+   "fusionnee": "2026-12-03T11:34:23Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T09:25:55Z",
+   "fusionnee": "2026-12-03T10:26:55Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T08:19:31Z",
+   "fusionnee": "2026-12-03T10:21:36Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T08:19:28Z",
+   "fusionnee": "2026-12-03T10:13:57Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T08:19:25Z",
+   "fusionnee": "2026-12-03T10:08:36Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T08:19:23Z",
+   "fusionnee": "2026-12-03T09:40:48Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
+   "creee": "2026-12-03T08:19:20Z",
+   "fusionnee": "2026-12-03T09:39:00Z",
+   "main": true
+  }
+ ],
+ "genere": "2026-12-10T15:03:35.292Z",
+ "depot": "https://github.com/AirKyzzZ/retroshop",
+ "commitsMain": 32,
+ "legacy": [
+  {
+   "hash": "ba2d29e",
+   "date": "2004-03-12",
+   "auteur": "jmichel",
+   "message": "premiere version du site"
+  },
+  {
+   "hash": "f8cf0d9",
+   "date": "2004-04-02",
+   "auteur": "jmichel",
+   "message": "ajout des photos des produits (plus belles)"
+  },
+  {
+   "hash": "3547b90",
+   "date": "2004-10-12",
+   "auteur": "jmichel",
+   "message": "sauvegarde du dossier data (j'avais oublie de le mettre)"
+  },
+  {
+   "hash": "65e06f1",
+   "date": "2004-11-20",
+   "auteur": "stagiaire",
+   "message": "noel : livraison gratuite a partir de 50"
+  },
+  {
+   "hash": "390c686",
+   "date": "2004-11-21",
+   "auteur": "jmichel",
+   "message": "mot de passe admin plus securise"
+  },
+  {
+   "hash": "1dc18fc",
+   "date": "2005-02-10",
+   "auteur": "jmichel",
+   "message": "port 8080 (le 80 est pris par le serveur de mon neveu)"
+  },
+  {
+   "hash": "991a778",
+   "date": "2005-07-14",
+   "auteur": "tonton_didier",
+   "message": "frais de port 5.9 (la poste a augmente)"
+  },
+  {
+   "hash": "815b86d",
+   "date": "2006-12-01",
+   "auteur": "jmichel",
+   "message": "maj noel 2006"
+  },
+  {
+   "hash": "8365467",
+   "date": "2007-02-02",
+   "auteur": "jmichel",
+   "message": "version finale"
+  },
+  {
+   "hash": "02d2f25",
+   "date": "2007-02-03",
+   "auteur": "jmichel",
+   "message": "version finale 2"
+  },
+  {
+   "hash": "de8f7c2",
+   "date": "2007-02-09",
+   "auteur": "jmichel",
+   "message": "FINAL_OK"
+  },
+  {
+   "hash": "02d0b34",
+   "date": "2009-09-30",
+   "auteur": "jmichel",
+   "message": "plus touche depuis 2 ans"
+  }
+ ],
+ "measures": [
+  {
+   "mesure": "Poids de l'accueil / du catalogue",
+   "avant": "2062 Ko / 5884 Ko",
+   "apres": "98 Ko / 161 Ko"
+  },
+  {
+   "mesure": "Requêtes (accueil)",
+   "avant": "29",
+   "apres": "15"
+  },
+  {
+   "mesure": "LCP mobile du catalogue (simulé)",
+   "avant": "34,5 s",
+   "apres": "0,98 s"
+  },
+  {
+   "mesure": "Lighthouse performance (mobile, catalogue)",
+   "avant": "75",
+   "apres": "100"
+  },
+  {
+   "mesure": "Lighthouse accessibilité",
+   "avant": "43 à 45",
+   "apres": "62 à 69"
+  },
+  {
+   "mesure": "Lighthouse bonnes pratiques",
+   "avant": "88 à 92",
+   "apres": "92 à 96"
+  },
+  {
+   "mesure": "Fichiers de test",
+   "avant": "0",
+   "apres": "14 (197 tests)"
+  },
+  {
+   "mesure": "Lignes de `server.js`",
+   "avant": "529",
+   "apres": "742"
+  }
+ ],
+ "nodes": [
+  {
+   "n": 124,
+   "titre": "Support interactif pour l'oral : graphe 3D des tickets",
+   "etape": "livrer",
+   "gravite": null,
+   "moscow": "could",
+   "taille": "L",
+   "statut": "todo",
+   "qui": "Maxime",
+   "relecteurs": [],
+   "constat": "pour l'oral du 15 décembre, il faut un support qui montre l'état de départ, les changements et l'organisation, et qui permette de retrouver un ticket vite pendant les questions.",
+   "reproduction": "",
+   "dependances": [
+    60,
+    59
+   ],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-12-10T15:02:00Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 86,
+   "titre": "XSS réfléchie via la quantité ajoutée au panier",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "la quantité, le prix et l'id du cookie `panier` sont insérés sans échappement dans la page panier.",
+   "reproduction": "ouvrir `/?page=ajout&id=3&qte=<script>alert(1)</script>`, le script ressort tel quel dans `?page=panier`.",
+   "dependances": [
+    13,
+    16
+   ],
+   "pr": {
+    "n": 121,
+    "titre": "fix: échapper les valeurs du panier (#86)",
+    "creee": "2026-12-03T11:49:51Z",
+    "fusionnee": null,
+    "base": "fix/36-ecriture-atomique",
+    "plus": 54,
+    "moins": 2
+   },
+   "stackParent": 36,
+   "ouverte": "2026-12-03T10:21:58Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#86",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Échapper les valeurs du panier",
+    "verdict": "Verdict à confirmer par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#121",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 62,
+   "titre": "README complet : installer, lancer, tester",
+   "etape": "livrer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "S",
+   "statut": "todo",
+   "qui": "Maxime",
+   "relecteurs": [],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:39Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 61,
+   "titre": "Bilan critique et note sur l'usage de l'IA",
+   "etape": "livrer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 123,
+    "titre": "docs: brouillon du bilan critique et note sur l'usage de l'IA (#61)",
+    "creee": "2026-12-09T20:50:14Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 73,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:36Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 60,
+   "titre": "Rapport d'audit avant/après (1 à 2 pages)",
+   "etape": "livrer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 122,
+    "titre": "docs: brouillon du rapport d'audit avant/après (#60)",
+    "creee": "2026-12-09T20:47:33Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 68,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:34Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 59,
+   "titre": "Mesurer à nouveau et comparer avec l'état initial",
+   "etape": "livrer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "S",
+   "statut": "todo",
+   "qui": "Simon",
+   "relecteurs": [],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:32Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 58,
+   "titre": "Supprimer l'affichage des prix en francs",
+   "etape": "moderniser",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "les prix sont aussi affichés en francs (l'euro les remplace depuis 2002), avec des montants non arrondis.",
+   "reproduction": "Constat",
+   "dependances": [],
+   "pr": {
+    "n": 109,
+    "titre": "fix: ne plus afficher les prix en francs (#58)",
+    "creee": "2026-12-03T10:46:54Z",
+    "fusionnee": null,
+    "base": "debt/45-configuration",
+    "plus": 29,
+    "moins": 13
+   },
+   "stackParent": 45,
+   "ouverte": "2026-11-30T15:02:29Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#58",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Ne plus afficher les prix en francs",
+    "verdict": "Verdict à compléter par Maël. Deux tests de caractérisation de #9 inversés",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#109",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 57,
+   "titre": "En-têtes de cache et compression des fichiers statiques",
+   "etape": "moderniser",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "Pas de cache ni de compression",
+   "reproduction": "Seul `Content-Type` est envoyé",
+   "dependances": [],
+   "pr": {
+    "n": 76,
+    "titre": "perf: cache et compression des fichiers statiques (#57)",
+    "creee": "2026-12-03T09:32:47Z",
+    "fusionnee": "2026-12-09T20:23:17Z",
+    "base": "security/15-session-admin",
+    "plus": 122,
+    "moins": 13
+   },
+   "stackParent": 15,
+   "ouverte": "2026-11-30T15:02:27Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#57",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Ajouter cache et compression aux fichiers statiques",
+    "verdict": "Verdict à compléter par Simon. 82 tests verts",
+    "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+    "ref": "#76",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 56,
+   "titre": "Accessibilité de base",
+   "etape": "moderniser",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "boutons de navigation en image sans `alt`, texte clignotant, contraste insuffisant (jaune et rouge sur bleu), formulaires sans `label`.",
+   "reproduction": "Lighthouse accessibilité : 43 à 45 / 100",
+   "dependances": [],
+   "pr": {
+    "n": 115,
+    "titre": "fix: accessibilité de base (#56)",
+    "creee": "2026-12-03T11:02:45Z",
+    "fusionnee": null,
+    "base": "front/54-balises-obsoletes",
+    "plus": 265,
+    "moins": 29
+   },
+   "stackParent": 54,
+   "ouverte": "2026-11-30T15:02:25Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#56",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Accessibilité de base",
+    "verdict": "Verdict à compléter par Maël. Contrastes WCAG calculés par le test puis revérifiés. Lighthouse « après » non mesuré : le téléchargement par `npx` a été bloqué par le mode auto de Claude Code",
+    "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#115",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 55,
+   "titre": "Mise en page responsive sans tableaux de présentation",
+   "etape": "moderniser",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "L",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "tableau fixe de 780 px, « optimisé pour IE6 en 800×600 ».",
+   "reproduction": "Largeur fixe `WIDTH=780`",
+   "dependances": [],
+   "pr": {
+    "n": 83,
+    "titre": "feat: mise en page responsive sans tableaux de présentation (#55)",
+    "creee": "2026-12-03T09:47:18Z",
+    "fusionnee": null,
+    "base": "front/52-images",
+    "plus": 181,
+    "moins": 53
+   },
+   "stackParent": 52,
+   "ouverte": "2026-11-30T15:02:21Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#55",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Mise en page responsive sans tableaux de présentation",
+    "verdict": "Verdict à compléter par Simon. 122 tests verts. Les tests passaient alors que les captures montraient des montants coupés à 375 px : corrigé après relecture visuelle",
+    "temps": "2 à 4 h (taille de l'issue) → à compléter",
+    "ref": "#83",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 54,
+   "titre": "Retirer les balises obsolètes et le JavaScript IE-only",
+   "etape": "moderniser",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "`FONT`, `CENTER`, `MARQUEE`, `BLINK`, `BGSOUND`, `document.write`, `setTimeout(\"chaîne\")`, `setHomePage`/`AddFavorite`, filtres et `behavior` IE, clic droit désactivé.",
+   "reproduction": "Constat dans le code",
+   "dependances": [],
+   "pr": {
+    "n": 114,
+    "titre": "fix: retirer les balises obsolètes et le JavaScript IE-only (#54)",
+    "creee": "2026-12-03T11:00:07Z",
+    "fusionnee": null,
+    "base": "chore/51-eslint-prettier",
+    "plus": 281,
+    "moins": 275
+   },
+   "stackParent": 51,
+   "ouverte": "2026-11-30T15:02:18Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#54",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Retirer les balises obsolètes et le JavaScript IE-only",
+    "verdict": "Verdict à compléter par Maël. Transformation `FONT` → `SPAN` faite par script, rendu vérifié par capture",
+    "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#114",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 53,
+   "titre": "HTML5 : doctype, viewport, balisage de base",
+   "etape": "moderniser",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "pas de doctype, tableau fixe de 780 px, pas de `viewport`, « optimisé pour IE6 en 800×600 ».",
+   "reproduction": "Lecture du HTML servi",
+   "dependances": [],
+   "pr": {
+    "n": 82,
+    "titre": "feat: HTML5, doctype, viewport et balisage de base (#53)",
+    "creee": "2026-12-03T09:44:45Z",
+    "fusionnee": "2026-12-09T20:23:24Z",
+    "base": "front/52-images",
+    "plus": 31,
+    "moins": 5
+   },
+   "stackParent": 52,
+   "ouverte": "2026-11-30T15:02:15Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#53",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Ajouter doctype, langue et viewport",
+    "verdict": "Verdict à compléter par Simon. 110 tests verts. Le mode standard ajoute de l'espace sous la bannière et dans le menu, repris par #55",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#82",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 52,
+   "titre": "Images produits et bannière : redimensionner et compresser",
+   "etape": "moderniser",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "photos produits en 1000×750 (500 à 590 Ko chacune) affichées en 100×75 à 200×150. Bannière PNG 1600×176 (358 Ko) affichée en 780×88. Le catalogue pèse environ 6 Mo. Cause du « site lent depuis les nouvelles photos » des notes.",
+   "reproduction": "Catalogue : 5884 Ko (voir « Avant »)",
+   "dependances": [],
+   "pr": {
+    "n": 81,
+    "titre": "perf: redimensionner et compresser les images (#52)",
+    "creee": "2026-12-03T09:42:33Z",
+    "fusionnee": null,
+    "base": "security/15-session-admin",
+    "plus": 125,
+    "moins": 12
+   },
+   "stackParent": 15,
+   "ouverte": "2026-11-30T15:02:13Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#52",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Redimensionner et compresser les images",
+    "verdict": "Verdict à compléter par Simon. Images comparées côte à côte avant commit ; catalogue de 5884 Ko à 178 Ko",
+    "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+    "ref": "#81",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 51,
+   "titre": "Ajouter ESLint et Prettier",
+   "etape": "sprint0",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "Ni linter ni formateur",
+   "reproduction": "Constat",
+   "dependances": [],
+   "pr": {
+    "n": 113,
+    "titre": "chore: ajouter ESLint et Prettier (#51)",
+    "creee": "2026-12-03T10:56:17Z",
+    "fusionnee": null,
+    "base": "debt/48-code-mort",
+    "plus": 2408,
+    "moins": 505
+   },
+   "stackParent": 48,
+   "ouverte": "2026-11-30T15:02:11Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#51",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Ajouter ESLint et Prettier, lint en CI",
+    "verdict": "Verdict à compléter par Maël. Dépendances de dev : `eslint`, `@eslint/js`, `globals`, `prettier`, choisies comme outils standards, sans rien à l'exécution. Prettier ajoutait une virgule finale invalide en ES5 dans `scripts.js`, détectée par ESLint",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#113",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 50,
+   "titre": "Stocker les montants en centimes entiers",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "M",
+   "statut": "todo",
+   "qui": "Maxime",
+   "relecteurs": [],
+   "constat": "prix en chaînes décimales, calculs en flottants (cause des `29.780399999999997`).",
+   "reproduction": "Cause de #26 et #27",
+   "dependances": [],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:09Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 49,
+   "titre": "Données de démo : séparer le jeu d'exemple des données d'exécution",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "S",
+   "statut": "todo",
+   "qui": "Maxime",
+   "relecteurs": [],
+   "constat": "`data/` mélange données de démo et données d'exploitation, versionnées, réécrites par le serveur à chaque visite et commande : `compteur.txt` est versionné et change à chaque requête.",
+   "reproduction": "`compteur.txt` versionné et réécrit à chaque requête",
+   "dependances": [],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:06Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 48,
+   "titre": "Supprimer les fichiers et le code morts",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "Fichiers et code morts",
+   "reproduction": "Constat dans le dépôt",
+   "dependances": [],
+   "pr": {
+    "n": 110,
+    "titre": "chore: supprimer les fichiers et le code morts (#48)",
+    "creee": "2026-12-03T10:48:10Z",
+    "fusionnee": null,
+    "base": "front/58-francs",
+    "plus": 61,
+    "moins": 139
+   },
+   "stackParent": 58,
+   "ouverte": "2026-11-30T15:02:04Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#48",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Supprimer les fichiers et le code morts",
+    "verdict": "Verdict à compléter par Maël. Chaque suppression vérifiée par `grep` ; aucune classe ni aucun id CSS n'était utilisé dans le HTML",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#110",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 47,
+   "titre": "Remplacer les API dépréciées (url.parse, escape/unescape, getYear)",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël",
+    "Maxime"
+   ],
+   "constat": "`url.parse` affiche l'avertissement DEP0169 dès la première requête. `escape`/`unescape` servent au cookie panier. Le parseur de cookies coupe toute valeur contenant `=`, et `replace(' ','')` ne retire que le premier espace.",
+   "reproduction": "Avertissement DEP0169 avec Node 24 (pas avec Node 22)",
+   "dependances": [],
+   "pr": {
+    "n": 73,
+    "titre": "refactor: remplacer les API dépréciées (#47)",
+    "creee": "2026-12-03T09:29:59Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 320,
+    "moins": 31
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:02:01Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#47",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Remplacer les API dépréciées",
+    "verdict": "Verdict à compléter par Simon. 52 tests verts avec Node 22 et 24. Le mois des dates reste faux (#31)",
+    "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+    "ref": "#73",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 46,
+   "titre": "Découper server.js en modules (routes, rendu, données)",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "L",
+   "statut": "todo",
+   "qui": "Maxime",
+   "relecteurs": [],
+   "constat": "529 lignes dans un seul callback `http.createServer`.",
+   "reproduction": "529 lignes, un seul callback",
+   "dependances": [],
+   "pr": null,
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:01:58Z",
+   "fermee": null,
+   "carnet": null
+  },
+  {
+   "n": 45,
+   "titre": "Centraliser la configuration et ne plus dépendre du dossier courant",
+   "etape": "assainir",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "port, chemins, TVA, frais de port, codes promo sont en dur. Tous les chemins sont relatifs au dossier courant : le README précise que le site plante s'il n'est pas lancé depuis son dossier.",
+   "reproduction": "Constat dans le code (le README impose de lancer depuis le dossier)",
+   "dependances": [],
+   "pr": {
+    "n": 108,
+    "titre": "refactor: centraliser la configuration et ne plus dépendre du dossier courant (#45)",
+    "creee": "2026-12-03T10:46:07Z",
+    "fusionnee": null,
+    "base": "security/24-cookies-entetes",
+    "plus": 188,
+    "moins": 35
+   },
+   "stackParent": 24,
+   "ouverte": "2026-11-30T15:01:56Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#45",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Centraliser la configuration et ne plus dépendre du dossier courant",
+    "verdict": "Verdict à compléter par Maël. Un serveur de test orphelin occupait le port 8080 après un test expiré : identifié par son dossier de travail avant d'être arrêté",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#108",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 44,
+   "titre": "HTTPS et paiement par carte : hors périmètre",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "won't",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël",
+    "Maxime"
+   ],
+   "constat": "Ni HTTPS ni paiement par carte",
+   "reproduction": "Serveur HTTP seul, paiement par chèque",
+   "dependances": [],
+   "pr": {
+    "n": 71,
+    "titre": "docs: HTTPS et paiement par carte hors périmètre (#44)",
+    "creee": "2026-12-03T09:27:59Z",
+    "fusionnee": "2026-12-03T11:47:26Z",
+    "base": "main",
+    "plus": 14,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:01:52Z",
+   "fermee": "2026-12-03T11:47:28Z",
+   "carnet": {
+    "cle": "#44",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Documenter HTTPS et paiement par carte comme hors périmètre",
+    "verdict": "Verdict à compléter par Simon. Documentation seule",
+    "temps": "< 30 min (taille de l'issue) → à compléter",
+    "ref": "#71",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 43,
+   "titre": "L'accueil plante s'il y a moins de 3 produits",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "l'accueil lit `p[0]` à `p[2]` sans vérifier la taille du catalogue (`server.js` ~230).",
+   "reproduction": "Catalogue réduit à 2 produits : process arrêté",
+   "dependances": [],
+   "pr": {
+    "n": 104,
+    "titre": "fix: afficher l'accueil avec moins de 3 produits (#43)",
+    "creee": "2026-12-03T10:41:48Z",
+    "fusionnee": null,
+    "base": "fix/38-utf8",
+    "plus": 31,
+    "moins": 1
+   },
+   "stackParent": 38,
+   "ouverte": "2026-11-30T15:01:50Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#43",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Afficher l'accueil avec moins de 3 produits",
+    "verdict": "Verdict à compléter par Maël. Option `donnees` du harnais réutilisée",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#104",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 42,
+   "titre": "Livre d'or : aucune validation des messages",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "nom ou message vide acceptés, aucune limite de longueur, rien contre le spam.",
+   "reproduction": "Message vide enregistré",
+   "dependances": [],
+   "pr": {
+    "n": 96,
+    "titre": "fix: valider les messages du livre d'or (#42)",
+    "creee": "2026-12-03T10:34:22Z",
+    "fusionnee": null,
+    "base": "fix/19-valider-commande",
+    "plus": 101,
+    "moins": 26
+   },
+   "stackParent": 19,
+   "ouverte": "2026-11-30T15:01:47Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#42",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Valider les messages du livre d'or",
+    "verdict": "Verdict à compléter par Maël. Le test de #22 envoyait un message de 5 Ko, au-dessus de la limite : adapté (lu puis refusé en 400, pas en 413)",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#96",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 41,
+   "titre": "Le formulaire de contact poste vers un script qui n'existe pas",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "le formulaire cible `/cgi-bin/formmail.pl`, qui n'existe pas (voir `OLD/NOTES.txt`). L'envoi d'e-mails est hors de portée.",
+   "reproduction": "Envoi : page « Erreur 404 »",
+   "dependances": [],
+   "pr": {
+    "n": 105,
+    "titre": "fix: retirer le formulaire de contact mort (#41)",
+    "creee": "2026-12-03T10:42:31Z",
+    "fusionnee": null,
+    "base": "fix/43-accueil-peu-produits",
+    "plus": 39,
+    "moins": 1
+   },
+   "stackParent": 43,
+   "ouverte": "2026-11-30T15:01:44Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#41",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Supprimer le formulaire de contact mort",
+    "verdict": "Verdict à compléter par Maël. Option « retirer le formulaire » choisie par l'IA, à valider par le groupe. L'IA avait ajouté « nous répondons sous 48h », une promesse inventée, retirée avant le commit",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#105",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 40,
+   "titre": "TVA à 19,6 % au lieu de 20 %",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "should",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "le TTC est calculé à 19,6 % (taux en vigueur jusqu'en 2013). Une variable `tva` est déclarée (`server.js` ~13) mais pas utilisée. La page mentions légales (~473) indique encore « 19,6 % ».",
+   "reproduction": "24,90 € HT affiché 29,78 € TTC",
+   "dependances": [
+    26
+   ],
+   "pr": {
+    "n": 119,
+    "titre": "fix: passer la TVA à 20 % (#40)",
+    "creee": "2026-12-03T11:16:29Z",
+    "fusionnee": null,
+    "base": "fix/37-id-commande",
+    "plus": 50,
+    "moins": 36
+   },
+   "stackParent": 37,
+   "ouverte": "2026-11-30T15:01:41Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#40",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Passer la TVA à 20 %",
+    "verdict": "Verdict à confirmer par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#119",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 39,
+   "titre": "Les pages introuvables renvoient 200 au lieu de 404",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël",
+    "Maxime"
+   ],
+   "constat": "la page d'erreur (~514-524, dupliquée) est envoyée avec le statut 200, pour les pages inconnues comme pour les fichiers manquants (`/son/fond.mid`, `/img/curseur.cur`, `/css/iepngfix.htc`).",
+   "reproduction": "`?page=nexistepas` et `/son/fond.mid` répondent 200",
+   "dependances": [],
+   "pr": {
+    "n": 72,
+    "titre": "fix: les pages introuvables renvoient 404 (#39)",
+    "creee": "2026-12-03T09:29:03Z",
+    "fusionnee": "2026-12-03T11:50:33Z",
+    "base": "main",
+    "plus": 43,
+    "moins": 21
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:01:38Z",
+   "fermee": "2026-12-03T11:50:35Z",
+   "carnet": {
+    "cle": "#39",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Répondre 404 aux pages et fichiers inconnus",
+    "verdict": "Verdict à compléter par Simon. Test `current behaviour` inversé, 41 tests verts",
+    "temps": "< 30 min (taille de l'issue) → à compléter",
+    "ref": "#72",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 38,
+   "titre": "Accents cassés dans le livre d'or et les commandes (UTF-8 / Latin-1)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "should",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "les pages sont envoyées en ISO-8859-1, mais le corps POST est décodé en UTF-8 (`server.js` ~107/112, ~370/452). `caf%E9` est stocké en U+FFFD et réaffiché « cafý », `€` devient « ¬ ».",
+   "reproduction": "`nom=Ren%E9` stocké avec le caractère U+FFFD",
+   "dependances": [],
+   "pr": {
+    "n": 103,
+    "titre": "fix: servir tout le site en UTF-8 (#38)",
+    "creee": "2026-12-03T10:39:15Z",
+    "fusionnee": null,
+    "base": "fix/34-compteur-visites",
+    "plus": 83,
+    "moins": 14
+   },
+   "stackParent": 34,
+   "ouverte": "2026-11-30T15:01:36Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#38",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Servir tout le site en UTF-8",
+    "verdict": "Verdict à compléter par Maël. Données vérifiées octet par octet : déjà en ASCII, aucune conversion",
+    "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#103",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 37,
+   "titre": "Identifiants de commande dupliqués après une suppression admin",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "should",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "l'id d'une commande vaut `longueur + 1` (`server.js` ~394) : après suppression d'une commande, le prochain id existe déjà. La boucle de suppression admin fait un `splice` dans un `for` et saute un éventuel doublon qui suit l'élément supprimé.",
+   "reproduction": "Supprimer la commande 1 puis commander : ids `2,3,3`",
+   "dependances": [],
+   "pr": {
+    "n": 118,
+    "titre": "fix: numéroter les commandes sans doublon (#37)",
+    "creee": "2026-12-03T11:16:26Z",
+    "fusionnee": null,
+    "base": "fix/32-recherche-ttc",
+    "plus": 71,
+    "moins": 4
+   },
+   "stackParent": 32,
+   "ouverte": "2026-11-30T15:01:34Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#37",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Numéroter les commandes sans doublon",
+    "verdict": "Verdict à confirmer par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#118",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 36,
+   "titre": "Commandes perdues : crashs du process et JSON non écrit de façon atomique",
+   "etape": "bugs",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "(cf. « arrêter de perdre les commandes » dans `OLD/NOTES.txt`)",
+   "reproduction": "Constat dans le code ; les deux crashs ci-dessus tuent le process. Perte d'une écriture en cours non reproduite",
+   "dependances": [
+    20
+   ],
+   "pr": {
+    "n": 120,
+    "titre": "fix: écrire les données de façon atomique (#36)",
+    "creee": "2026-12-03T11:48:54Z",
+    "fusionnee": null,
+    "base": "fix/40-tva",
+    "plus": 136,
+    "moins": 11
+   },
+   "stackParent": 40,
+   "ouverte": "2026-11-30T15:01:32Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#36",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Écrire les données de façon atomique et vérifier les JSON au démarrage",
+    "verdict": "Verdict à confirmer par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
+    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#120",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 35,
+   "titre": "Commande possible avec un panier vide (F5 sur la confirmation = commande à 5,90 €)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "Commande avec panier vide",
+   "reproduction": "passer une commande, puis F5 sur la confirmation : le POST est rejoué, le panier est déjà vide, et une commande à 5,90 € (port seul) est créée. `valider` ne vérifie pas le panier et répond 200 au lieu de rediriger.",
+   "dependances": [],
+   "pr": {
+    "n": 97,
+    "titre": "fix: refuser le panier vide et rediriger après la commande (#35)",
+    "creee": "2026-12-03T10:35:43Z",
+    "fusionnee": null,
+    "base": "fix/42-valider-livredor",
+    "plus": 247,
+    "moins": 20
+   },
+   "stackParent": 42,
+   "ouverte": "2026-11-30T15:01:29Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#35",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Refuser le panier vide et passer la commande en Post/Redirect/Get",
+    "verdict": "Verdict à compléter par Maël. Jeton aléatoire en cookie plutôt que le numéro de commande, pour ne pas exposer la commande d'un autre. Après la fusion de #79, deux tests d'achat adaptés et inversés",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#97",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 34,
+   "titre": "Le compteur de visites compte chaque image et CSS (+25 à +35 par page)",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "le compteur est incrémenté à chaque requête, y compris les fichiers statiques (`server.js` ~188-189) : c'est le « compteur qui bouge tout seul » des notes. Un fichier vide ou corrompu donne `NaN` pour toujours.",
+   "reproduction": "Deux fichiers statiques : compteur +2",
+   "dependances": [],
+   "pr": {
+    "n": 101,
+    "titre": "fix: compter une visite par page HTML (#34)",
+    "creee": "2026-12-03T10:38:20Z",
+    "fusionnee": null,
+    "base": "fix/31-date-commande",
+    "plus": 92,
+    "moins": 9
+   },
+   "stackParent": 31,
+   "ouverte": "2026-11-30T15:01:27Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#34",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Compter une visite par page HTML et survivre à un compteur illisible",
+    "verdict": "Verdict à compléter par Maël. Erreur de l'IA : le compteur était écrit après `res.end()`. Le test du harnais a échoué une fois sur quatre, la course a été trouvée en relisant l'ordre des appels, puis corrigée par un second commit",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#101",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 33,
+   "titre": "Le stock n'est jamais vérifié et devient négatif",
+   "etape": "bugs",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "Stock jamais vérifié, devient négatif",
+   "reproduction": "commander 11 exemplaires du produit 8 (3 en stock) : le stock passe à −8, et la fiche affiche « EN STOCK (-8 disponibles) » car le test est `!= 0` (`server.js` ~271). Le formulaire admin enregistre le stock en chaîne (~493).",
+   "dependances": [],
+   "pr": {
+    "n": 112,
+    "titre": "fix: contrôler le stock à l'ajout et à la commande (#33)",
+    "creee": "2026-12-03T10:53:46Z",
+    "fusionnee": null,
+    "base": "fix/26-prix-arrondis",
+    "plus": 172,
+    "moins": 33
+   },
+   "stackParent": 26,
+   "ouverte": "2026-11-30T15:01:24Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#33",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Contrôler le stock à l'ajout, à la commande et dans l'admin",
+    "verdict": "Verdict à confirmer par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
+    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#112",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 32,
+   "titre": "La recherche affiche les prix HT, le reste du site en TTC",
+   "etape": "bugs",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "`server.js` ~430 affiche le prix brut, alors que catalogue et fiche affichent le TTC.",
+   "reproduction": "Modem à 19,90 € en recherche, 23,80 € ailleurs",
+   "dependances": [
+    12
+   ],
+   "pr": {
+    "n": 117,
+    "titre": "fix: afficher le prix TTC dans la recherche (#32)",
+    "creee": "2026-12-03T11:16:23Z",
+    "fusionnee": null,
+    "base": "fix/33-stock",
+    "plus": 7,
+    "moins": 4
+   },
+   "stackParent": 33,
+   "ouverte": "2026-11-30T15:01:21Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#32",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Afficher le prix TTC dans la recherche",
+    "verdict": "Verdict à confirmer par Maxime : test vu rouge puis vert, 185 tests",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#117",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 31,
+   "titre": "Date de commande fausse (30/10/126)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "`getMonth()` commence à 0 et `getYear()` renvoie l'année − 1900 (`server.js` ~395, ~457). La date du pied de page (`dateDuJour()`, `public/js/scripts.js` ~45) utilise aussi `getYear()` et affiche l'année 126 dans le navigateur. Les données existantes sont au format `15/9/104`.",
+   "reproduction": "Date enregistrée `3/11/126` pour un 3 décembre 2026",
+   "dependances": [],
+   "pr": {
+    "n": 98,
+    "titre": "fix: dater les commandes et le livre d'or en ISO 8601 (#31)",
+    "creee": "2026-12-03T10:37:08Z",
+    "fusionnee": null,
+    "base": "fix/35-commande-panier-vide",
+    "plus": 121,
+    "moins": 15
+   },
+   "stackParent": 35,
+   "ouverte": "2026-11-30T15:01:19Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#31",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Stocker les dates en ISO 8601, les afficher en JJ/MM/AAAA",
+    "verdict": "Verdict à compléter par Maël. Anciennes dates converties à l'affichage, `data/` non modifié ; date navigateur testée dans une `vm`",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#98",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 30,
+   "titre": "Livraison gratuite : seuil incohérent (> 50 €, avant remise, bandeau à 40 €)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "- Le code exige strictement plus de 50 € (`server.js` ~330, dupliqué ~390) : un panier à 50,00 € paie 5,90 €.",
+   "reproduction": "45 € paie le port malgré le bandeau « 40 € » ; 51 € - 10 % ne le paie pas",
+   "dependances": [
+    12
+   ],
+   "pr": {
+    "n": 102,
+    "titre": "fix: livraison gratuite dès 50 euros après remise (#30)",
+    "creee": "2026-12-03T10:38:31Z",
+    "fusionnee": null,
+    "base": "fix/29-codes-promo",
+    "plus": 40,
+    "moins": 13
+   },
+   "stackParent": 29,
+   "ouverte": "2026-11-30T15:01:16Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#30",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Livraison gratuite dès 50 euros inclus, après remise",
+    "verdict": "Verdict à confirmer par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
+    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#102",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 29,
+   "titre": "Les codes promo se cumulent à l'infini (total négatif)",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "Codes promo cumulables à l'infini",
+   "reproduction": "avec 1 écran (106,44 €) dans le panier, appliquer `NOEL10` onze fois donne 110 % de remise et un total de −10,64 €. Le cookie `remise` peut aussi être forgé directement (`server.js` ~344-351).",
+   "dependances": [
+    12
+   ],
+   "pr": {
+    "n": 100,
+    "titre": "fix: un seul code promo, recalculé côté serveur (#29)",
+    "creee": "2026-12-03T10:37:55Z",
+    "fusionnee": null,
+    "base": "fix/28-quantites",
+    "plus": 70,
+    "moins": 29
+   },
+   "stackParent": 28,
+   "ouverte": "2026-11-30T15:01:13Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#29",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Un seul code promo, recalculé côté serveur",
+    "verdict": "Verdict à confirmer par Maxime : 25 tests vus rouges puis verts, 144 au total",
+    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#100",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 28,
+   "titre": "Ajouter deux fois un produit concatène les quantités (1 + 1 = 11)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "Quantités concaténées",
+   "reproduction": "ajouter le produit 1 deux fois : quantité `11` (`server.js` ~289, concaténation de chaînes).",
+   "dependances": [],
+   "pr": {
+    "n": 99,
+    "titre": "fix: additionner les quantités du panier (#28)",
+    "creee": "2026-12-03T10:37:13Z",
+    "fusionnee": null,
+    "base": "fix/20-crash-produit",
+    "plus": 226,
+    "moins": 105
+   },
+   "stackParent": 20,
+   "ouverte": "2026-11-30T15:01:11Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#28",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Additionner les quantités du panier",
+    "verdict": "Verdict à confirmer par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#99",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 27,
+   "titre": "Le tri par prix est alphabétique",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "Tri par prix alphabétique",
+   "reproduction": "`/?page=catalogue&tri=prix` place le CD-R à 17,90 avant le clavier à 9,90 (prix stockés en chaînes, `server.js` ~241-245).",
+   "dependances": [],
+   "pr": {
+    "n": 80,
+    "titre": "fix: trier les prix en nombres (#27)",
+    "creee": "2026-12-03T09:39:10Z",
+    "fusionnee": "2026-12-03T10:51:13Z",
+    "base": "main",
+    "plus": 4,
+    "moins": 7
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:01:08Z",
+   "fermee": "2026-12-03T10:51:15Z",
+   "carnet": {
+    "cle": "#27",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Corriger le tri par prix, test d'abord",
+    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
+    "temps": "20 min → agent 1 min, humain à compléter",
+    "ref": "#80",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 26,
+   "titre": "Prix affichés non arrondis (29.780399999999997 €)",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "`ttc()` (`server.js` ~62) renvoie un flottant brut, affiché tel quel dans le catalogue, la fiche produit et le panier. Les montants en francs sont aussi non arrondis (~254, ~270, ~332).",
+   "reproduction": "Accueil : `29.780399999999997 €`",
+   "dependances": [],
+   "pr": {
+    "n": 111,
+    "titre": "fix: afficher les montants avec deux décimales (#26)",
+    "creee": "2026-12-03T10:51:53Z",
+    "fusionnee": null,
+    "base": "fix/30-livraison",
+    "plus": 73,
+    "moins": 27
+   },
+   "stackParent": 30,
+   "ouverte": "2026-11-30T15:01:05Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#26",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Afficher tous les montants avec deux décimales",
+    "verdict": "Verdict à confirmer par Maxime : 18 tests vus rouges puis verts, 163 au total",
+    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#111",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 25,
+   "titre": "Données personnelles et ancien mot de passe dans l'historique Git",
+   "etape": "securite",
+   "gravite": "Basse",
+   "moscow": "won't",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël",
+    "Maxime"
+   ],
+   "constat": "`data/commandes.json` (noms, e-mails, adresses) est commité depuis 3547b90, et l'ancien mot de passe admin `test` est visible dans ba2d29e.",
+   "reproduction": "`git show ba2d29e:server.js` : `ADMIN_PASS = \"test\"`",
+   "dependances": [],
+   "pr": {
+    "n": 70,
+    "titre": "docs: données personnelles et ancien mot de passe dans l'historique (#25)",
+    "creee": "2026-12-03T09:27:52Z",
+    "fusionnee": "2026-12-03T11:45:43Z",
+    "base": "main",
+    "plus": 15,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:01:03Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#25",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Documenter les données présentes dans l'historique Git",
+    "verdict": "Verdict à compléter par Simon. Partiel : le remplacement de `data/commandes.json` relève de #49",
+    "temps": "< 30 min (taille de l'issue) → à compléter",
+    "ref": "#70",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 24,
+   "titre": "Cookies sans HttpOnly et aucun en-tête de sécurité",
+   "etape": "securite",
+   "gravite": "Basse",
+   "moscow": "could",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "Cookies sans `HttpOnly`, aucun en-tête de sécurité",
+   "reproduction": "`Set-Cookie: panier=…; path=/`",
+   "dependances": [],
+   "pr": {
+    "n": 107,
+    "titre": "fix: cookies HttpOnly et en-têtes de sécurité (#24)",
+    "creee": "2026-12-03T10:44:18Z",
+    "fusionnee": null,
+    "base": "security/23-chemin-statique",
+    "plus": 78,
+    "moins": 3
+   },
+   "stackParent": 23,
+   "ouverte": "2026-11-30T15:01:00Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#24",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Cookies HttpOnly + SameSite et en-têtes de sécurité",
+    "verdict": "Verdict à compléter par Maël. CSP sans `script-src` tant que du JavaScript en ligne reste (voir #54)",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#107",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 23,
+   "titre": "Fichiers servis qui ne devraient pas l'être et contrôle du chemin statique",
+   "etape": "securite",
+   "gravite": "Basse",
+   "moscow": "should",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "tout `public/` est servi, y compris `/.DS_Store` et `photo_vacances_2003.bmp`. Le contrôle anti `..` (~195) est rudimentaire, `/%2e%2e/server.js` renvoie aujourd'hui la page 404 car `url.parse` ne décode pas le chemin : non exploitable aujourd'hui, à revérifier après le remplacement de `url.parse` (#47). `.DS_Store` n'est pas versionné : le test crée son propre fichier caché.",
+   "reproduction": "`/img/old/photo_vacances_2003.bmp` et `/old/frames.html` répondent 200",
+   "dependances": [],
+   "pr": {
+    "n": 106,
+    "titre": "fix: résoudre le chemin statique sous public/ et refuser les fichiers cachés (#23)",
+    "creee": "2026-12-03T10:43:37Z",
+    "fusionnee": null,
+    "base": "fix/41-formulaire-contact",
+    "plus": 118,
+    "moins": 4
+   },
+   "stackParent": 41,
+   "ouverte": "2026-11-30T15:00:58Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#23",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Résoudre le chemin statique sous `public/` et refuser les fichiers cachés",
+    "verdict": "Verdict à compléter par Maël. Requêtes brutes avec `node:http`, car `fetch` normalise les `..`",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#106",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 22,
+   "titre": "Corps POST sans limite de taille",
+   "etape": "securite",
+   "gravite": "Moyenne",
+   "moscow": "should",
+   "taille": "XS",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "les corps de `valider` et `livredor_ajout` sont accumulés sans limite (~370, ~452) : un client peut saturer la mémoire.",
+   "reproduction": "Message de 5 Mo accepté et écrit sur disque",
+   "dependances": [],
+   "pr": {
+    "n": 94,
+    "titre": "fix: limiter la taille des corps POST (#22)",
+    "creee": "2026-12-03T10:31:01Z",
+    "fusionnee": null,
+    "base": "fix/21-recherche-regex",
+    "plus": 103,
+    "moins": 6
+   },
+   "stackParent": 21,
+   "ouverte": "2026-11-30T15:00:55Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#22",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Limiter la taille des corps POST (413)",
+    "verdict": "Verdict à compléter par Maël. Le décodage par `Buffer` corrige au passage les caractères coupés entre deux paquets",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#94",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 21,
+   "titre": "La recherche construit une regex avec la saisie : crash et ReDoS",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "Recherche : regex construite avec la saisie",
+   "reproduction": "`/?page=recherche&mot=(` provoque une `SyntaxError` qui arrête le serveur (`server.js` ~421). Une saisie choisie peut aussi bloquer la boucle d'événements (ReDoS).",
+   "dependances": [],
+   "pr": {
+    "n": 93,
+    "titre": "fix: rechercher par sous-chaîne sans regex (#21)",
+    "creee": "2026-12-03T10:30:24Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 97,
+    "moins": 5
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:53Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#21",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Remplacer la regex construite depuis la saisie par une recherche par sous-chaîne",
+    "verdict": "Verdict à compléter par Maël. Erreur de l'IA dans un test : elle attendait « aucun résultat » pour `(`, alors que deux noms de produit contiennent une parenthèse. Vu en lisant l'échec, c'est le test qui a été corrigé",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#93",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 20,
+   "titre": "Une seule requête fait tomber le serveur : produit inexistant",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "Produit inexistant : le serveur s'arrête",
+   "reproduction": "`/?page=ajout&id=999`, `/?page=ajout` sans id, ou un cookie `panier` avec un id inconnu puis `?page=panier` : `TypeError`, le process s'arrête (`server.js` ~294, ~324).",
+   "dependances": [],
+   "pr": {
+    "n": 87,
+    "titre": "fix: ne plus faire tomber le serveur sur un produit inconnu (#20)",
+    "creee": "2026-12-03T10:22:58Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 328,
+    "moins": 114
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:50Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#20",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Empêcher un produit inexistant de faire tomber le serveur",
+    "verdict": "Verdict à confirmer par Maxime : 12 tests vus rouges puis verts, 89 au total",
+    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#87",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 19,
+   "titre": "Valider les champs de la commande à l'entrée",
+   "etape": "bugs",
+   "gravite": "Moyenne",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maël",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "nom, e-mail et adresse sont acceptés vides, sans limite de longueur ni contrôle de format.",
+   "reproduction": "Commande sans nom ni adresse enregistrée",
+   "dependances": [],
+   "pr": {
+    "n": 95,
+    "titre": "fix: valider les champs de la commande à l'entrée (#19)",
+    "creee": "2026-12-03T10:33:12Z",
+    "fusionnee": null,
+    "base": "fix/22-limite-corps-post",
+    "plus": 218,
+    "moins": 18
+   },
+   "stackParent": 22,
+   "ouverte": "2026-11-30T15:00:48Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#19",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Valider les champs de la commande à l'entrée",
+    "verdict": "Verdict à compléter par Maël. Les tests XSS de #17 envoyaient un e-mail invalide, désormais refusé : adaptés pour tester le refus, pas affaiblis",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#95",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 18,
+   "titre": "XSS réfléchie sur la recherche",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Maël",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "XSS réfléchie (recherche)",
+   "reproduction": "`/?page=recherche&mot=<script>alert(1)</script>` : le terme est réinjecté tel quel (`server.js` ~423).",
+   "dependances": [
+    16
+   ],
+   "pr": {
+    "n": 92,
+    "titre": "fix: échapper le terme de recherche (#18)",
+    "creee": "2026-12-03T10:29:24Z",
+    "fusionnee": "2026-12-06T16:33:48Z",
+    "base": "main",
+    "plus": 29,
+    "moins": 1
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:45Z",
+   "fermee": "2026-12-06T16:33:49Z",
+   "carnet": {
+    "cle": "#18",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Échapper le terme de recherche",
+    "verdict": "Verdict à compléter par Maël. Test vu rouge puis vert",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#92",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 17,
+   "titre": "XSS stockée et réfléchie via la commande (confirmation et page admin)",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Maël",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "le nom est réaffiché sans échappement sur la page de confirmation (~409), le nom et l'e-mail dans l'admin (~500). L'adresse n'est affichée nulle part. La commande d'exemple n° 2 contient déjà `<b>DUPONT</b>`.",
+   "reproduction": "Nom `<script>…` restitué dans les deux pages",
+   "dependances": [
+    16
+   ],
+   "pr": {
+    "n": 91,
+    "titre": "fix: échapper les champs de commande à l'affichage (#17)",
+    "creee": "2026-12-03T10:28:31Z",
+    "fusionnee": "2026-12-03T11:56:38Z",
+    "base": "main",
+    "plus": 72,
+    "moins": 6
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:43Z",
+   "fermee": "2026-12-03T11:56:40Z",
+   "carnet": {
+    "cle": "#17",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Échapper les champs de commande sur la confirmation et dans l'admin",
+    "verdict": "Verdict à compléter par Maël. Stock saisi dans l'admin échappé aussi (champ texte libre)",
+    "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#91",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 16,
+   "titre": "XSS stockée dans le livre d'or",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "S",
+   "statut": "main",
+   "qui": "Maël",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "nom et message du livre d'or sont insérés dans le HTML sans échappement (`server.js` ~445).",
+   "reproduction": "poster le message `<script>alert(1)</script>`, puis ouvrir `?page=livredor`.",
+   "dependances": [],
+   "pr": {
+    "n": 90,
+    "titre": "fix: échapper le livre d'or à l'affichage (#16)",
+    "creee": "2026-12-03T10:25:42Z",
+    "fusionnee": "2026-12-03T11:14:05Z",
+    "base": "main",
+    "plus": 52,
+    "moins": 5
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:40Z",
+   "fermee": "2026-12-03T11:14:07Z",
+   "carnet": {
+    "cle": "#16",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Corriger la XSS du livre d'or avec une fonction `escapeHtml` testée, test d'abord",
+    "verdict": "Verdict à compléter par Maël. Test vu rouge puis vert. Un sous-agent de review a créé un fichier `js83.js` dans le dépôt, commité par erreur avec `git add -A` puis retiré avant review ; le script de commit n'ajoute plus que les fichiers suivis",
+    "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#90",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 15,
+   "titre": "Admin : connexion par POST + session, mot de passe hors des URL, protection CSRF",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "L",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "chaque action admin (`supprimer`, `stock`) est un GET qui porte le mot de passe dans l'URL (`server.js` ~481-506). Le risque actuel est la fuite du mot de passe (historique du navigateur, en-tête Referer, logs). Le passage à une session par cookie introduit ensuite un risque CSRF qu'il faut couvrir dans le même ticket.",
+   "reproduction": "Un simple GET supprime une commande",
+   "dependances": [
+    14
+   ],
+   "pr": {
+    "n": 75,
+    "titre": "fix: admin par POST, session et protection CSRF (#15)",
+    "creee": "2026-12-03T09:31:59Z",
+    "fusionnee": null,
+    "base": "debt/47-api-depreciees",
+    "plus": 457,
+    "moins": 134
+   },
+   "stackParent": 47,
+   "ouverte": "2026-11-30T15:00:37Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#15",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Connexion admin en POST avec session et jeton anti-CSRF",
+    "verdict": "Verdict à compléter par Simon. 69 tests verts. La XSS du tableau de bord (#17) reste ouverte",
+    "temps": "2 à 4 h (taille de l'issue) → à compléter",
+    "ref": "#75",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 14,
+   "titre": "Mot de passe admin en dur, passé en GET et écrit dans les logs",
+   "etape": "securite",
+   "gravite": "Critique",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "`ADMIN_PASS = \"admin123\"` en dur (`server.js:16`), envoyé dans l'URL (`?page=admin&pass=`), saisi dans un champ `TYPE=text` (~481), recopié dans les liens et champs cachés, et écrit dans la console par `console.log(req.url)`. Un log de debug affiche aussi le panier (~296). Aucune limite de tentatives.",
+   "reproduction": "20 essais faux sans aucun blocage ; `pass=admin123` visible dans la console",
+   "dependances": [],
+   "pr": {
+    "n": 74,
+    "titre": "fix: mot de passe admin hors du code et des logs (#14)",
+    "creee": "2026-12-03T09:31:40Z",
+    "fusionnee": "2026-12-09T20:23:11Z",
+    "base": "debt/47-api-depreciees",
+    "plus": 169,
+    "moins": 11
+   },
+   "stackParent": 47,
+   "ouverte": "2026-11-30T15:00:34Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#14",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Sortir le mot de passe admin du code et des logs, limiter les essais",
+    "verdict": "Verdict à compléter par Simon. 66 tests verts",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#74",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 13,
+   "titre": "Le prix du panier vient du cookie : un client peut payer 0,01 €",
+   "etape": "securite",
+   "gravite": "Haute",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "le cookie `panier` contient `id:qte:prix`, et ce prix est utilisé pour les totaux et la commande (`server.js` ~91, ~294, ~379).",
+   "reproduction": "cookie `panier=7:1:0.01`, ouvrir le panier puis commander : le moniteur coûte 0,01 € (5,91 € avec le port). `qte=-3` donne un total négatif et *augmente* le stock à la validation (~382). `?page=ajout&id=1` sans `qte` stocke `undefined`.",
+   "dependances": [
+    12
+   ],
+   "pr": {
+    "n": 88,
+    "titre": "fix: relire le prix du panier côté serveur (#13)",
+    "creee": "2026-12-03T10:24:30Z",
+    "fusionnee": "2026-12-06T12:08:56Z",
+    "base": "fix/20-crash-produit",
+    "plus": 217,
+    "moins": 108
+   },
+   "stackParent": 20,
+   "ouverte": "2026-11-30T15:00:32Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#13",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Relire le prix du panier côté serveur et valider la quantité",
+    "verdict": "Verdict à confirmer par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
+    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#88",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 12,
+   "titre": "Extraire le calcul du panier dupliqué dans une fonction pure testée",
+   "etape": "assainir",
+   "gravite": "Basse",
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "sous-total, remise et frais de port sont calculés deux fois (`server.js` ~327-331 et ~387-391). Chaque correction de calcul devrait sinon être faite deux fois. Le panier relit aussi `produits.json` à chaque ligne (~321).",
+   "reproduction": "Constat dans le code : page panier et validation de commande",
+   "dependances": [],
+   "pr": {
+    "n": 85,
+    "titre": "refactor: extraire le calcul du panier dans computeCart (#12)",
+    "creee": "2026-12-03T10:18:24Z",
+    "fusionnee": "2026-12-03T11:45:00Z",
+    "base": "main",
+    "plus": 112,
+    "moins": 23
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:29Z",
+   "fermee": "2026-12-03T11:45:02Z",
+   "carnet": {
+    "cle": "#12",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Extraire le calcul du panier dans une fonction pure testée",
+    "verdict": "Verdict à confirmer par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
+    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#85",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 11,
+   "titre": "Tests de caractérisation : livre d'or et administration",
+   "etape": "filet",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Maël",
+   "relecteurs": [
+    "Maxime",
+    "Simon"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 89,
+    "titre": "test: caractériser le livre d'or, l'administration et le compteur (#11)",
+    "creee": "2026-12-03T10:24:56Z",
+    "fusionnee": "2026-12-03T10:36:10Z",
+    "base": "main",
+    "plus": 143,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:26Z",
+   "fermee": "2026-12-03T10:36:11Z",
+   "carnet": {
+    "cle": "#11",
+    "outil": "Claude Code, Opus 5.5, effort à compléter",
+    "demande": "Écrire les tests de caractérisation du livre d'or, de l'admin et du compteur",
+    "verdict": "Verdict à compléter par Maël. 15 tests, `server.js` inchangé ; les bugs connus sont figés en `current behaviour`",
+    "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+    "ref": "#89",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 10,
+   "titre": "Tests de caractérisation : panier, codes promo, commande",
+   "etape": "filet",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "L",
+   "statut": "main",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 79,
+    "titre": "test: caractériser le panier, les codes promo et la commande (#10)",
+    "creee": "2026-12-03T09:39:07Z",
+    "fusionnee": "2026-12-03T10:31:53Z",
+    "base": "main",
+    "plus": 363,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:24Z",
+   "fermee": "2026-12-03T10:31:55Z",
+   "carnet": {
+    "cle": "#10",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Écrire les tests de caractérisation du panier, des codes promo et de la commande",
+    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
+    "temps": "À compléter → agent 2 min avec la review de #63 à #67, humain à compléter",
+    "ref": "#79",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 9,
+   "titre": "Tests de caractérisation : pages GET (accueil, catalogue, produit, recherche, statiques)",
+   "etape": "filet",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 67,
+    "titre": "test: caractériser les pages GET et les fichiers statiques (#9)",
+    "creee": "2026-12-03T08:19:31Z",
+    "fusionnee": "2026-12-03T10:21:36Z",
+    "base": "main",
+    "plus": 157,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:21Z",
+   "fermee": "2026-12-03T10:21:38Z",
+   "carnet": {
+    "cle": "#9",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Écrire les tests de caractérisation des pages GET",
+    "verdict": "Verdict à compléter par Simon. 37 tests verts à l'écriture. En relecture, deux tests figeaient un bug sans le préfixe `current behaviour` (tri combiné, casse de la recherche)",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#67",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 8,
+   "titre": "Harnais de test : lancer le serveur sur une copie isolée de data/",
+   "etape": "filet",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 66,
+    "titre": "test: harnais lançant le serveur sur une copie isolée de data/ (#8)",
+    "creee": "2026-12-03T08:19:28Z",
+    "fusionnee": "2026-12-03T10:13:57Z",
+    "base": "main",
+    "plus": 140,
+    "moins": 7
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:19Z",
+   "fermee": "2026-12-03T10:13:58Z",
+   "carnet": {
+    "cle": "#8",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Écrire le harnais qui lance le serveur sur une copie de `data/`",
+    "verdict": "Verdict à compléter par Simon. En relecture, AirKyzzZ a montré que les tests dépendaient du `data/` local : jeu de données fixe ajouté dans `test/fixtures/`",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#66",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 7,
+   "titre": "Inventaire des problèmes classés par gravité dans AUDIT.md",
+   "etape": "mesurer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël",
+    "Maxime"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 69,
+    "titre": "docs: inventaire des problèmes classés par gravité (#7)",
+    "creee": "2026-12-03T09:27:46Z",
+    "fusionnee": "2026-12-03T11:34:23Z",
+    "base": "main",
+    "plus": 355,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:16Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#7",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Inventorier les problèmes par gravité dans `AUDIT.md`",
+    "verdict": "Verdict à compléter par Simon. 29 cas sur 30 reproduits par script avec Node 22, le 30e (DEP0169) avec Node 24. Vérification à la main encore à faire",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#69",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 6,
+   "titre": "Mesurer l'état initial : taille du code, poids des pages, temps de chargement, tests",
+   "etape": "mesurer",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "M",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maël"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 68,
+    "titre": "chore: mesurer l'état initial (#6)",
+    "creee": "2026-12-03T09:25:55Z",
+    "fusionnee": "2026-12-03T10:26:55Z",
+    "base": "main",
+    "plus": 298,
+    "moins": 1
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:13Z",
+   "fermee": "2026-12-03T10:26:57Z",
+   "carnet": {
+    "cle": "#6",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Mesurer l'état initial avec un script reproductible",
+    "verdict": "Verdict à compléter par Simon. Le script échouait à la 24e exécution : l'IA a d'abord accusé Chrome et ajouté une reprise, sans effet. Vraie cause : la sortie du serveur n'était jamais lue et le tube se remplissait",
+    "temps": "1 à 2 h (taille de l'issue) → à compléter",
+    "ref": "#68",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 5,
+   "titre": "CI GitHub Actions : lancer les tests à chaque push et PR",
+   "etape": "sprint0",
+   "gravite": null,
+   "moscow": "should",
+   "taille": "S",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 65,
+    "titre": "ci: lancer les tests à chaque push et PR (#5)",
+    "creee": "2026-12-03T08:19:25Z",
+    "fusionnee": "2026-12-03T10:08:36Z",
+    "base": "main",
+    "plus": 24,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:10Z",
+   "fermee": "2026-12-03T10:08:39Z",
+   "carnet": {
+    "cle": "#5",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Lancer les tests en CI à chaque push et PR",
+    "verdict": "Verdict à compléter par Simon. En relecture, AirKyzzZ a vu que la CI tournait deux fois par PR : `push` limité à `main`",
+    "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+    "ref": "#65",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 4,
+   "titre": "Ajouter un .gitignore (.DS_Store, node_modules)",
+   "etape": "sprint0",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "des `.DS_Store` traînent dans le dépôt de travail et `node_modules/` va apparaître avec Vitest.",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 63,
+    "titre": "chore: ajouter un .gitignore (#4)",
+    "creee": "2026-12-03T08:19:20Z",
+    "fusionnee": "2026-12-03T09:39:00Z",
+    "base": "main",
+    "plus": 7,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:08Z",
+   "fermee": "2026-12-03T09:39:02Z",
+   "carnet": {
+    "cle": "#4",
+    "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+    "demande": "Ajouter un `.gitignore`",
+    "verdict": "Verdict à compléter par Simon. La description de PR demandait une fusion en merge commit, que le ruleset de `main` interdit (squash seul) : signalé à la fusion, description corrigée",
+    "temps": "< 30 min (taille de l'issue) → à compléter",
+    "ref": "#63",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 3,
+   "titre": "Mettre en place Vitest et le script npm test",
+   "etape": "sprint0",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "S",
+   "statut": "main",
+   "qui": "Simon",
+   "relecteurs": [
+    "Maxime"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 64,
+    "titre": "chore: mettre en place Vitest et npm test (#3)",
+    "creee": "2026-12-03T08:19:23Z",
+    "fusionnee": "2026-12-03T09:40:48Z",
+    "base": "main",
+    "plus": 1141,
+    "moins": 2
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:05Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#3",
+    "outil": "Claude Code, Sonnet 5.5 (trailer du commit), effort à compléter par Simon",
+    "demande": "Mettre en place Vitest et `npm test`",
+    "verdict": "Verdict à compléter par Simon. Dépendance justifiée : Vitest plutôt que `node:test` pour le mode run/watch, les assertions et `it.each`, limitée au développement",
+    "temps": "À compléter par Simon",
+    "ref": "#64",
+    "erreurIA": false
+   }
+  },
+  {
+   "n": 2,
+   "titre": "Ajouter AGENTS.md : stack, conventions, commandes, interdits, choix des outils IA",
+   "etape": "sprint0",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "S",
+   "statut": "pr",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Maël",
+    "Simon"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [
+    1
+   ],
+   "pr": {
+    "n": 78,
+    "titre": "docs: ajouter les instructions pour les agents IA (#2)",
+    "creee": "2026-12-03T09:39:03Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 80,
+    "moins": 7
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:02Z",
+   "fermee": null,
+   "carnet": {
+    "cle": "#2",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé",
+    "verdict": "À compléter par Maxime : colonne Claude Code et ligne Données manquantes. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
+    "temps": "À compléter → agent 2 min avec #1, humain à compléter",
+    "ref": "#78",
+    "erreurIA": true
+   }
+  },
+  {
+   "n": 1,
+   "titre": "Créer CARNET.md à partir du modèle de l'énoncé",
+   "etape": "sprint0",
+   "gravite": null,
+   "moscow": "must",
+   "taille": "XS",
+   "statut": "main",
+   "qui": "Maxime",
+   "relecteurs": [
+    "Simon"
+   ],
+   "constat": "",
+   "reproduction": "",
+   "dependances": [],
+   "pr": {
+    "n": 77,
+    "titre": "docs: créer le carnet de bord IA (#1)",
+    "creee": "2026-12-03T09:38:59Z",
+    "fusionnee": "2026-12-03T10:13:22Z",
+    "base": "main",
+    "plus": 20,
+    "moins": 0
+   },
+   "stackParent": null,
+   "ouverte": "2026-11-30T15:00:00Z",
+   "fermee": "2026-12-03T10:13:24Z",
+   "carnet": {
+    "cle": "#1",
+    "outil": "Claude Code, Opus 5.5, medium",
+    "demande": "Faire le point sur le dépôt, les issues et les PR, puis créer le carnet",
+    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises",
+    "temps": "10-15 min → agent 2 min avec #2, humain à compléter",
+    "ref": "#77",
+    "erreurIA": false
+   }
+  }
+ ],
+ "carnet": [
+  {
+   "cle": "#1",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Faire le point sur le dépôt, les issues et les PR, puis créer le carnet",
+   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises",
+   "temps": "10-15 min → agent 2 min avec #2, humain à compléter",
+   "ref": "#77",
+   "erreurIA": false
+  },
+  {
+   "cle": "#2",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé",
+   "verdict": "À compléter par Maxime : colonne Claude Code et ligne Données manquantes. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
+   "temps": "À compléter → agent 2 min avec #1, humain à compléter",
+   "ref": "#78",
+   "erreurIA": true
+  },
+  {
+   "cle": "#3",
+   "outil": "Claude Code, Sonnet 5.5 (trailer du commit), effort à compléter par Simon",
+   "demande": "Mettre en place Vitest et `npm test`",
+   "verdict": "Verdict à compléter par Simon. Dépendance justifiée : Vitest plutôt que `node:test` pour le mode run/watch, les assertions et `it.each`, limitée au développement",
+   "temps": "À compléter par Simon",
+   "ref": "#64",
+   "erreurIA": false
+  },
+  {
+   "cle": "#10",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Écrire les tests de caractérisation du panier, des codes promo et de la commande",
+   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
+   "temps": "À compléter → agent 2 min avec la review de #63 à #67, humain à compléter",
+   "ref": "#79",
+   "erreurIA": false
+  },
+  {
+   "cle": "#27",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Corriger le tri par prix, test d'abord",
+   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
+   "temps": "20 min → agent 1 min, humain à compléter",
+   "ref": "#80",
+   "erreurIA": false
+  },
+  {
+   "cle": "Review #63 à #67",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Relire les PR de Simon",
+   "verdict": "Accepté, à confirmer par Maxime : le harnais dépend du `data/` local, prouvé en changeant un stock. Fausse alerte de l'IA sur #72 (« supprime la CI ») : elle avait lu une sortie tronquée, écartée en vérifiant les fichiers de la PR",
+   "temps": "Non estimé → agent 2 min avec #10, humain à compléter",
+   "ref": "commentaires sur les PR",
+   "erreurIA": true
+  },
+  {
+   "cle": "#11",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Écrire les tests de caractérisation du livre d'or, de l'admin et du compteur",
+   "verdict": "Verdict à compléter par Maël. 15 tests, `server.js` inchangé ; les bugs connus sont figés en `current behaviour`",
+   "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#89",
+   "erreurIA": false
+  },
+  {
+   "cle": "#16",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Corriger la XSS du livre d'or avec une fonction `escapeHtml` testée, test d'abord",
+   "verdict": "Verdict à compléter par Maël. Test vu rouge puis vert. Un sous-agent de review a créé un fichier `js83.js` dans le dépôt, commité par erreur avec `git add -A` puis retiré avant review ; le script de commit n'ajoute plus que les fichiers suivis",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#90",
+   "erreurIA": true
+  },
+  {
+   "cle": "#17",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Échapper les champs de commande sur la confirmation et dans l'admin",
+   "verdict": "Verdict à compléter par Maël. Stock saisi dans l'admin échappé aussi (champ texte libre)",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#91",
+   "erreurIA": false
+  },
+  {
+   "cle": "#18",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Échapper le terme de recherche",
+   "verdict": "Verdict à compléter par Maël. Test vu rouge puis vert",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#92",
+   "erreurIA": false
+  },
+  {
+   "cle": "#21",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Remplacer la regex construite depuis la saisie par une recherche par sous-chaîne",
+   "verdict": "Verdict à compléter par Maël. Erreur de l'IA dans un test : elle attendait « aucun résultat » pour `(`, alors que deux noms de produit contiennent une parenthèse. Vu en lisant l'échec, c'est le test qui a été corrigé",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#93",
+   "erreurIA": true
+  },
+  {
+   "cle": "#22",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Limiter la taille des corps POST (413)",
+   "verdict": "Verdict à compléter par Maël. Le décodage par `Buffer` corrige au passage les caractères coupés entre deux paquets",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#94",
+   "erreurIA": false
+  },
+  {
+   "cle": "#19",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Valider les champs de la commande à l'entrée",
+   "verdict": "Verdict à compléter par Maël. Les tests XSS de #17 envoyaient un e-mail invalide, désormais refusé : adaptés pour tester le refus, pas affaiblis",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#95",
+   "erreurIA": false
+  },
+  {
+   "cle": "#42",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Valider les messages du livre d'or",
+   "verdict": "Verdict à compléter par Maël. Le test de #22 envoyait un message de 5 Ko, au-dessus de la limite : adapté (lu puis refusé en 400, pas en 413)",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#96",
+   "erreurIA": false
+  },
+  {
+   "cle": "#35",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Refuser le panier vide et passer la commande en Post/Redirect/Get",
+   "verdict": "Verdict à compléter par Maël. Jeton aléatoire en cookie plutôt que le numéro de commande, pour ne pas exposer la commande d'un autre. Après la fusion de #79, deux tests d'achat adaptés et inversés",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#97",
+   "erreurIA": false
+  },
+  {
+   "cle": "#31",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Stocker les dates en ISO 8601, les afficher en JJ/MM/AAAA",
+   "verdict": "Verdict à compléter par Maël. Anciennes dates converties à l'affichage, `data/` non modifié ; date navigateur testée dans une `vm`",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#98",
+   "erreurIA": false
+  },
+  {
+   "cle": "#34",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Compter une visite par page HTML et survivre à un compteur illisible",
+   "verdict": "Verdict à compléter par Maël. Erreur de l'IA : le compteur était écrit après `res.end()`. Le test du harnais a échoué une fois sur quatre, la course a été trouvée en relisant l'ordre des appels, puis corrigée par un second commit",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#101",
+   "erreurIA": true
+  },
+  {
+   "cle": "#38",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Servir tout le site en UTF-8",
+   "verdict": "Verdict à compléter par Maël. Données vérifiées octet par octet : déjà en ASCII, aucune conversion",
+   "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#103",
+   "erreurIA": false
+  },
+  {
+   "cle": "#43",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Afficher l'accueil avec moins de 3 produits",
+   "verdict": "Verdict à compléter par Maël. Option `donnees` du harnais réutilisée",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#104",
+   "erreurIA": false
+  },
+  {
+   "cle": "#41",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Supprimer le formulaire de contact mort",
+   "verdict": "Verdict à compléter par Maël. Option « retirer le formulaire » choisie par l'IA, à valider par le groupe. L'IA avait ajouté « nous répondons sous 48h », une promesse inventée, retirée avant le commit",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#105",
+   "erreurIA": true
+  },
+  {
+   "cle": "#23",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Résoudre le chemin statique sous `public/` et refuser les fichiers cachés",
+   "verdict": "Verdict à compléter par Maël. Requêtes brutes avec `node:http`, car `fetch` normalise les `..`",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#106",
+   "erreurIA": false
+  },
+  {
+   "cle": "#24",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Cookies HttpOnly + SameSite et en-têtes de sécurité",
+   "verdict": "Verdict à compléter par Maël. CSP sans `script-src` tant que du JavaScript en ligne reste (voir #54)",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#107",
+   "erreurIA": false
+  },
+  {
+   "cle": "#45",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Centraliser la configuration et ne plus dépendre du dossier courant",
+   "verdict": "Verdict à compléter par Maël. Un serveur de test orphelin occupait le port 8080 après un test expiré : identifié par son dossier de travail avant d'être arrêté",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#108",
+   "erreurIA": false
+  },
+  {
+   "cle": "#58",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Ne plus afficher les prix en francs",
+   "verdict": "Verdict à compléter par Maël. Deux tests de caractérisation de #9 inversés",
+   "temps": "< 30 min (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#109",
+   "erreurIA": false
+  },
+  {
+   "cle": "#48",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Supprimer les fichiers et le code morts",
+   "verdict": "Verdict à compléter par Maël. Chaque suppression vérifiée par `grep` ; aucune classe ni aucun id CSS n'était utilisé dans le HTML",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#110",
+   "erreurIA": false
+  },
+  {
+   "cle": "#51",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Ajouter ESLint et Prettier, lint en CI",
+   "verdict": "Verdict à compléter par Maël. Dépendances de dev : `eslint`, `@eslint/js`, `globals`, `prettier`, choisies comme outils standards, sans rien à l'exécution. Prettier ajoutait une virgule finale invalide en ES5 dans `scripts.js`, détectée par ESLint",
+   "temps": "30 min à 1 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#113",
+   "erreurIA": false
+  },
+  {
+   "cle": "#54",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Retirer les balises obsolètes et le JavaScript IE-only",
+   "verdict": "Verdict à compléter par Maël. Transformation `FONT` → `SPAN` faite par script, rendu vérifié par capture",
+   "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#114",
+   "erreurIA": false
+  },
+  {
+   "cle": "#56",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Accessibilité de base",
+   "verdict": "Verdict à compléter par Maël. Contrastes WCAG calculés par le test puis revérifiés. Lighthouse « après » non mesuré : le téléchargement par `npx` a été bloqué par le mode auto de Claude Code",
+   "temps": "1 à 2 h (taille de l'issue) → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#115",
+   "erreurIA": false
+  },
+  {
+   "cle": "Review #68 à #85",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Relire les PR de Simon et de Maxime",
+   "verdict": "Verdict à compléter par Maël. 4 sous-agents de review, verdicts et affirmations revérifiés avant publication (ex. le test à backslash de #73 testé avec `node -e`). Deux formulations non vérifiables retirées des reviews de #78 et #84",
+   "temps": "Non estimé → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "reviews sur les PR",
+   "erreurIA": false
+  },
+  {
+   "cle": "Retours de review sur #91 à #101",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Traiter les retours de Maxime sur mes PR",
+   "verdict": "Verdict à compléter par Maël. Les deux points bloquants de #97 sont corrigés : confirmation copiée sous son jeton, et jeton de formulaire à usage unique (deux POST simultanés : 303 puis 409). Six autres corrections, chacune avec un test vu rouge. Le ECONNRESET de #94 est laissé tel quel, avec l'explication dans la PR. Les nouveaux commits au milieu de la pile ont demandé une liste de rebase écrite à la main : `--update-refs` ne suivait pas une branche dont la pointe était hors de la pile",
+   "temps": "Non estimé → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "#91, #93 à #98, #101",
+   "erreurIA": false
+  },
+  {
+   "cle": "Review #87 à #119 et nouvelles versions de #69 à #85",
+   "outil": "Claude Code, Opus 5.5, effort à compléter",
+   "demande": "Relire les PR de Maxime et les PR mises à jour de Simon",
+   "verdict": "Verdict à compléter par Maël. 2 sous-agents pour 7 PR, et chaque point revérifié dans le code avant publication. Le script de reproduction de #69 a été relancé (31/31)",
+   "temps": "Non estimé → agent : session commune (voir dernière ligne), humain non mesuré",
+   "ref": "—",
+   "erreurIA": false
+  },
+  {
+   "cle": "Session du 03/12/2026",
+   "outil": "Claude Code, Opus 5.5",
+   "demande": "« Faire toutes les issues qui me sont attribuées » puis « et toutes les reviews de PR »",
+   "verdict": "22 PR empilées (#89 à #115), dont #90 fusionnée ; 33 reviews publiées, dont 5 relectures après mise à jour. #10 était déjà couverte par #79. #61 non traitée : les 6 questions de l'annexe ne sont pas dans le dépôt",
+   "temps": "agent : environ 1 h 25 pour toute la session (horloge de 11:20 à 12:45), humain non mesuré",
+   "ref": "—",
+   "erreurIA": false
+  },
+  {
+   "cle": "#12",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Extraire le calcul du panier dans une fonction pure testée",
+   "verdict": "Verdict à confirmer par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
+   "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#85",
+   "erreurIA": false
+  },
+  {
+   "cle": "#20",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Empêcher un produit inexistant de faire tomber le serveur",
+   "verdict": "Verdict à confirmer par Maxime : 12 tests vus rouges puis verts, 89 au total",
+   "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#87",
+   "erreurIA": false
+  },
+  {
+   "cle": "#13",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Relire le prix du panier côté serveur et valider la quantité",
+   "verdict": "Verdict à confirmer par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
+   "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#88",
+   "erreurIA": false
+  },
+  {
+   "cle": "#28",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Additionner les quantités du panier",
+   "verdict": "Verdict à confirmer par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#99",
+   "erreurIA": true
+  },
+  {
+   "cle": "#29",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Un seul code promo, recalculé côté serveur",
+   "verdict": "Verdict à confirmer par Maxime : 25 tests vus rouges puis verts, 144 au total",
+   "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#100",
+   "erreurIA": false
+  },
+  {
+   "cle": "#30",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Livraison gratuite dès 50 euros inclus, après remise",
+   "verdict": "Verdict à confirmer par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
+   "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#102",
+   "erreurIA": false
+  },
+  {
+   "cle": "#26",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Afficher tous les montants avec deux décimales",
+   "verdict": "Verdict à confirmer par Maxime : 18 tests vus rouges puis verts, 163 au total",
+   "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#111",
+   "erreurIA": false
+  },
+  {
+   "cle": "#33",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Contrôler le stock à l'ajout, à la commande et dans l'admin",
+   "verdict": "Verdict à confirmer par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
+   "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#112",
+   "erreurIA": false
+  },
+  {
+   "cle": "Review #89 à #98 et #101",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Relire les PR de Maël, dont sept par un sous-agent",
+   "verdict": "Verdict à confirmer par Maxime : la fuite de #97 a été reproduite avant publication. Le premier script ne supprimait pas la commande et donnait un faux négatif, corrigé",
+   "temps": "non estimé → agent non relevé, humain non mesuré",
+   "ref": "commentaires sur les PR",
+   "erreurIA": true
+  },
+  {
+   "cle": "#32",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Afficher le prix TTC dans la recherche",
+   "verdict": "Verdict à confirmer par Maxime : test vu rouge puis vert, 185 tests",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#117",
+   "erreurIA": false
+  },
+  {
+   "cle": "#37",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Numéroter les commandes sans doublon",
+   "verdict": "Verdict à confirmer par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#118",
+   "erreurIA": false
+  },
+  {
+   "cle": "#40",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Passer la TVA à 20 %",
+   "verdict": "Verdict à confirmer par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#119",
+   "erreurIA": false
+  },
+  {
+   "cle": "Synchronisation de #85 à #119",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Reprendre `main` dans toute la pile après la fusion de #90",
+   "verdict": "Verdict à confirmer par Maxime : un test de #89 (stock en texte) a échoué après la fusion, inversé dans #112 car #33 l'enregistre en entier",
+   "temps": "non estimé → agent non relevé, humain non mesuré",
+   "ref": "#85 à #119",
+   "erreurIA": false
+  },
+  {
+   "cle": "#36",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Écrire les données de façon atomique et vérifier les JSON au démarrage",
+   "verdict": "Verdict à confirmer par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
+   "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#120",
+   "erreurIA": true
+  },
+  {
+   "cle": "#86",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Échapper les valeurs du panier",
+   "verdict": "Verdict à confirmer par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#121",
+   "erreurIA": false
+  },
+  {
+   "cle": "Signature des commits",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Vérifier la remarque de Maël sur #85",
+   "verdict": "Verdict à confirmer par Maxime : un hook Git ajoutait `Signed-off-by: jmichel`, l'identité locale du dépôt, et l'IA ne l'avait pas vu. Trois commits de `main` la gardent (#77, #79, #80), les nouveaux commits portent la bonne identité",
+   "temps": "non estimé → agent non relevé, humain non mesuré",
+   "ref": "#85",
+   "erreurIA": true
+  },
+  {
+   "cle": "Review #103 à #110 et #113 à #115",
+   "outil": "Claude Code, Opus 5.5, medium",
+   "demande": "Relire les PR de Maël avec un sous-agent",
+   "verdict": "Verdict à confirmer par Maxime : trois PR à corriger (#113, #114, #115), points revérifiés en lecture avant publication, couleurs mesurées par le sous-agent seulement",
+   "temps": "non estimé → agent non relevé, humain non mesuré",
+   "ref": "commentaires sur les PR",
+   "erreurIA": false
+  },
+  {
+   "cle": "#4",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Ajouter un `.gitignore`",
+   "verdict": "Verdict à compléter par Simon. La description de PR demandait une fusion en merge commit, que le ruleset de `main` interdit (squash seul) : signalé à la fusion, description corrigée",
+   "temps": "< 30 min (taille de l'issue) → à compléter",
+   "ref": "#63",
+   "erreurIA": false
+  },
+  {
+   "cle": "#5",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Lancer les tests en CI à chaque push et PR",
+   "verdict": "Verdict à compléter par Simon. En relecture, AirKyzzZ a vu que la CI tournait deux fois par PR : `push` limité à `main`",
+   "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+   "ref": "#65",
+   "erreurIA": false
+  },
+  {
+   "cle": "#8",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Écrire le harnais qui lance le serveur sur une copie de `data/`",
+   "verdict": "Verdict à compléter par Simon. En relecture, AirKyzzZ a montré que les tests dépendaient du `data/` local : jeu de données fixe ajouté dans `test/fixtures/`",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#66",
+   "erreurIA": false
+  },
+  {
+   "cle": "#9",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Écrire les tests de caractérisation des pages GET",
+   "verdict": "Verdict à compléter par Simon. 37 tests verts à l'écriture. En relecture, deux tests figeaient un bug sans le préfixe `current behaviour` (tri combiné, casse de la recherche)",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#67",
+   "erreurIA": false
+  },
+  {
+   "cle": "#6",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Mesurer l'état initial avec un script reproductible",
+   "verdict": "Verdict à compléter par Simon. Le script échouait à la 24e exécution : l'IA a d'abord accusé Chrome et ajouté une reprise, sans effet. Vraie cause : la sortie du serveur n'était jamais lue et le tube se remplissait",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#68",
+   "erreurIA": false
+  },
+  {
+   "cle": "#7",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Inventorier les problèmes par gravité dans `AUDIT.md`",
+   "verdict": "Verdict à compléter par Simon. 29 cas sur 30 reproduits par script avec Node 22, le 30e (DEP0169) avec Node 24. Vérification à la main encore à faire",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#69",
+   "erreurIA": false
+  },
+  {
+   "cle": "#25",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Documenter les données présentes dans l'historique Git",
+   "verdict": "Verdict à compléter par Simon. Partiel : le remplacement de `data/commandes.json` relève de #49",
+   "temps": "< 30 min (taille de l'issue) → à compléter",
+   "ref": "#70",
+   "erreurIA": false
+  },
+  {
+   "cle": "#44",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Documenter HTTPS et paiement par carte comme hors périmètre",
+   "verdict": "Verdict à compléter par Simon. Documentation seule",
+   "temps": "< 30 min (taille de l'issue) → à compléter",
+   "ref": "#71",
+   "erreurIA": false
+  },
+  {
+   "cle": "#39",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Répondre 404 aux pages et fichiers inconnus",
+   "verdict": "Verdict à compléter par Simon. Test `current behaviour` inversé, 41 tests verts",
+   "temps": "< 30 min (taille de l'issue) → à compléter",
+   "ref": "#72",
+   "erreurIA": false
+  },
+  {
+   "cle": "#47",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Remplacer les API dépréciées",
+   "verdict": "Verdict à compléter par Simon. 52 tests verts avec Node 22 et 24. Le mois des dates reste faux (#31)",
+   "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+   "ref": "#73",
+   "erreurIA": false
+  },
+  {
+   "cle": "#14",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Sortir le mot de passe admin du code et des logs, limiter les essais",
+   "verdict": "Verdict à compléter par Simon. 66 tests verts",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#74",
+   "erreurIA": false
+  },
+  {
+   "cle": "#15",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Connexion admin en POST avec session et jeton anti-CSRF",
+   "verdict": "Verdict à compléter par Simon. 69 tests verts. La XSS du tableau de bord (#17) reste ouverte",
+   "temps": "2 à 4 h (taille de l'issue) → à compléter",
+   "ref": "#75",
+   "erreurIA": false
+  },
+  {
+   "cle": "#57",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Ajouter cache et compression aux fichiers statiques",
+   "verdict": "Verdict à compléter par Simon. 82 tests verts",
+   "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+   "ref": "#76",
+   "erreurIA": false
+  },
+  {
+   "cle": "#52",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Redimensionner et compresser les images",
+   "verdict": "Verdict à compléter par Simon. Images comparées côte à côte avant commit ; catalogue de 5884 Ko à 178 Ko",
+   "temps": "30 min à 1 h (taille de l'issue) → à compléter",
+   "ref": "#81",
+   "erreurIA": false
+  },
+  {
+   "cle": "#53",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Ajouter doctype, langue et viewport",
+   "verdict": "Verdict à compléter par Simon. 110 tests verts. Le mode standard ajoute de l'espace sous la bannière et dans le menu, repris par #55",
+   "temps": "1 à 2 h (taille de l'issue) → à compléter",
+   "ref": "#82",
+   "erreurIA": false
+  },
+  {
+   "cle": "#55",
+   "outil": "Claude Code, Sonnet 5.5, effort à compléter",
+   "demande": "Mise en page responsive sans tableaux de présentation",
+   "verdict": "Verdict à compléter par Simon. 122 tests verts. Les tests passaient alors que les captures montraient des montants coupés à 375 px : corrigé après relecture visuelle",
+   "temps": "2 à 4 h (taille de l'issue) → à compléter",
+   "ref": "#83",
+   "erreurIA": false
+  }
+ ]
+}
