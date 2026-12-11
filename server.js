@@ -9,6 +9,7 @@ var url = require('url');
 var querystring = require('querystring');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
+var discountFor = cartLib.discountFor;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
@@ -17,6 +18,11 @@ var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
 var ADMIN_PASS = "admin123";
 var EURO_EN_FRANCS = 6.55957;
+var MESSAGES_PROMO = new Map([
+  ['ok', 'Code promo applique.'],
+  ['inconnu', 'Code promo inconnu.'],
+  ['deja', 'Ce code promo est deja applique.']
+]);
 var nb_visites = 0;
 
 try {
@@ -343,6 +349,9 @@ function traiter(req, res) {
       var c = lireCookies(req);
       var cart = computeCart(panier, lireProduits(), c.remise);
       var h = haut('Mon panier');
+      if (MESSAGES_PROMO.has(q.promo)) {
+        h = h + '<FONT SIZE=2 COLOR=#FFFF00>' + MESSAGES_PROMO.get(q.promo) + '</FONT><BR><BR>\n';
+      }
       if (cart.lines.length == 0) {
         h = h + '<FONT SIZE=2>Votre panier est vide. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
       } else {
@@ -362,16 +371,13 @@ function traiter(req, res) {
     // ===================== CODE PROMO ========================
     } else if (page == 'code') {
       var c = lireCookies(req);
-      var remise = 0;
-      if (c.remise) { remise = parseInt(c.remise); }
-      if (q.code == 'NOEL10') {
-        remise = remise + 10;
-      } else if (q.code == 'BIENVENUE5') {
-        remise = remise + 5;
+      if (discountFor(q.code) == 0) {
+        rediriger(res, '/?page=panier&promo=inconnu');
+      } else if (q.code === c.remise) {
+        rediriger(res, '/?page=panier&promo=deja');
       } else {
-        // code invalide : on dit rien
+        rediriger(res, '/?page=panier&promo=ok', 'remise=' + q.code + '; path=/');
       }
-      rediriger(res, '/?page=panier', 'remise=' + remise + '; path=/');
 
     // ===================== COMMANDE ==========================
     } else if (page == 'commande') {
