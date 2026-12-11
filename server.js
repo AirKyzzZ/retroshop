@@ -324,19 +324,24 @@ function cookieAdmin(valeur, dureeSecondes) {
 
 // formulaire de l'administration : corps limite a 10 Ko
 function lireFormulaire(req, res, suite) {
-  var corps = '';
+  // la limite se compte en octets : un caractere accentue en prend deux en UTF-8
+  var morceaux = [];
+  var taille = 0;
   var refuse = false;
   req.on('data', function (d) {
     if (refuse) { return; }
-    corps = corps + d;
-    if (corps.length > 10000) {
+    taille = taille + d.length;
+    if (taille > 10000) {
       refuse = true;
+      morceaux = [];
       res.writeHead(413, { 'Content-Type': 'text/plain', 'Connection': 'close' });
       res.end('Formulaire trop grand');
+      return;
     }
+    morceaux.push(d);
   });
   req.on('end', function () {
-    if (!refuse) { suite(lireParametres(corps)); }
+    if (!refuse) { suite(lireParametres(Buffer.concat(morceaux).toString('utf8'))); }
   });
 }
 
@@ -348,7 +353,7 @@ function envoyerAdmin(res, contenu, statut, entetes) {
 
 function formulaireConnexion(message) {
   return (message ? '<FONT SIZE=2 COLOR=#FF0000>' + message + '</FONT><BR>\n' : '')
-    + '<FORM ACTION="/?page=admin" METHOD=POST><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=password NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
+    + '<FORM ACTION="/?page=admin" METHOD=POST ACCEPT-CHARSET="UTF-8"><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=password NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
 }
 
 function connexion(req, res, f) {
@@ -397,7 +402,7 @@ function tableauDeBord(session) {
   var cmds = lireCommandes();
   var produits = lireProduits();
   // debut commun a tous les formulaires d'action, avec le jeton anti-CSRF
-  var form = '<FORM ACTION="/?page=admin" METHOD=POST><INPUT TYPE=hidden NAME=csrf VALUE=' + session.csrf + '>';
+  var form = '<FORM ACTION="/?page=admin" METHOD=POST ACCEPT-CHARSET="UTF-8"><INPUT TYPE=hidden NAME=csrf VALUE=' + session.csrf + '>';
   var h = '';
   h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
   h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
@@ -420,13 +425,14 @@ function pageAdmin(req, res, q) {
     envoyerAdmin(res, '<FONT SIZE=2>Administration desactivee : la variable ADMIN_PASSWORD n\'est pas definie.</FONT>\n', 503);
     return;
   }
-  var session = lireSession(req);
   if (req.method == 'POST') {
     lireFormulaire(req, res, function (f) {
-      if (f.pass !== undefined) { connexion(req, res, f); } else { actionAdmin(res, session, f); }
+      // session relue une fois le corps recu : une deconnexion pendant l'envoi annule l'action
+      if (f.pass !== undefined) { connexion(req, res, f); } else { actionAdmin(res, lireSession(req), f); }
     });
     return;
   }
+  var session = lireSession(req);
   if (q.action !== undefined) {
     envoyerAdmin(res, '<FONT SIZE=2>Les actions d\'administration se font en POST.</FONT>\n', 405, { 'Allow': 'POST' });
     return;

@@ -56,7 +56,7 @@ describe('connexion', () => {
 
   it('affiche un formulaire en POST avec un champ masque', async () => {
     const html = await (await get('/?page=admin')).text();
-    expect(html).toContain('<FORM ACTION="/?page=admin" METHOD=POST>');
+    expect(html).toContain('<FORM ACTION="/?page=admin" METHOD=POST ACCEPT-CHARSET="UTF-8">');
     expect(html).toContain('TYPE=password NAME=pass');
     expect(html).not.toContain('Commandes');
   });
@@ -170,5 +170,27 @@ describe('limite de tentatives', () => {
 
   it('n\'empeche pas le reste du site de fonctionner', async () => {
     expect((await get('/')).status).toBe(200);
+  });
+});
+
+describe('formulaire admin et UTF-8', () => {
+  beforeAll(demarrer('mot de passe accentue é'));
+  afterAll(arreter);
+
+  it('accepte un mot de passe non ASCII envoye en UTF-8', async () => {
+    const res = await post({ pass: 'mot de passe accentue é' });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('set-cookie')).toMatch(/^admin=/);
+  });
+
+  it('declare UTF-8 sur le formulaire de connexion', async () => {
+    const html = await (await get('/?page=admin')).text();
+    expect(html).toContain('METHOD=POST ACCEPT-CHARSET="UTF-8"');
+  });
+
+  it('compte la limite du formulaire en octets, pas en caracteres', async () => {
+    // 5005 caracteres mais 10005 octets en UTF-8
+    const res = await post({ pass: 'é'.repeat(5000) });
+    expect(res.status).toBe(413);
   });
 });
