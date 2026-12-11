@@ -46,9 +46,10 @@ export async function startServer({ env = {} } = {}) {
   }
 
   const logs = { stdout: '', stderr: '' };
+  // un ADMIN_PASSWORD defini sur la machine ne doit pas influencer les tests
   const child = spawn(process.execPath, ['server.js'], {
     cwd: dir,
-    env: { ...process.env, ...env },
+    env: { ...process.env, ADMIN_PASSWORD: '', ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   child.stdout.on('data', (d) => { logs.stdout += d; });

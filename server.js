@@ -5,15 +5,21 @@
 // ==========================================================
 var http = require('http');
 var fs = require('fs');
-var url = require('url');
-var querystring = require('querystring');
-var computeCart = require('./lib/cart').computeCart;
+var cartLib = require('./lib/cart');
+var computeCart = cartLib.computeCart;
+var parseQuantity = cartLib.parseQuantity;
+var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
+var cookies = require('./lib/cookies.js');
+var crypto = require('crypto');
 
 var PORT = 8080;
-var TVA = 19.6;            // taux de TVA
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
-var ADMIN_PASS = "admin123";
+// sans mot de passe dans l'environnement, l'administration est desactivee
+var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
+var ESSAIS_MAX = 5;                    // echecs admin toleres par adresse IP
+var DUREE_BLOCAGE = 15 * 60 * 1000;    // puis attente de 15 minutes
+var echecsAdmin = new Map();
 var EURO_EN_FRANCS = 6.55957;
 var nb_visites = 0;
 
@@ -59,28 +65,40 @@ function getProduit(id) {
   return null;
 }
 
-function ttc(prix_ht) {
-  return prix_ht * (1 + TVA / 100);
-}
-
 function francs(euros) {
   return euros * EURO_EN_FRANCS;
 }
 
-function lireCookies(req) {
-  var c = {};
-  var h = req.headers.cookie;
-  if (h) {
-    var parts = h.split(';');
-    for (var i = 0; i < parts.length; i++) {
-      var kv = parts[i].split('=');
-      c[kv[0].replace(' ', '')] = unescape(kv[1]);
-    }
-  }
-  return c;
+// parametres d'une URL ou d'un formulaire ; en cas de doublon, le premier gagne
+function lireParametres(texte) {
+  var params = Object.create(null);
+  new URLSearchParams(texte).forEach(function (valeur, nom) {
+    if (!(nom in params)) { params[nom] = valeur; }
+  });
+  return params;
 }
 
-// le panier est stocke dans un cookie : id:qte:prix|id:qte:prix
+// req.url est le plus souvent un chemin : on le colle a une origine fictive pour
+// que "//x" ne soit pas pris pour un nom d'hote. Une URL complete ("http://...")
+// est lue telle quelle. Tout le reste donne null.
+function lireAdresse(cible) {
+  if (cible.charAt(0) == '/') {
+    cible = 'http://localhost' + cible;
+  } else if (!/^https?:/i.test(cible)) {
+    return null;
+  }
+  try {
+    return new URL(cible);
+  } catch (e) {
+    return null;
+  }
+}
+
+function lireCookies(req) {
+  return cookies.lireCookies(req.headers.cookie);
+}
+
+// le panier est stocke dans un cookie : id:qte|id:qte
 function lirePanier(req) {
   var c = lireCookies(req);
   var panier = [];
@@ -88,7 +106,7 @@ function lirePanier(req) {
     var lignes = c.panier.split('|');
     for (var i = 0; i < lignes.length; i++) {
       var l = lignes[i].split(':');
-      panier.push({ id: l[0], qte: l[1], prix: l[2] });
+      panier.push({ id: l[0], qte: l[1] });
     }
   }
   return panier;
@@ -98,9 +116,36 @@ function panierEnCookie(panier) {
   var s = '';
   for (var i = 0; i < panier.length; i++) {
     if (i > 0) { s = s + '|'; }
-    s = s + panier[i].id + ':' + panier[i].qte + ':' + panier[i].prix;
+    s = s + panier[i].id + ':' + panier[i].qte;
   }
-  return 'panier=' + escape(s) + '; path=/';
+  return 'panier=' + encodeURIComponent(s) + '; path=/';
+}
+
+// comparaison en temps constant : on compare des empreintes de meme longueur
+function motDePasseValide(saisie) {
+  if (!ADMIN_PASS || typeof saisie != 'string') { return false; }
+  var a = crypto.createHash('sha256').update(saisie).digest();
+  var b = crypto.createHash('sha256').update(ADMIN_PASS).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+// secondes d'attente restantes pour cette adresse (0 si elle peut essayer)
+function attenteAdmin(ip) {
+  var e = echecsAdmin.get(ip);
+  if (!e || e.nb < ESSAIS_MAX) { return 0; }
+  var reste = e.dernier + DUREE_BLOCAGE - Date.now();
+  if (reste <= 0) {
+    echecsAdmin.delete(ip);
+    return 0;
+  }
+  return Math.ceil(reste / 1000);
+}
+
+function noterEchecAdmin(ip) {
+  var e = echecsAdmin.get(ip) || { nb: 0 };
+  e.nb++;
+  e.dernier = Date.now();
+  echecsAdmin.set(ip, e);
 }
 
 function envoyer(res, html, entetes, statut) {
@@ -110,6 +155,20 @@ function envoyer(res, html, entetes, statut) {
   }
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'latin1'));
+}
+
+function proteger(res, traitement) {
+  try {
+    traitement();
+  } catch (e) {
+    console.error(e);
+    if (res.headersSent) {
+      res.end();
+      return;
+    }
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Erreur interne du serveur');
+  }
 }
 
 function pageIntrouvable(res) {
@@ -186,15 +245,20 @@ function bas() {
 // ----------------------------------------------------------
 //  LE SERVEUR
 // ----------------------------------------------------------
-var server = http.createServer(function (req, res) {
-  var u = url.parse(req.url, true);
+function traiter(req, res) {
+  var u = lireAdresse(req.url);
+  if (u === null) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Requete invalide');
+    return;
+  }
   var pathname = u.pathname;
-  var q = u.query;
+  var q = lireParametres(u.search);
 
   nb_visites++;
   fs.writeFileSync('data/compteur.txt', '' + nb_visites);
-  console.log(new Date() + ' ' + req.method + ' ' + req.url);
-  // console.log('DEBUG cookies = ' + req.headers.cookie);
+  // pas de query string dans les logs : elle peut contenir des donnees sensibles
+  console.log(new Date() + ' ' + req.method + ' ' + pathname + (q.page ? ' page=' + encodeURIComponent(q.page) : ''));
 
   // ---- fichiers statiques (css, js, images...) ----
   if (pathname != '/' && pathname != '/index.html') {
@@ -287,17 +351,29 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'ajout') {
       var panier = lirePanier(req);
       var p = getProduit(q.id);
-      var trouve = 0;
+      if (p == null) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Produit inconnu !!!</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 404);
+        return;
+      }
+      var ligne = null;
       for (var i = 0; i < panier.length; i++) {
-        if (panier[i].id == q.id) {
-          panier[i].qte = panier[i].qte + q.qte;
-          trouve = 1;
-        }
+        if (panier[i].id == p.id) { ligne = panier[i]; }
       }
-      if (trouve == 0) {
-        panier.push({ id: q.id, qte: q.qte, prix: ttc(p.prix) });
+      if (ligne == null) {
+        ligne = { id: p.id, qte: '' };
+        panier.push(ligne);
       }
-      console.log('DEBUG panier = ' + JSON.stringify(panier));
+      ligne.qte = ligne.qte + q.qte;
+      if (parseQuantity(q.qte) == null || parseQuantity(ligne.qte) == null) {
+        var h = haut('Erreur');
+        h = h + '<FONT COLOR=#FF0000>Quantite invalide : entre 1 et 99.</FONT>\n';
+        h = h + bas();
+        envoyer(res, h, null, 400);
+        return;
+      }
       rediriger(res, '/?page=panier', panierEnCookie(panier));
 
     // =================== SUPPRIMER UNE LIGNE =================
@@ -315,12 +391,12 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'panier') {
       var panier = lirePanier(req);
       var c = lireCookies(req);
+      var cart = computeCart(panier, lireProduits(), c.remise);
       var h = haut('Mon panier');
-      if (panier.length == 0) {
+      if (cart.lines.length == 0) {
         h = h + '<FONT SIZE=2>Votre panier est vide. <A HREF="/?page=catalogue">Retour au catalogue</A></FONT>\n';
       } else {
         h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=2><B>Produit</B></FONT></TD><TD><FONT SIZE=2><B>Prix</B></FONT></TD><TD><FONT SIZE=2><B>Qte</B></FONT></TD><TD><FONT SIZE=2><B>Total</B></FONT></TD><TD>&nbsp;</TD></TR>\n';
-        var cart = computeCart(panier, lireProduits(), c.remise);
         for (var i = 0; i < cart.lines.length; i++) {
           var l = cart.lines[i];
           h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + l.prix + '</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + l.subtotal + '</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
@@ -365,31 +441,27 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'valider') {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () {
-        var f = querystring.parse(corps);
+      req.on('end', function () { proteger(res, function () {
+        var f = lireParametres(corps);
         var panier = lirePanier(req);
         var c = lireCookies(req);
         var cmds = lireCommandes();
         var produits = lireProduits();
         var cart = computeCart(panier, produits, c.remise);
-        for (var i = 0; i < panier.length; i++) {
-          for (var j = 0; j < produits.length; j++) {
-            if (produits[j].id == panier[i].id) {
-              produits[j].stock = produits[j].stock - panier[i].qte;
-            }
-          }
+        for (var i = 0; i < cart.lines.length; i++) {
+          cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
         ecrireProduits(produits);
         var d = new Date();
         var cmd = {
           id: cmds.length + 1,
-          date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
+          date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear(),
           nom: f.nom,
           email: f.email,
           adresse: f.adresse,
           cp: f.cp,
           ville: f.ville,
-          lignes: panier,
+          lignes: cart.lines.map(function (l) { return { id: l.id, qte: l.qte, prix: l.prix }; }),
           total: cart.total,
           statut: 'nouvelle'
         };
@@ -401,7 +473,7 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=2>Votre commande n&deg;' + cmd.id + ' du ' + cmd.date + ' a bien ete enregistree.<BR>Montant : <B>' + cart.total + ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</FONT><BR>\n';
         h = h + bas();
         envoyer(res, h, { 'Set-Cookie': ['panier=; path=/', 'remise=0; path=/'] });
-      });
+      }); });
 
     // ===================== RECHERCHE =========================
     } else if (page == 'recherche') {
@@ -441,14 +513,14 @@ var server = http.createServer(function (req, res) {
     } else if (page == 'livredor_ajout') {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
-      req.on('end', function () {
-        var f = querystring.parse(corps);
+      req.on('end', function () { proteger(res, function () {
+        var f = lireParametres(corps);
         var m = lireLivreDor();
         var d = new Date();
-        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
+        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear() });
         fs.writeFileSync('data/livredor.json', JSON.stringify(m));
         rediriger(res, '/?page=livredor');
-      });
+      }); });
 
     // ====================== CONTACT ==========================
     } else if (page == 'contact') {
@@ -468,9 +540,23 @@ var server = http.createServer(function (req, res) {
     // ======================= ADMIN ===========================
     } else if (page == 'admin') {
       var h = haut('Administration');
-      if (q.pass != ADMIN_PASS) {
-        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=text NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
+      if (!ADMIN_PASS) {
+        h = h + '<FONT SIZE=2>Administration desactivee : la variable ADMIN_PASSWORD n\'est pas definie.</FONT>\n';
+        envoyer(res, h + bas(), null, 503);
+        return;
+      }
+      var ip = req.socket.remoteAddress;
+      var attente = attenteAdmin(ip);
+      if (attente > 0) {
+        h = h + '<FONT SIZE=2>Trop de tentatives. Reessayez plus tard.</FONT>\n';
+        envoyer(res, h + bas(), { 'Retry-After': String(attente) }, 429);
+        return;
+      }
+      if (!motDePasseValide(q.pass)) {
+        if (q.pass !== undefined) { noterEchecAdmin(ip); }
+        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=password NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
       } else {
+        echecsAdmin.delete(ip);
         var cmds = lireCommandes();
         var produits = lireProduits();
         if (q.action == 'supprimer') {
@@ -488,13 +574,13 @@ var server = http.createServer(function (req, res) {
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cmds.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + encodeURIComponent(q.pass) + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + '<FONT SIZE=3><B>Stock</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
         for (var i = 0; i < produits.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(produits[i].nom) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(produits[i].stock) + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE=' + q.pass + '><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(produits[i].nom) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(produits[i].stock) + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE="' + q.pass.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
         }
         h = h + '</TABLE>\n';
       }
@@ -508,6 +594,10 @@ var server = http.createServer(function (req, res) {
   } else {
     pageIntrouvable(res);
   }
+}
+
+var server = http.createServer(function (req, res) {
+  proteger(res, function () { traiter(req, res); });
 });
 
 server.listen(PORT);
