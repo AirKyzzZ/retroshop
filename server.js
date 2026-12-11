@@ -5,17 +5,21 @@
 // ==========================================================
 var http = require('http');
 var fs = require('fs');
-var url = require('url');
-var querystring = require('querystring');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
 var escapeHtml = require('./lib/html.js').escapeHtml;
+var cookies = require('./lib/cookies.js');
+var crypto = require('crypto');
 
 var PORT = 8080;
 var tva = 0.196;           // pareil mais en decimal (ne pas toucher)
-var ADMIN_PASS = "admin123";
+// sans mot de passe dans l'environnement, l'administration est desactivee
+var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
+var ESSAIS_MAX = 5;                    // echecs admin toleres par adresse IP
+var DUREE_BLOCAGE = 15 * 60 * 1000;    // puis attente de 15 minutes
+var echecsAdmin = new Map();
 var EURO_EN_FRANCS = 6.55957;
 var nb_visites = 0;
 
@@ -65,17 +69,33 @@ function francs(euros) {
   return euros * EURO_EN_FRANCS;
 }
 
-function lireCookies(req) {
-  var c = {};
-  var h = req.headers.cookie;
-  if (h) {
-    var parts = h.split(';');
-    for (var i = 0; i < parts.length; i++) {
-      var kv = parts[i].split('=');
-      c[kv[0].replace(' ', '')] = unescape(kv[1]);
-    }
+// parametres d'une URL ou d'un formulaire ; en cas de doublon, le premier gagne
+function lireParametres(texte) {
+  var params = Object.create(null);
+  new URLSearchParams(texte).forEach(function (valeur, nom) {
+    if (!(nom in params)) { params[nom] = valeur; }
+  });
+  return params;
+}
+
+// req.url est le plus souvent un chemin : on le colle a une origine fictive pour
+// que "//x" ne soit pas pris pour un nom d'hote. Une URL complete ("http://...")
+// est lue telle quelle. Tout le reste donne null.
+function lireAdresse(cible) {
+  if (cible.charAt(0) == '/') {
+    cible = 'http://localhost' + cible;
+  } else if (!/^https?:/i.test(cible)) {
+    return null;
   }
-  return c;
+  try {
+    return new URL(cible);
+  } catch (e) {
+    return null;
+  }
+}
+
+function lireCookies(req) {
+  return cookies.lireCookies(req.headers.cookie);
 }
 
 // le panier est stocke dans un cookie : id:qte|id:qte
@@ -98,7 +118,34 @@ function panierEnCookie(panier) {
     if (i > 0) { s = s + '|'; }
     s = s + panier[i].id + ':' + panier[i].qte;
   }
-  return 'panier=' + escape(s) + '; path=/';
+  return 'panier=' + encodeURIComponent(s) + '; path=/';
+}
+
+// comparaison en temps constant : on compare des empreintes de meme longueur
+function motDePasseValide(saisie) {
+  if (!ADMIN_PASS || typeof saisie != 'string') { return false; }
+  var a = crypto.createHash('sha256').update(saisie).digest();
+  var b = crypto.createHash('sha256').update(ADMIN_PASS).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+// secondes d'attente restantes pour cette adresse (0 si elle peut essayer)
+function attenteAdmin(ip) {
+  var e = echecsAdmin.get(ip);
+  if (!e || e.nb < ESSAIS_MAX) { return 0; }
+  var reste = e.dernier + DUREE_BLOCAGE - Date.now();
+  if (reste <= 0) {
+    echecsAdmin.delete(ip);
+    return 0;
+  }
+  return Math.ceil(reste / 1000);
+}
+
+function noterEchecAdmin(ip) {
+  var e = echecsAdmin.get(ip) || { nb: 0 };
+  e.nb++;
+  e.dernier = Date.now();
+  echecsAdmin.set(ip, e);
 }
 
 function envoyer(res, html, entetes, statut) {
@@ -199,14 +246,19 @@ function bas() {
 //  LE SERVEUR
 // ----------------------------------------------------------
 function traiter(req, res) {
-  var u = url.parse(req.url, true);
+  var u = lireAdresse(req.url);
+  if (u === null) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Requete invalide');
+    return;
+  }
   var pathname = u.pathname;
-  var q = u.query;
+  var q = lireParametres(u.search);
 
   nb_visites++;
   fs.writeFileSync('data/compteur.txt', '' + nb_visites);
-  console.log(new Date() + ' ' + req.method + ' ' + req.url);
-  // console.log('DEBUG cookies = ' + req.headers.cookie);
+  // pas de query string dans les logs : elle peut contenir des donnees sensibles
+  console.log(new Date() + ' ' + req.method + ' ' + pathname + (q.page ? ' page=' + encodeURIComponent(q.page) : ''));
 
   // ---- fichiers statiques (css, js, images...) ----
   if (pathname != '/' && pathname != '/index.html') {
@@ -322,7 +374,6 @@ function traiter(req, res) {
         envoyer(res, h, null, 400);
         return;
       }
-      console.log('DEBUG panier = ' + JSON.stringify(panier));
       rediriger(res, '/?page=panier', panierEnCookie(panier));
 
     // =================== SUPPRIMER UNE LIGNE =================
@@ -391,7 +442,7 @@ function traiter(req, res) {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
       req.on('end', function () { proteger(res, function () {
-        var f = querystring.parse(corps);
+        var f = lireParametres(corps);
         var panier = lirePanier(req);
         var c = lireCookies(req);
         var cmds = lireCommandes();
@@ -404,7 +455,7 @@ function traiter(req, res) {
         var d = new Date();
         var cmd = {
           id: cmds.length + 1,
-          date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
+          date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear(),
           nom: f.nom,
           email: f.email,
           adresse: f.adresse,
@@ -463,10 +514,10 @@ function traiter(req, res) {
       var corps = '';
       req.on('data', function (d) { corps = corps + d; });
       req.on('end', function () { proteger(res, function () {
-        var f = querystring.parse(corps);
+        var f = lireParametres(corps);
         var m = lireLivreDor();
         var d = new Date();
-        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
+        m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getFullYear() });
         fs.writeFileSync('data/livredor.json', JSON.stringify(m));
         rediriger(res, '/?page=livredor');
       }); });
@@ -489,9 +540,23 @@ function traiter(req, res) {
     // ======================= ADMIN ===========================
     } else if (page == 'admin') {
       var h = haut('Administration');
-      if (q.pass != ADMIN_PASS) {
-        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=text NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
+      if (!ADMIN_PASS) {
+        h = h + '<FONT SIZE=2>Administration desactivee : la variable ADMIN_PASSWORD n\'est pas definie.</FONT>\n';
+        envoyer(res, h + bas(), null, 503);
+        return;
+      }
+      var ip = req.socket.remoteAddress;
+      var attente = attenteAdmin(ip);
+      if (attente > 0) {
+        h = h + '<FONT SIZE=2>Trop de tentatives. Reessayez plus tard.</FONT>\n';
+        envoyer(res, h + bas(), { 'Retry-After': String(attente) }, 429);
+        return;
+      }
+      if (!motDePasseValide(q.pass)) {
+        if (q.pass !== undefined) { noterEchecAdmin(ip); }
+        h = h + '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><FONT SIZE=2>Mot de passe : </FONT><INPUT TYPE=password NAME=pass SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM>\n';
       } else {
+        echecsAdmin.delete(ip);
         var cmds = lireCommandes();
         var produits = lireProduits();
         if (q.action == 'supprimer') {
@@ -509,13 +574,13 @@ function traiter(req, res) {
         h = h + '<FONT SIZE=3><B>Commandes</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=1>N&deg;</FONT></TD><TD><FONT SIZE=1>Date</FONT></TD><TD><FONT SIZE=1>Client</FONT></TD><TD><FONT SIZE=1>Total</FONT></TD><TD><FONT SIZE=1>Statut</FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cmds.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + q.pass + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(cmds[i].id) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].date) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].nom) + ' (' + escapeHtml(cmds[i].email) + ')</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].total) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(cmds[i].statut) + '</FONT></TD><TD><A HREF="/?page=admin&pass=' + encodeURIComponent(q.pass) + '&action=supprimer&id=' + encodeURIComponent(cmds[i].id) + '" onClick="return confirm(\'Supprimer ??\')"><FONT SIZE=1>X</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + '<FONT SIZE=3><B>Stock</B></FONT><BR>\n';
         h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
         for (var i = 0; i < produits.length; i++) {
-          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(produits[i].nom) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(produits[i].stock) + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE=' + q.pass + '><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=1>' + escapeHtml(produits[i].nom) + '</FONT></TD><TD><FONT SIZE=1>' + escapeHtml(produits[i].stock) + '</FONT></TD><TD><FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=admin><INPUT TYPE=hidden NAME=pass VALUE="' + q.pass.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"><INPUT TYPE=hidden NAME=action VALUE=stock><INPUT TYPE=hidden NAME=id VALUE=' + produits[i].id + '><INPUT TYPE=text NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
         }
         h = h + '</TABLE>\n';
       }

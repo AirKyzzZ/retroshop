@@ -167,11 +167,11 @@ describe('validation de la commande', () => {
     expect(res.headers.getSetCookie()).toEqual(['panier=; path=/', 'remise=0; path=/']);
   });
 
-  it('current behaviour: le mois commence a 0 et l\'annee est comptee depuis 1900', async () => {
+  it('current behaviour: le mois commence a 0 (l\'annee est complete depuis #47)', async () => {
     const jours = [new Date()];
     await valider('panier=3:1');
     jours.push(new Date());
-    const attendues = jours.map((d) => `${d.getDate()}/${d.getMonth()}/${d.getFullYear() - 1900}`);
+    const attendues = jours.map((d) => `${d.getDate()}/${d.getMonth()}/${d.getFullYear()}`);
     expect(attendues).toContain(lire('commandes.json')[3].date);
   });
 
