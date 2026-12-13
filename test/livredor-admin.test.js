@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { actionAdmin, connexionAdmin } from './helpers/admin.js';
 
 let server;
 
@@ -75,54 +76,60 @@ describe('livre d\'or', () => {
 });
 
 describe('administration', () => {
-  it('sans mot de passe : formulaire, aucune commande', async () => {
+  it('sans session : formulaire de connexion, aucune commande', async () => {
     const { status, html } = await page('/?page=admin');
     expect(status).toBe(200);
     expect(html).toContain('Mot de passe');
     expect(html).not.toContain('Martine LEROY');
   });
 
-  it('mauvais mot de passe : formulaire, aucune commande', async () => {
-    const { html } = await page('/?page=admin&pass=mauvais');
-    expect(html).toContain('Mot de passe');
-    expect(html).not.toContain('Martine LEROY');
+  it('mauvais mot de passe : refuse, aucune commande', async () => {
+    expect(await connexionAdmin(server, 'mauvais')).toBeNull();
   });
 
-  it('bon mot de passe (en GET) : commandes et stock', async () => {
-    const { html } = await page('/?page=admin&pass=admin123');
+  it('bon mot de passe : commandes et stock', async () => {
+    const { html } = await connexionAdmin(server, 'admin123');
     expect(html).not.toContain('NAME=pass SIZE=10');
     expect(html).toContain('Martine LEROY (martine.leroy@wanadoo.fr)');
     expect(html).toContain('Sophie BERNARD');
     expect(html).toContain('<FONT SIZE=1>Cle USB 128 Mo</FONT></TD><TD><FONT SIZE=1>14</FONT>');
   });
 
-  it('current behaviour: le mot de passe est recopie dans les liens (mais plus dans les logs)', async () => {
-    const { html } = await page('/?page=admin&pass=admin123');
-    expect(html).toContain('/?page=admin&pass=admin123&action=supprimer&id=1');
-    expect(html).toContain('NAME=pass VALUE="admin123"');
-    expect(server.logs.stdout).not.toContain('pass=admin123');
+  it('le mot de passe n\'est ni dans les pages ni dans les logs', async () => {
+    const { html } = await connexionAdmin(server, 'admin123');
+    expect(html).not.toContain('pass=admin123');
+    expect(html).not.toContain('VALUE=admin123');
+    expect(server.logs.stdout).not.toContain('admin123');
   });
 
   it('les champs des commandes sont echappes dans l\'admin (#17)', async () => {
-    const { html } = await page('/?page=admin&pass=admin123');
+    const { html } = await connexionAdmin(server, 'admin123');
     expect(html).not.toContain('<b>DUPONT</b>');
     expect(html).toContain('&lt;b&gt;DUPONT&lt;/b&gt; Christophe');
   });
 
   it('action stock : remplace le stock par la valeur saisie (stockee en texte)', async () => {
-    await page('/?page=admin&pass=admin123&action=stock&id=1&val=7');
+    const session = await connexionAdmin(server, 'admin123');
+    await actionAdmin(server, session, { action: 'stock', id: '1', val: '7' });
     const produit = lireDonnees('produits.json').find((p) => p.id === 1);
     expect(produit.stock).toBe('7');
   });
 
   it('action supprimer : retire la commande', async () => {
-    const { html } = await page('/?page=admin&pass=admin123&action=supprimer&id=2');
+    const session = await connexionAdmin(server, 'admin123');
+    const { html } = await actionAdmin(server, session, { action: 'supprimer', id: '2' });
     expect(lireDonnees('commandes.json').map((c) => c.id)).toEqual([1, 3]);
     expect(html).not.toContain('DUPONT');
   });
 
-  it('current behaviour: une action sans mot de passe est ignoree', async () => {
-    await page('/?page=admin&action=supprimer&id=1');
+  it('une action sans session est refusee', async () => {
+    const res = await fetch(server.url + '/?page=admin', {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'action=supprimer&id=1',
+    });
+    expect(res.status).toBe(403);
     expect(lireDonnees('commandes.json').map((c) => c.id)).toEqual([1, 3]);
   });
 });
