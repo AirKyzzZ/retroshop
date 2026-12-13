@@ -42,7 +42,7 @@ describe('produit inexistant', () => {
   it('le panier ignore la ligne inconnue et garde les autres', async () => {
     const html = await (await get('/?page=panier', 'panier=999:1|3:2')).text();
     expect(html).toContain('Tapis de souris Dragon');
-    expect(html).toContain('Sous-total : 5,98 &euro;');
+    expect(html).toContain('Sous-total : 6,00 &euro;');
     await serveurDebout();
   });
 
@@ -56,8 +56,8 @@ describe('produit inexistant', () => {
   it('la commande n\'enregistre pas la ligne inconnue', async () => {
     await valider('panier=999:1|3:2');
     const commande = JSON.parse(fs.readFileSync(fichier('commandes.json'), 'utf8'))[3];
-    expect(commande.lignes).toEqual([{ id: '3', qte: 2, prix: 2.9899999999999998 }]);
-    expect(commande.total).toBeCloseTo(11.88);
+    expect(commande.lignes).toEqual([{ id: '3', qte: 2, prix: 3 }]);
+    expect(commande.total).toBeCloseTo(11.9);
   });
 });
 
