@@ -32,12 +32,12 @@ describe('prix relu cote serveur', () => {
 
   it('un prix force dans le cookie est ignore dans le panier', async () => {
     const html = await (await get('/?page=panier', 'panier=7:1:0.01')).text();
-    expect(html).toContain('Sous-total : 106,44 &euro;');
+    expect(html).toContain('Sous-total : 106,80 &euro;');
   });
 
   it('un prix force dans le cookie est ignore dans la commande', async () => {
     await valider('panier=7:1:0.01');
-    expect(lire('commandes.json')[3]).toMatchObject({ total: 106.444, lignes: [{ id: '7', qte: 1, prix: 106.444 }] });
+    expect(lire('commandes.json')[3]).toMatchObject({ total: 106.8, lignes: [{ id: '7', qte: 1, prix: 106.8 }] });
   });
 });
 
