@@ -82,9 +82,20 @@ describe('panier', () => {
     expect(await panierHtml('panier=')).toContain('Votre panier est vide');
   });
 
-  it('current behaviour: deux ajouts concatenent les quantites (1 + 1 = 11)', async () => {
+  it('deux ajouts du meme produit additionnent les quantites', async () => {
     const res = await get('/?page=ajout&id=3&qte=1', 'panier=3:1');
-    expect(cookieRecu(res)).toBe('panier=3:11');
+    expect(cookieRecu(res)).toBe('panier=3:2');
+  });
+
+  it('refuse un ajout qui depasse la quantite maximale', async () => {
+    const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:98');
+    expect(res.status).toBe(400);
+    expect(res.headers.getSetCookie()).toEqual([]);
+  });
+
+  it('une quantite illisible dans le cookie est remplacee par l\'ajout', async () => {
+    const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:abc');
+    expect(cookieRecu(res)).toBe('panier=3:2');
   });
 });
 
