@@ -9,7 +9,7 @@ import { startServer, stopServer } from './helpers/server.js';
 let server;
 
 beforeAll(async () => {
-  server = await startServer();
+  server = await startServer({ env: { ADMIN_PASSWORD: 'admin123' } });
 });
 afterAll(() => stopServer(server));
 
@@ -32,7 +32,7 @@ const lireDonnees = (fichier) => JSON.parse(fs.readFileSync(path.join(server.dir
 // date telle que le serveur l'ecrit aujourd'hui : mois 0-11, annee - 1900
 function dateServeur() {
   const d = new Date();
-  return d.getDate() + '/' + d.getMonth() + '/' + (d.getFullYear() - 1900);
+  return d.getDate() + '/' + d.getMonth() + '/' + (d.getFullYear());
 }
 
 describe('livre d\'or', () => {
@@ -96,16 +96,17 @@ describe('administration', () => {
     expect(html).toContain('<FONT SIZE=1>Cle USB 128 Mo</FONT></TD><TD><FONT SIZE=1>14</FONT>');
   });
 
-  it('current behaviour: le mot de passe est recopie dans les liens et ecrit dans les logs', async () => {
+  it('current behaviour: le mot de passe est recopie dans les liens (mais plus dans les logs)', async () => {
     const { html } = await page('/?page=admin&pass=admin123');
     expect(html).toContain('/?page=admin&pass=admin123&action=supprimer&id=1');
-    expect(html).toContain('NAME=pass VALUE=admin123');
-    expect(server.logs.stdout).toContain('pass=admin123');
+    expect(html).toContain('NAME=pass VALUE="admin123"');
+    expect(server.logs.stdout).not.toContain('pass=admin123');
   });
 
-  it('current behaviour: le nom du client est affiche sans echappement', async () => {
+  it('les champs des commandes sont echappes dans l\'admin (#17)', async () => {
     const { html } = await page('/?page=admin&pass=admin123');
-    expect(html).toContain('<b>DUPONT</b> Christophe');
+    expect(html).not.toContain('<b>DUPONT</b>');
+    expect(html).toContain('&lt;b&gt;DUPONT&lt;/b&gt; Christophe');
   });
 
   it('action stock : remplace le stock par la valeur saisie (stockee en entier)', async () => {

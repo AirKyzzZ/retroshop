@@ -16,7 +16,7 @@ BODY {
   scrollbar-track-color: #000066;
   scrollbar-3dlight-color: #FFFF00;
   scrollbar-darkshadow-color: #000000;
-  cursor: url(/img/curseur.cur), crosshair;
+  cursor: crosshair;
 }
 
 TD, TH, P, DIV, SPAN, LI {
@@ -30,7 +30,7 @@ A:visited { color: #FF9900; text-decoration: underline; }
 A:hover   { color: #FF0000; background-color: #FFFF00; text-decoration: none; cursor: hand; }
 A:active  { color: #00FF00; }
 
-IMG { border: 0px; behavior: url(/css/iepngfix.htc); }
+IMG { border: 0px; }
 
 INPUT, TEXTAREA, SELECT {
   font-family: "Courier New", Courier;
