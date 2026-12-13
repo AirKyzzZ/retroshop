@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { formatMontant } from '../lib/format.js';
 import { startServer, stopServer } from './helpers/server.js';
+import { connexionAdmin } from './helpers/admin.js';
 
 describe('formatMontant', () => {
   it.each([
@@ -20,17 +21,19 @@ describe('formatMontant', () => {
 
 describe('montants affiches', () => {
   let server;
+  let admin;
 
   beforeAll(async () => {
-    server = await startServer();
+    server = await startServer({ env: { ADMIN_PASSWORD: 'admin123' } });
+    admin = await connexionAdmin(server, 'admin123');
   });
   afterAll(() => stopServer(server));
 
   it.each([
     '/?page=accueil', '/?page=catalogue', '/?page=produit&id=1', '/?page=recherche&mot=Modem',
-    '/?page=panier', '/?page=admin&pass=admin123',
+    '/?page=panier', '/?page=admin',
   ])('%s n\'affiche que des montants a deux decimales', async (chemin) => {
-    const res = await fetch(server.url + chemin, { headers: { cookie: 'panier=1:3|3:2|7:1; remise=BIENVENUE5' } });
+    const res = await fetch(server.url + chemin, { headers: { cookie: 'panier=1:3|3:2|7:1; remise=BIENVENUE5; ' + admin.cookie } });
     const html = await res.text();
     expect(html).toMatch(/\d,\d{2} &euro;/);
     expect(html).not.toMatch(/\d\.\d+\s*(&euro;|F\b|<\/FONT>)/);

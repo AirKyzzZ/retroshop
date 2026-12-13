@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { connexionAdmin } from './helpers/admin.js';
 
 let server;
 
 beforeEach(async () => {
-  server = await startServer();
+  server = await startServer({ env: { ADMIN_PASSWORD: 'admin123' } });
 });
 afterEach(() => stopServer(server));
 
@@ -97,7 +98,15 @@ describe('affichage', () => {
 });
 
 describe('stock admin', () => {
-  const saisir = (val) => get('/?page=admin&pass=admin123&action=stock&id=8&val=' + encodeURIComponent(val));
+  const saisir = async (val) => {
+    const session = await connexionAdmin(server, 'admin123');
+    return fetch(server.url + '/?page=admin', {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: session.cookie },
+      body: new URLSearchParams({ csrf: session.csrf, action: 'stock', id: '8', val }).toString(),
+    });
+  };
 
   it.each([['0', 0], ['12', 12]])('enregistre %s en entier', async (val, attendu) => {
     await saisir(val);

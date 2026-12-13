@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { actionAdmin, connexionAdmin } from './helpers/admin.js';
 
 let server;
 
 beforeEach(async () => {
-  server = await startServer();
+  server = await startServer({ env: { ADMIN_PASSWORD: 'admin123' } });
 });
 afterEach(() => stopServer(server));
 
@@ -27,8 +28,8 @@ function commander() {
   return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie: 'panier=3:1' }, body: 'nom=Client' });
 }
 
-function supprimer(id) {
-  return fetch(server.url + '/?page=admin&pass=admin123&action=supprimer&id=' + id);
+async function supprimer(id) {
+  return actionAdmin(server, await connexionAdmin(server, 'admin123'), { action: 'supprimer', id: String(id) });
 }
 
 describe('identifiant de commande', () => {
