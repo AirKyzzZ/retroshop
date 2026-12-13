@@ -53,16 +53,46 @@ Toutes sont tirées des PR, pas reconstituées.
    figeaient le défaut (`admin123` en dur, année depuis 1900). Les correctifs les ont fait
    échouer, ce qui est voulu : ils ont servi de liste de ce qui change.
 
+5. **Une fausse piste trop vite acceptée (#6, PR #68).** Le script de mesure échouait à la 24e
+   exécution. L'IA a d'abord accusé Chrome et ajouté une reprise, sans effet. La vraie cause : la
+   sortie du serveur n'était jamais lue, le tube se remplissait et bloquait le processus. Détectée
+   parce que la reprise « corrigeait » le symptôme sans jamais le faire disparaître (ligne #6 du
+   carnet). *Leçon : un correctif qui ne supprime pas la cause n'en est pas un.*
+6. **Une fusion qui ferme les PR filles (Maxime, #87 et #99).** En fusionnant #87 avec suppression de
+   la branche, GitHub a fermé #99 au lieu de la reporter sur `main` (même famille que le point 3).
+   Détecté en relisant l'état de la PR après coup, réparé en restaurant la branche et en retargetant.
+   *Leçon : retargeter les PR filles avant de fusionner le parent.*
+7. **Une erreur que les tests ne voient pas (Maxime, #124).** Le minifieur CSS a fusionné
+   `font-stretch` dans un raccourci `font` invalide, et toutes les tailles de titre sautaient.
+   Vu sur capture, pas par les tests. *Leçon : un rendu visuel se vérifie à l'œil.*
+
 ## 3. Réponses aux 6 questions de l'annexe
 
-*À rédiger par l'équipe, avec des exemples du carnet (1 à 2 phrases chacune).*
+Questions de l'énoncé (page « Modèles du carnet et du bilan »). Les réponses 2 et 4 sont les
+sections 2 et 1 ci-dessus. Les autres sont des jugements : **à rédiger par nous trois**, en 1 à 2
+phrases avec un exemple. Les éléments entre crochets viennent du carnet et des PR.
 
-1. *(question à reporter)*
-2. *(question à reporter)*
-3. *(question à reporter)*
-4. *(question à reporter)*
-5. *(question à reporter)*
-6. *(question à reporter)*
+1. **Qu'est-ce que l'IA a le mieux fait, et pourquoi ?**
+   *À rédiger.* Éléments : tests de caractérisation écrits d'abord, puis vus rouges avant le
+   correctif (#9, #10, #11 : 37, 63 puis plus de 100 tests verts) ; reproductions rejouables du
+   script `repro-audit.js` ; relecture de masse des PR (30 PR relues avec tests lancés).
+2. **Quelles ont été ses deux erreurs les plus instructives, et comment les avez-vous détectées ?**
+   Voir la section 2 (7 cas). Les deux les plus instructives à retenir : le test `String.raw` qui ne
+   testait rien (#47) et la XSS réintroduite par une fusion (#15 sur #17).
+3. **Qu'avez-vous décidé de ne jamais lui confier ?**
+   *À rédiger.* Éléments : `AGENTS.md` interdit les secrets et données personnelles dans un prompt, la
+   modification de `data/`, les tests affaiblis et les temps ou verdicts inventés dans `CARNET.md` ;
+   les verdicts du carnet restent « à confirmer » par la personne concernée.
+4. **Quel écart y a-t-il eu entre le temps estimé et le temps réel ?**
+   Voir la section 1 : non calculable tant que les temps humains ne sont pas saisis.
+5. **Que changeriez-vous dans votre façon de lui demander les choses ?**
+   *À rédiger.* Éléments : l'IA a déclaré des PR « prêtes » sans vérifier leur branche cible
+   (section 2, point 3) ; demander la commande de vérification plutôt que le constat ; piles de PR
+   plutôt qu'un ticket à la fois (trois jours pour fusionner #73, #75 et #99).
+6. **Y a-t-il des parties de votre dépôt que vous ne savez pas expliquer ? Lesquelles ?**
+   *À rédiger par chacun, honnêtement.* Éléments à considérer : les expressions de
+   `lib/validation.js` (#95), la table de jetons en mémoire de #97, la session et le jeton CSRF de #15,
+   le script `scripts/measure.js`.
 
 ## 4. Note sur l'usage de l'IA
 
