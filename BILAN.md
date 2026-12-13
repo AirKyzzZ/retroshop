@@ -74,8 +74,8 @@ phrases avec un exemple. Les éléments entre crochets viennent du carnet et des
 
 1. **Qu'est-ce que l'IA a le mieux fait, et pourquoi ?**
    *À rédiger.* Éléments : tests de caractérisation écrits d'abord, puis vus rouges avant le
-   correctif (#9, #10, #11 : 37, 63 puis plus de 100 tests verts) ; reproductions rejouables du
-   script `repro-audit.js` ; relecture de masse des PR (30 PR relues avec tests lancés).
+   correctif (#9 : 37 tests verts, #10 : 63) ; reproductions rejouables du
+   script `repro-audit.js` ; relecture des PR avec les tests lancés sur chaque branche.
 2. **Quelles ont été ses deux erreurs les plus instructives, et comment les avez-vous détectées ?**
    Voir la section 2 (7 cas). Les deux les plus instructives à retenir : le test `String.raw` qui ne
    testait rien (#47) et la XSS réintroduite par une fusion (#15 sur #17).
