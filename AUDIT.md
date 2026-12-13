@@ -176,3 +176,30 @@ Les deux sont demandés dans `OLD/NOTES.txt`.
   des obligations PCI DSS. Le paiement par chèque est conservé. **Piste :** un prestataire de
   paiement avec page hébergée (Stripe Checkout, ou l'offre de la banque), pour que les numéros de
   carte ne passent jamais par le serveur.
+
+## Images redimensionnées ([#52](https://github.com/AirKyzzZ/retroshop/issues/52))
+
+| Fichier | Avant | Après |
+|---|---|---|
+| Photos produits (10) | 1000×750, 490 à 573 Ko chacune | 400×300 (×2 de l'affichage), JPEG qualité 80 (mozjpeg), 8 à 9 Ko |
+| Bannière | PNG 1600×176, 350 Ko | WebP 1560×176 (×2 de 780×88), 50 Ko |
+
+Conversion faite une fois avec `sharp` 0.34, hors du projet (aucune dépendance ajoutée). Les
+originaux restent dans l'historique Git (`git show 78ac78e:public/img/produits/p1.jpg`).
+
+Mesure avec `npm run measure -- HEAD` sur la branche de ce ticket, le 2026-12-03, même
+machine et mêmes conditions que « Avant » (la compression de #57 est incluse) :
+
+| Page et mode | Poids avant | Poids après | LCP avant | LCP après |
+|---|---|---|---|---|
+| accueil desktop | 2062 Ko | 115 Ko | 0.28 s | 0.28 s |
+| accueil mobile | 2062 Ko | 115 Ko | 0.94 s | 0.93 s |
+| catalogue desktop | 5884 Ko | 178 Ko | 2.77 s | 0.53 s |
+| catalogue mobile | 5884 Ko | 178 Ko | 34.50 s | 2.23 s |
+| produit desktop | 966 Ko | 96 Ko | 1.24 s | 0.51 s |
+| produit mobile | 966 Ko | 96 Ko | 6.52 s | 1.85 s |
+| panier desktop | 398 Ko | 89 Ko | 0.28 s | 0.28 s |
+| panier mobile | 398 Ko | 89 Ko | 0.93 s | 0.94 s |
+
+Le catalogue passe de 5884 Ko à 178 Ko. La requête en erreur désormais signalée par page
+est `/favicon.ico`, qui n'existe pas et répond 404 depuis #39.
