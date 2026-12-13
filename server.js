@@ -7,6 +7,7 @@ var http = require('http');
 var fs = require('fs');
 var url = require('url');
 var querystring = require('querystring');
+var stockage = require('./lib/stockage');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
 var availableStock = cartLib.availableStock;
@@ -38,26 +39,27 @@ try {
 //  FONCTIONS (on les a mises en haut c'est plus facile)
 // ----------------------------------------------------------
 function lireProduits() {
-  var contenu = fs.readFileSync('data/produits.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/produits.json');
 }
 
 function ecrireProduits(p) {
-  fs.writeFileSync('data/produits.json', JSON.stringify(p));
+  stockage.writeJson('data/produits.json', p);
 }
 
 function lireCommandes() {
-  var contenu = fs.readFileSync('data/commandes.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/commandes.json');
+}
+
+function prochainId(cmds) {
+  return cmds.reduce(function (max, c) { return Math.max(max, Number(c.id) || 0); }, 0) + 1;
 }
 
 function ecrireCommandes(c) {
-  fs.writeFileSync('data/commandes.json', JSON.stringify(c));
+  stockage.writeJson('data/commandes.json', c);
 }
 
 function lireLivreDor() {
-  var contenu = fs.readFileSync('data/livredor.json', 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson('data/livredor.json');
 }
 
 function getProduit(id) {
@@ -123,7 +125,7 @@ function messagesStock(cart) {
   var h = '';
   for (var i = 0; i < cart.missing.length; i++) {
     var p = cart.missing[i].product;
-    h = h + '<FONT COLOR=#FF0000>Stock insuffisant pour ' + p.nom + ' : ' + availableStock(p) + ' disponible(s).</FONT><BR>\n';
+    h = h + '<FONT COLOR=#FF0000>Stock insuffisant pour ' + escapeHtml(p.nom) + ' : ' + availableStock(p) + ' disponible(s).</FONT><BR>\n';
   }
   return h;
 }
@@ -371,7 +373,7 @@ function traiter(req, res) {
         h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><FONT SIZE=2><B>Produit</B></FONT></TD><TD><FONT SIZE=2><B>Prix</B></FONT></TD><TD><FONT SIZE=2><B>Qte</B></FONT></TD><TD><FONT SIZE=2><B>Total</B></FONT></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cart.lines.length; i++) {
           var l = cart.lines[i];
-          h = h + '<TR><TD><FONT SIZE=2>' + l.product.nom + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.prix) + ' &euro;</FONT></TD><TD><FONT SIZE=2>' + l.qte + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.subtotal) + ' &euro;</FONT></TD><TD><A HREF="/?page=suppr&id=' + l.id + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
+          h = h + '<TR><TD><FONT SIZE=2>' + escapeHtml(l.product.nom) + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.prix) + ' &euro;</FONT></TD><TD><FONT SIZE=2>' + escapeHtml(l.qte) + '</FONT></TD><TD><FONT SIZE=2>' + formatMontant(l.subtotal) + ' &euro;</FONT></TD><TD><A HREF="/?page=suppr&id=' + escapeHtml(l.id) + '" onClick="return confirm(\'Etes vous sur ??\')"><FONT SIZE=1>supprimer</FONT></A></TD></TR>\n';
         }
         h = h + '</TABLE><BR>\n';
         h = h + messagesStock(cart);
@@ -425,10 +427,9 @@ function traiter(req, res) {
         for (var i = 0; i < cart.lines.length; i++) {
           cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
         }
-        ecrireProduits(produits);
         var d = new Date();
         var cmd = {
-          id: cmds.length + 1,
+          id: prochainId(cmds),
           date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear(),
           nom: f.nom,
           email: f.email,
@@ -441,6 +442,7 @@ function traiter(req, res) {
         };
         cmds.push(cmd);
         ecrireCommandes(cmds);
+        ecrireProduits(produits);
         // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
         var h = haut('Commande enregistree');
         h = h + '<FONT SIZE=3 COLOR=#00FF00><B>Merci ' + f.nom + ' !</B></FONT><BR><BR>\n';
@@ -464,7 +466,7 @@ function traiter(req, res) {
             nb++;
             h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' + p[i].id + '"><IMG SRC="/img/produits/' + p[i].image + '" WIDTH=100 HEIGHT=75 BORDER=0></A></TD>';
             h = h + '<TD VALIGN=top><FONT SIZE=2><B><A HREF="/?page=produit&id=' + p[i].id + '">' + p[i].nom + '</A></B><BR>' + p[i].desc + '</FONT></TD>';
-            h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + formatMontant(p[i].prix) + ' &euro;</B></FONT></TD></TR></TABLE>\n';
+            h = h + '<TD ALIGN=center WIDTH=90><FONT COLOR=#00FF00 SIZE=2><B>' + formatMontant(ttc(p[i].prix)) + ' &euro;</B></FONT></TD></TR></TABLE>\n';
           }
         }
         if (nb == 0) { h = h + '<FONT SIZE=2>Aucun resultat.</FONT>\n'; }
@@ -492,7 +494,7 @@ function traiter(req, res) {
         var m = lireLivreDor();
         var d = new Date();
         m.push({ nom: f.nom, message: f.message, date: d.getDate() + '/' + d.getMonth() + '/' + d.getYear() });
-        fs.writeFileSync('data/livredor.json', JSON.stringify(m));
+        stockage.writeJson('data/livredor.json', m);
         rediriger(res, '/?page=livredor');
       }); });
 
@@ -507,7 +509,7 @@ function traiter(req, res) {
     // ================== MENTIONS LEGALES =====================
     } else if (page == 'mentions') {
       var h = haut('Mentions legales');
-      h = h + '<FONT SIZE=2>MEGASHOP 2000 - SARL au capital de 7 622 euros - RCS Lille B 123 456 789.<BR>Directeur de la publication : Jean-Michel D.<BR>Hebergeur : le PC du salon.<BR>Les prix sont indiques TTC (TVA a 19,6 %). Les photos ne sont pas contractuelles.<BR>Conformement a la loi Informatique et Libertes, vous disposez d\'un droit d\'acces a vos donnees (declaration CNIL en cours).</FONT>\n';
+      h = h + '<FONT SIZE=2>MEGASHOP 2000 - SARL au capital de 7 622 euros - RCS Lille B 123 456 789.<BR>Directeur de la publication : Jean-Michel D.<BR>Hebergeur : le PC du salon.<BR>Les prix sont indiques TTC (TVA a 20 %). Les photos ne sont pas contractuelles.<BR>Conformement a la loi Informatique et Libertes, vous disposez d\'un droit d\'acces a vos donnees (declaration CNIL en cours).</FONT>\n';
       h = h + bas();
       envoyer(res, h);
 
@@ -520,9 +522,7 @@ function traiter(req, res) {
         var cmds = lireCommandes();
         var produits = lireProduits();
         if (q.action == 'supprimer') {
-          for (var i = 0; i < cmds.length; i++) {
-            if (cmds[i].id == q.id) { cmds.splice(i, 1); }
-          }
+          cmds = cmds.filter(function (c) { return c.id != q.id; });
           ecrireCommandes(cmds);
         }
         if (q.action == 'stock') {
@@ -571,5 +571,13 @@ var server = http.createServer(function (req, res) {
   proteger(res, function () { traiter(req, res); });
 });
 
+try {
+  stockage.checkList('data/produits.json');
+  stockage.checkList('data/commandes.json');
+  stockage.checkList('data/livredor.json');
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 server.listen(PORT);
 console.log('MEGASHOP 2000 demarre sur le port ' + PORT);
