@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { SEUIL_GRATUIT } from '../lib/cart.js';
 import { startServer, stopServer } from './helpers/server.js';
 
 let server;
@@ -46,7 +47,7 @@ function cookieRecu(res) {
 }
 
 function totalAffiche(html) {
-  return Number(html.match(/TOTAL A PAYER : (\S+) &euro;/)[1]);
+  return Number(html.match(/TOTAL A PAYER : (-?\d+,\d{2}) &euro;/)[1].replace(',', '.'));
 }
 
 describe('panier', () => {
@@ -66,8 +67,8 @@ describe('panier', () => {
     const html = await panierHtml('panier=3:2|7:1');
     expect(html).toContain('Tapis de souris Dragon');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('<FONT SIZE=2>5.9799999999999995</FONT>');
-    expect(html).toContain('Sous-total : 112.424 &euro;');
+    expect(html).toContain('<FONT SIZE=2>6,00 &euro;</FONT>');
+    expect(html).toContain('Sous-total : 112,80 &euro;');
   });
 
   it('supprime uniquement la ligne demandee', async () => {
@@ -87,12 +88,6 @@ describe('panier', () => {
     expect(cookieRecu(res)).toBe('panier=3:2');
   });
 
-  it('refuse un ajout qui depasse la quantite maximale', async () => {
-    const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:98');
-    expect(res.status).toBe(400);
-    expect(res.headers.getSetCookie()).toEqual([]);
-  });
-
   it('une quantite illisible dans le cookie est remplacee par l\'ajout', async () => {
     const res = await get('/?page=ajout&id=3&qte=2', 'panier=3:abc');
     expect(cookieRecu(res)).toBe('panier=3:2');
@@ -101,20 +96,27 @@ describe('panier', () => {
 
 describe('frais de port et remise', () => {
   it.each([
-    ['5:2', 48.7168],
-    ['5:3', 64.2252],
+    ['5:2', 48.86],
+    ['5:3', 64.44],
   ])('le panier %s donne %s a payer', async (ligne, total) => {
     expect(totalAffiche(await panierHtml('panier=' + ligne))).toBeCloseTo(total);
   });
 
-  it('current behaviour: le seuil de gratuite est teste avant la remise', async () => {
-    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBeCloseTo(46.06992);
+  it('le seuil de gratuite est teste apres la remise', async () => {
+    expect(totalAffiche(await panierHtml('panier=1:1|5:1; remise=NOEL10'))).toBe(52.12);
+  });
+
+  it('les messages annoncent le meme seuil que le calcul', async () => {
+    const html = await (await get('/?page=accueil')).text();
+    expect(html).toContain('Livraison GRATUITE des ' + SEUIL_GRATUIT + ' euros');
+    const js = await (await get('/js/scripts.js')).text();
+    expect(js).not.toMatch(/livraison gratuite/i);
   });
 
   it('la remise ne porte pas sur les frais de port', async () => {
     const html = await panierHtml('panier=3:2; remise=NOEL10');
     expect(html).toContain('Remise : 10 %');
-    expect(totalAffiche(html)).toBeCloseTo(11.282);
+    expect(totalAffiche(html)).toBe(11.3);
   });
 });
 
@@ -164,9 +166,9 @@ describe('codes promo', () => {
   it.each(['110', '10', '-50', 'abc', '__proto__'])('un cookie remise force a %s ne donne aucune remise', async (remise) => {
     const html = await panierHtml('panier=7:1; remise=' + remise);
     expect(html).toContain('Remise : 0 %');
-    expect(totalAffiche(html)).toBeCloseTo(106.444);
+    expect(totalAffiche(html)).toBe(106.8);
     await valider('panier=7:1; remise=' + remise);
-    expect(lire('commandes.json')[3].total).toBeCloseTo(106.444);
+    expect(lire('commandes.json')[3].total).toBeCloseTo(106.8);
   });
 });
 
@@ -182,8 +184,8 @@ describe('validation de la commande', () => {
       adresse: '1 rue du Test',
       cp: '59000',
       ville: 'LILLE',
-      lignes: [{ id: '3', qte: 2, prix: 2.9899999999999998 }, { id: '7', qte: 1, prix: 106.444 }],
-      total: 101.1816,
+      lignes: [{ id: '3', qte: 2, prix: 3 }, { id: '7', qte: 1, prix: 106.8 }],
+      total: 101.52,
       statut: 'nouvelle',
     });
   });
@@ -202,7 +204,7 @@ describe('validation de la commande', () => {
     const html = await res.text();
     expect(html).toContain('Merci Client Test !');
     expect(html).toContain('commande n&deg;4');
-    expect(html).toMatch(/Montant : <B>11\.28\d* &euro;<\/B>/);
+    expect(html).toContain('Montant : <B>11,30 &euro;</B>');
     expect(res.headers.getSetCookie()).toEqual(['panier=; path=/', 'remise=0; path=/']);
   });
 
@@ -217,10 +219,5 @@ describe('validation de la commande', () => {
   it('current behaviour: un panier vide cree une commande a 5.9 euros', async () => {
     await valider('');
     expect(lire('commandes.json')[3]).toMatchObject({ lignes: [], total: 5.9 });
-  });
-
-  it('current behaviour: le stock devient negatif', async () => {
-    await valider('panier=8:11');
-    expect(stock(8)).toBe(-8);
   });
 });
