@@ -6,6 +6,18 @@
  },
  "activity": [
   {
+   "qui": "Simon",
+   "creee": "2026-12-14T11:17:09Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
+   "qui": "Maxime",
+   "creee": "2026-12-14T11:11:13Z",
+   "fusionnee": null,
+   "main": true
+  },
+  {
    "qui": "Maxime",
    "creee": "2026-12-13T14:54:48Z",
    "fusionnee": null,
@@ -378,7 +390,7 @@
    "main": true
   }
  ],
- "genere": "2026-12-14T11:10:51.299Z",
+ "genere": "2026-12-14T11:39:39.160Z",
  "depot": "https://github.com/AirKyzzZ/retroshop",
  "commitsMain": 43,
  "legacy": [
@@ -459,27 +471,27 @@
   {
    "mesure": "Poids de l'accueil / du catalogue",
    "avant": "2062 Ko / 5884 Ko",
-   "apres": "98 Ko / 161 Ko"
+   "apres": "96 Ko / 161 Ko"
   },
   {
-   "mesure": "Requêtes (accueil)",
-   "avant": "29",
-   "apres": "15"
+   "mesure": "Requêtes (accueil / catalogue)",
+   "avant": "29 / 36",
+   "apres": "13 / 20"
   },
   {
-   "mesure": "LCP mobile du catalogue (simulé)",
+   "mesure": "LCP mobile simulé du catalogue",
    "avant": "34,5 s",
-   "apres": "0,98 s"
+   "apres": "0,78 s"
   },
   {
-   "mesure": "Lighthouse performance (mobile, catalogue)",
+   "mesure": "Lighthouse performance (catalogue mobile)",
    "avant": "75",
    "apres": "100"
   },
   {
    "mesure": "Lighthouse accessibilité",
    "avant": "43 à 45",
-   "apres": "62 à 69"
+   "apres": "100"
   },
   {
    "mesure": "Lighthouse bonnes pratiques",
@@ -487,14 +499,14 @@
    "apres": "92 à 96"
   },
   {
-   "mesure": "Fichiers de test",
-   "avant": "0",
-   "apres": "14 (197 tests)"
+   "mesure": "Fichiers de test / tests",
+   "avant": "0 / 0",
+   "apres": "38 / 582"
   },
   {
    "mesure": "Lignes de `server.js`",
    "avant": "529",
-   "apres": "742"
+   "apres": "1293"
   }
  ],
  "nodes": [
@@ -597,12 +609,12 @@
    "dependances": [],
    "pr": {
     "n": 126,
-    "titre": "docs: réécrire le README (installer, lancer, tester) (#62)",
+    "titre": "docs: README, brief du projet et verdicts du carnet (#62)",
     "creee": "2026-12-13T14:54:48Z",
     "fusionnee": null,
     "base": "main",
-    "plus": 70,
-    "moins": 28
+    "plus": 322,
+    "moins": 50
    },
    "stackParent": null,
    "ouverte": "2026-11-30T15:02:39Z",
@@ -659,7 +671,7 @@
     "creee": "2026-12-09T20:47:33Z",
     "fusionnee": null,
     "base": "main",
-    "plus": 68,
+    "plus": 74,
     "moins": 0
    },
    "stackParent": null,
@@ -674,13 +686,21 @@
    "gravite": null,
    "moscow": "must",
    "taille": "S",
-   "statut": "todo",
+   "statut": "pr",
    "qui": "Simon",
    "relecteurs": [],
    "constat": "",
    "reproduction": "",
    "dependances": [],
-   "pr": null,
+   "pr": {
+    "n": 128,
+    "titre": "docs: mesure finale et comparaison avant/après (#59)",
+    "creee": "2026-12-14T11:17:09Z",
+    "fusionnee": null,
+    "base": "main",
+    "plus": 84,
+    "moins": 0
+   },
    "stackParent": null,
    "ouverte": "2026-11-30T15:02:32Z",
    "fermee": null,
@@ -730,7 +750,7 @@
    "gravite": "Basse",
    "moscow": "could",
    "taille": "S",
-   "statut": "pr",
+   "statut": "main",
    "qui": "Simon",
    "relecteurs": [
     "Maël"
@@ -749,7 +769,7 @@
    },
    "stackParent": 15,
    "ouverte": "2026-11-30T15:02:27Z",
-   "fermee": null,
+   "fermee": "2026-12-14T11:18:13Z",
    "carnet": {
     "cle": "#57",
     "outil": "Claude Code, Sonnet 5.5, effort à compléter",
@@ -879,7 +899,7 @@
    "gravite": "Moyenne",
    "moscow": "must",
    "taille": "M",
-   "statut": "pr",
+   "statut": "main",
    "qui": "Simon",
    "relecteurs": [
     "Maël"
@@ -898,7 +918,7 @@
    },
    "stackParent": 52,
    "ouverte": "2026-11-30T15:02:15Z",
-   "fermee": null,
+   "fermee": "2026-12-14T11:18:10Z",
    "carnet": {
     "cle": "#53",
     "outil": "Claude Code, Sonnet 5.5, effort à compléter",
@@ -2302,7 +2322,7 @@
    "gravite": "Critique",
    "moscow": "must",
    "taille": "M",
-   "statut": "pr",
+   "statut": "main",
    "qui": "Simon",
    "relecteurs": [
     "Maël"
@@ -2321,7 +2341,7 @@
    },
    "stackParent": 47,
    "ouverte": "2026-11-30T15:00:34Z",
-   "fermee": null,
+   "fermee": "2026-12-14T11:18:07Z",
    "carnet": {
     "cle": "#14",
     "outil": "Claude Code, Sonnet 5.5, effort à compléter",
