@@ -43,7 +43,7 @@ describe('lib/config.js', () => {
   it("PORT et DATA_DIR surchargeables par variable d'environnement", () => {
     const c = chargerConfig({ PORT: '9000', DATA_DIR: '/tmp/ailleurs' });
     expect(c.PORT).toBe(9000);
-    expect(c.DATA_DIR).toBe('/tmp/ailleurs');
+    expect(c.DATA_DIR).toBe(path.resolve('/tmp/ailleurs')); // chemin absolu de la machine (C:\tmp\ailleurs sous Windows)
   });
 
   it('DATA_DIR relatif : resolu depuis le dossier courant', () => {
