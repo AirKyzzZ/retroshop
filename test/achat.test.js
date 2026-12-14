@@ -77,6 +77,11 @@ describe('panier', () => {
     expect(cookieRecu(res)).toBe('panier=7:1');
   });
 
+  it('supprime la ligne meme si le cookie porte un id avec un zero devant', async () => {
+    const res = await get('/?page=suppr&id=3', 'panier=03:1|7:1');
+    expect(cookieRecu(res)).toBe('panier=7:1');
+  });
+
   it('est vide apres suppression de la derniere ligne', async () => {
     const res = await get('/?page=suppr&id=3', 'panier=3:2');
     expect(cookieRecu(res)).toBe('panier=');

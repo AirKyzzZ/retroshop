@@ -606,7 +606,7 @@ function traiter(req, res) {
       var panier = lirePanier(req);
       var nouveau = [];
       for (var i = 0; i < panier.length; i++) {
-        if (panier[i].id != q.id) {
+        if (Number(panier[i].id) != Number(q.id)) {
           nouveau.push(panier[i]);
         }
       }
