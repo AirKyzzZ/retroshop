@@ -1,0 +1,95 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1e6f6c;
+}
+
+#stage > section {
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+#stage > iframe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+x-shape {
+  display: block;
+  flex: none;
+  clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+}
+
+aside {
+  display: none;
+}
+
+.notes aside {
+  display: block;
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 64px;
+  padding: 24px 32px;
+  background: #16181d;
+  color: #f7f8fa;
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+#nav {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f7f8fa;
+  font: 14px/1 Verdana, sans-serif;
+}
+
+.on-graph #nav {
+  right: auto;
+  left: 20px;
+  bottom: 64px;
+}
+
+#nav button {
+  min-width: 36px;
+  height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  border: 0;
+  background: #d6d8dc;
+  color: #16181d;
+  box-shadow: inset 2px 2px 0 #f7f8fa, inset -2px -2px 0 #5e626b;
+  cursor: pointer;
+}
+
+#nav button[aria-pressed='true'] {
+  background: #ffcc33;
+}
+
+.on-graph #notes {
+  display: none;
+}
+
+#nav button:disabled {
+  color: #9a9ea6;
+  cursor: default;
+}
+
+#nav button:focus-visible {
+  outline: 3px solid #ffcc33;
+}

@@ -14,6 +14,13 @@ npm run dev
 
 Puis ouvrir l'adresse affichée par Vite. `npm run build` produit une version statique dans `dist/`, à servir avec `npm run preview`.
 
+## Diaporama
+
+Ouvrir `/diapo.html` à la même adresse. La page affiche les diapos de `oral/` et ajoute le graphe, utilisable en direct, en troisième position (`diapo.html#graphe`).
+
+- Flèches ou télécommande (Page préc. / Page suiv.) : changer de diapo, y compris depuis le graphe.
+- Notes du présentateur : bouton « Notes » ou `N`. Plein écran : bouton ou `F`. Début / Fin : première et dernière diapo.
+
 ## Mettre à jour les données
 
 ```
