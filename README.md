@@ -82,6 +82,7 @@ Le script extrait le commit dans un dossier temporaire et passe chaque page dans
 
 ## Documents du projet
 
+- [`BRIEF.md`](BRIEF.md) : tout le projet expliqué simplement, à lire en premier
 - [`AUDIT.md`](AUDIT.md) : état initial et inventaire des problèmes par gravité
 - [`RAPPORT.md`](RAPPORT.md) : rapport d'audit avant/après
 - [`CARNET.md`](CARNET.md) : carnet de bord de l'usage de l'IA, ticket par ticket
