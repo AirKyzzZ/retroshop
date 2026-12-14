@@ -197,7 +197,6 @@ L'énoncé n'oblige pas à tout traiter, mais il faut dire pourquoi.
 - Le blocage admin se fait par adresse IP. Derrière un proxy, tout le monde partagerait la même.
 - Le nom et la description des produits ne sont pas échappés partout. Ils viennent de `data/produits.json`, que le site ne permet pas de modifier, sauf le stock.
 - La couverture de 97,95 % ne concerne que `lib/`. `server.js` est testé par de vraies requêtes, mais sa couverture n'est pas mesurée.
-- 7 tests échouent sous Windows à cause des chemins de fichiers. La CI tourne sous Linux et elle est verte.
 
 ## 9. Qui a fait quoi
 

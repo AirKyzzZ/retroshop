@@ -107,7 +107,7 @@ function Bilan({ onOpen }) {
           ))}
         </tbody>
       </table>
-      <p className="kick">Chiffres « après » du brouillon de rapport (#60), à remplacer par la mesure finale sur main (#59).</p>
+      <p className="kick">Mesure finale sur main, même script et même machine qu'au départ (#59).</p>
       <h2>L'équipe</h2>
       <div className="team">
         {PEOPLE.map((p) => {

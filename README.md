@@ -34,7 +34,7 @@ Le mot de passe est lu dans la variable d'environnement `ADMIN_PASSWORD`. Sans e
 Avec un fichier `.env` (copie de `.env.example`, jamais commité) :
 
 ```sh
-cp .env.example .env
+cp .env.example .env            # puis renseigner ADMIN_PASSWORD dans .env
 node --env-file=.env server.js
 ```
 
@@ -53,7 +53,7 @@ La connexion se fait par formulaire POST et ouvre une session d'une heure. Les a
 npm test
 ```
 
-Arrêter le site avant : les tests lancent leur propre serveur sur une copie isolée de `data/`. Ils tournent aussi en CI à chaque push et à chaque PR.
+Arrêter le site avant : les tests lancent leur propre serveur avec les données fixes de `test/fixtures/data/`, jamais celles de `data/`. Ils tournent aussi en CI à chaque push et à chaque PR.
 
 Le style est vérifié par ESLint et Prettier :
 
@@ -65,7 +65,7 @@ npm run format          # reformate les fichiers
 
 ## Données de démo
 
-Les fichiers de `data/` sont versionnés et servent de jeu d'exemple. Le site les modifie quand on commande, qu'on écrit dans le livre d'or ou qu'on passe par l'administration. Pour revenir à l'état de démo :
+Les fichiers de `data/` sont versionnés et servent de jeu d'exemple. Le site les modifie quand on commande, qu'on écrit dans le livre d'or ou qu'on passe par l'administration. Pour revenir à l'état de démo, arrêter le site puis :
 
 ```sh
 git checkout -- data/

@@ -65,7 +65,8 @@ export const statusAt = (t, time) => {
   if (time == null) return t.statut;
   if (Date.parse(t.ouverte) > time) return 'hidden';
   const p = t.pr;
-  if (!p) return t.statut === 'main' && t.fermee && Date.parse(t.fermee) <= time ? 'main' : t.statut === 'main' ? 'found' : 'todo';
+  if (t.statut === 'main' && t.fermee && Date.parse(t.fermee) <= time) return 'main';
+  if (!p) return t.statut === 'main' ? 'found' : 'todo';
   if (Date.parse(p.creee) > time) return 'found';
   return p.fusionnee && p.base === 'main' && Date.parse(p.fusionnee) <= time ? 'main' : 'pr';
 };
@@ -97,7 +98,7 @@ export const kpis = () => {
   const lcp = find(/LCP/);
   if (lcp) out.push([lcp.avant, lcp.apres, 'catalogue sur mobile']);
   const tests = find(/test/i);
-  if (tests) out.push([tests.avant, (tests.apres.match(/(\d+) tests/) || [, tests.apres])[1], 'tests automatisés']);
+  if (tests) out.push([lastPart(tests.avant), lastPart(tests.apres), 'tests automatisés']);
   const graves = tickets.filter((t) => t.gravite === 'Critique' || t.gravite === 'Haute');
   out.push([String(graves.length), `${graves.filter((t) => t.statut !== 'todo').length}/${graves.length}`, 'failles graves corrigées']);
   return out;
