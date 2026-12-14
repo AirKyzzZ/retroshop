@@ -61,6 +61,90 @@ avant nos changements. Le commit est extrait dans un dossier temporaire : le dos
   mobile) ; "Load observé" est le temps réel en local, sans bride.
 - Panier mesuré avec le cookie `1:1:29.7804|4:2:5.8604`.
 
+## Après : état final
+
+Mesures produites par `node scripts/measure.js dc4bf52` : même script, même machine et mêmes
+conditions que « Avant », sur le dernier commit de `main` avec toutes les PR fusionnées.
+
+- Date : 2026-12-14
+- Commit mesuré : `dc4bf52`
+- Node : v22.21.0
+- Machine : AMD Ryzen 5 Microsoft Surface (R) Edition, 12 threads, 15 Go, Windows_NT 10.0.26300
+- Lighthouse 13.6.0, Chrome 158.0.0.0, médiane de 3 exécutions
+
+### Avant / après
+
+| Mesure | Avant (`78ac78e`) | Après (`dc4bf52`) |
+|---|---|---|
+| Poids transféré, accueil | 2062 Ko | 96 Ko |
+| Poids transféré, catalogue | 5884 Ko | 161 Ko |
+| Poids transféré, fiche produit | 966 Ko | 77 Ko |
+| Poids transféré, panier | 398 Ko | 68 Ko |
+| Requêtes, accueil / catalogue / fiche / panier | 29 / 36 / 27 / 27 | 13 / 20 / 11 / 10 |
+| LCP mobile simulé, catalogue | 34,50 s | 0,78 s |
+| Lighthouse performance, catalogue mobile | 75 | 100 |
+| Lighthouse accessibilité (8 mesures) | 43 à 45 | 100 |
+| Lighthouse bonnes pratiques (8 mesures) | 88 à 92 | 92 à 96 |
+| Fichiers de test | 0 | 38 |
+| Tests | 0 | 582 |
+| Couverture de `lib/` par les tests (instructions / branches) | sans objet | 97,95 % / 96,05 % |
+| Avertissements Node (Node 22 et 24) | `DEP0169` avec Node 24 | aucun |
+
+### Détail des pages
+
+| Page | Mode | Requêtes | dont en erreur | Poids transféré | FCP | LCP | Load observé |
+|---|---|---|---|---|---|---|---|
+| accueil | desktop | 13 | 1 | 96 Ko | 0.22 s | 0.42 s | 0.11 s |
+| accueil | mobile | 13 | 1 | 96 Ko | 0.77 s | 0.77 s | 0.13 s |
+| catalogue | desktop | 20 | 1 | 161 Ko | 0.27 s | 0.51 s | 0.10 s |
+| catalogue | mobile | 20 | 1 | 161 Ko | 0.78 s | 0.78 s | 0.07 s |
+| produit | desktop | 11 | 1 | 77 Ko | 0.22 s | 0.40 s | 0.08 s |
+| produit | mobile | 11 | 1 | 77 Ko | 0.82 s | 0.82 s | 0.15 s |
+| panier | desktop | 10 | 1 | 68 Ko | 0.23 s | 0.38 s | 0.13 s |
+| panier | mobile | 10 | 1 | 68 Ko | 0.86 s | 0.86 s | 0.20 s |
+
+| Page | Mode | Performance | Accessibilité | Bonnes pratiques |
+|---|---|---|---|---|
+| accueil | desktop | 100 | 100 | 96 |
+| accueil | mobile | 100 | 100 | 92 |
+| catalogue | desktop | 100 | 100 | 96 |
+| catalogue | mobile | 100 | 100 | 96 |
+| produit | desktop | 100 | 100 | 96 |
+| produit | mobile | 100 | 100 | 92 |
+| panier | desktop | 100 | 100 | 96 |
+| panier | mobile | 100 | 100 | 92 |
+
+### Lignes de code
+
+| Fichier | Avant | Après |
+|---|---|---|
+| `public/css/style.css` | 135 | 349 |
+| `public/css/style2.css` | 9 | supprimé |
+| `public/js/scripts.js` | 97 | supprimé |
+| `server.js` | 529 | 1293 |
+
+### Lecture des chiffres
+
+- Le gain de poids vient des images (#52) et de la compression (#57) : le catalogue passe de
+  5,7 Mo à 161 Ko, et son LCP mobile simulé de 34,5 s à 0,78 s.
+- L'accessibilité passe de 43 à 45 à 100 sur les huit mesures (#53, #54, #56).
+- **`server.js` grossit de 529 à 1293 lignes.** Une part vient du code ajouté (admin en POST avec
+  session, validation, stock, pages), mais une autre du reformatage de Prettier (#51), qui
+  répartit sur plusieurs lignes ce qui tenait sur une. Le découpage en modules (#46) n'est pas
+  fait ; seuls `lib/cart.js`, `lib/config.js` et quelques autres sont sortis.
+- Chaque page affiche **une requête en erreur** (0 avant) : `/favicon.ico`, désormais en 404
+  depuis #39 alors qu'il répondait 200 à tout avant. Ce n'est pas une régression réelle.
+- Le script ne compte que `server.js`, `style.css` et les scripts du navigateur : les fichiers
+  de `lib/` ne sont pas dans le tableau des lignes.
+- **Tests** : 582 tests, dont 575 passent sur la machine de mesure (Windows). Les 7 échecs sont
+  des problèmes de portabilité des tests, pas du code : `path.resolve` et les séparateurs `\`
+  de Windows dans `configuration.test.js` et `stockage.test.js`. L'intégration continue (Linux)
+  est verte.
+- **Couverture** : mesurée avec `@vitest/coverage-v8` installé dans une copie jetable de `main`
+  (`--no-save`), aucune dépendance n'est ajoutée au dépôt. Elle ne porte que sur les modules
+  importés dans le process de test (`lib/`) : `server.js`, lancé en process enfant par le
+  harnais, n'est pas couvert.
+
 ## Inventaire des problèmes
 
 Constats faits sur le commit `78ac78e`. Les numéros de ligne renvoient à ce commit.
