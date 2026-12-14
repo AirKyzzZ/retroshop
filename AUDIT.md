@@ -156,8 +156,21 @@ copie neuve du site). Le cas #47 est ignoré avant Node 24 ; pour le rejouer :
 `npx -p node@24 node scripts/repro-audit.js`.
 
 **Statut de vérification :** les cas #13 à #24, #26 à #35, #37 à #43, #47 et #86 ont été
-reproduits par ce script (rédigé avec une IA) le 2026-12-03. La
-relecture à la main par un membre de l'équipe reste à faire.
+reproduits par ce script (rédigé avec une IA) le 2026-12-03.
+
+**Vérification à la main (Simon, 2026-12-14) :** douze cas ont été rejoués à la main, sans le script,
+sur l'état initial (`git worktree add ../retroshop-initial 78ac78e`, `node server.js`), et ont donné
+le résultat décrit dans le tableau :
+
+| Gravité | Cas rejoués à la main |
+|---|---|
+| Critique | #14 (vingt mots de passe faux sans blocage, `pass=admin123` lisible dans les logs) |
+| Haute | #13 (cookie `7:1:0.01`, total de 5,91 €), #15 (suppression d'une commande par un simple GET), #16 et #18 (script restitué tel quel), #20 et #21 (serveur arrêté), #33 (stock à -97) |
+| Moyenne | #26 (prix `29.780399999999997`), #28 (1 + 1 donne 11), #31 (date `14/11/126`) |
+| Basse | #39 (page inconnue en 200) |
+
+Les autres problèmes de l'inventaire n'ont pas été rejoués à la main : ils reposent soit sur le script
+ci-dessus, soit sur la lecture du code (preuve `fichier:ligne`), comme l'indique la colonne « Reproduction ».
 
 ### Critique (1)
 
