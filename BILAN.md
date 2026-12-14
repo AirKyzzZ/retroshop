@@ -113,7 +113,11 @@ par lui. Les éléments entre parenthèses renvoient aux tickets qui les prouven
      regroupement dans #93. Et demander la commande et son résultat plutôt qu'un « c'est bon ».
 6. **Y a-t-il des parties de votre dépôt que vous ne savez pas expliquer ? Lesquelles ?**
    - *Maxime :* à compléter après relecture du brief.
-   - *Simon :* **à compléter par Simon.** Cette réponse ne peut venir que de lui.
+   - *Simon :* mes tickets (mesure, session admin et CSRF, cache et compression, images), je sais les
+     expliquer. Ce que je savais moins expliquer, c'est un morceau de Maxime : `writeJson` (#36), c'est-à-dire
+     pourquoi on écrit dans un fichier `.tmp` puis on le renomme plutôt que d'écrire directement. Je l'ai
+     relu : le renommage est atomique, donc un arrêt pendant l'écriture laisse l'ancien fichier intact au
+     lieu d'un JSON tronqué qui ferait perdre toutes les commandes.
    - *Maël :* la liste de rebase écrite à la main pour la pile (`--update-refs` ne suit pas une
      branche dont la pointe sort de la pile), et pourquoi la CSP de #107 n'a pas encore de
      `script-src`. Je relis les deux avant l'oral.
