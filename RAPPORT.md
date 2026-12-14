@@ -1,8 +1,6 @@
 # Rapport d'audit : MEGASHOP 2000, avant et après
 
-> **À relire par l'équipe avant l'oral.** Les chiffres viennent de `AUDIT.md` (mesure finale du
-> 2026-12-14 sur `main`, commit `dc4bf52`, #59). Reste à confirmer par l'équipe : la raison du
-> non-traitement de #46, #49 et #50 (§3).
+> Les chiffres viennent de `AUDIT.md` (mesure finale du 2026-12-14 sur `main`, commit `dc4bf52`, #59).
 
 Détail des mesures et des preuves : [`AUDIT.md`](AUDIT.md) (mesures avant et après, inventaire de
 48 problèmes, reproductions rejouables avec `node scripts/repro-audit.js`). Ce rapport ne les
@@ -53,12 +51,13 @@ répondait 200 avant).
   (voir `AUDIT.md`, « Risques connus non traités »).
 - **#44, HTTPS et paiement par carte** : dépend du déploiement et d'un prestataire de paiement
   (voir `AUDIT.md`).
-- **#46, découpage de `server.js`** : *raison à confirmer par l'équipe.* Piste : ticket taille L,
-  priorité « should », risque de régression élevé sans gain visible pour le client.
-- **#49, jeu de données d'exemple** : *raison à confirmer.* `data/compteur.txt` est toujours réécrit
-  à l'exécution.
-- **#50, montants en centimes** : *raison à confirmer.* Priorité « could » ; #26 règle l'affichage
-  sans changer le stockage.
+- **#46, découpage de `server.js`** : ticket de taille L, qui touche tout le fichier. Le risque de
+  régression était trop élevé juste avant le rendu, sans gain visible pour le client. Les calculs et
+  les contrôles sont déjà sortis dans `lib/`.
+- **#49, jeu de données d'exemple** : `data/` change encore quand on utilise le site. On peut déjà
+  travailler sur une copie avec `DATA_DIR` (#45), et les tests ont leurs propres données.
+- **#50, montants en centimes** : changer le format de stockage touche le panier, les commandes et
+  l'administration. L'affichage est arrondi (#26), le stockage reste en nombres à virgule.
 
 ## 4. Limites de cet audit
 
@@ -70,5 +69,5 @@ répondait 200 avant).
 - La couverture ne compte que les modules importés dans le process de test (`lib/`) ; `server.js`,
   lancé en process enfant, n'est pas couvert. Elle a été mesurée avec un outil installé dans une
   copie jetable, sans ajouter de dépendance au dépôt.
-- 7 tests sur 582 échouent sous Windows à cause des séparateurs de chemin ; l'intégration continue
-  (Linux) est verte.
+- La mesure a été faite avant #129, qui a corrigé 7 tests en échec sous Windows à cause des
+  séparateurs de chemin. Les 582 tests passent maintenant sous Windows et sous Linux.
