@@ -1,14 +1,20 @@
 {
  "reviews": {
+  "Maxime": 22,
   "Simon": 36,
-  "Maël": 32,
-  "Maxime": 20
+  "Maël": 32
  },
  "activity": [
   {
    "qui": "Simon",
+   "creee": "2026-12-14T11:44:23Z",
+   "fusionnee": "2026-12-14T11:55:14Z",
+   "main": true
+  },
+  {
+   "qui": "Simon",
    "creee": "2026-12-14T11:17:09Z",
-   "fusionnee": null,
+   "fusionnee": "2026-12-14T11:40:01Z",
    "main": true
   },
   {
@@ -20,7 +26,7 @@
   {
    "qui": "Maxime",
    "creee": "2026-12-13T14:54:48Z",
-   "fusionnee": null,
+   "fusionnee": "2026-12-14T11:55:42Z",
    "main": true
   },
   {
@@ -390,9 +396,9 @@
    "main": true
   }
  ],
- "genere": "2026-12-14T11:39:39.160Z",
+ "genere": "2026-12-14T11:55:57.080Z",
  "depot": "https://github.com/AirKyzzZ/retroshop",
- "commitsMain": 43,
+ "commitsMain": 46,
  "legacy": [
   {
    "hash": "ba2d29e",
@@ -544,9 +550,9 @@
     "cle": "#124",
     "outil": "Claude Code, Opus 5.5, effort à compléter par Maxime",
     "demande": "Construire un support d'oral interactif : graphe 3D des tickets dans `support/`",
-    "verdict": "Verdict à confirmer par Maxime. Dépendances limitées à `support/` : React, `react-force-graph-3d` (demandé par Maxime), three.js et `three-spritetext` pour les étiquettes, Vite pour le build, versions de plus de deux semaines. Erreurs de l'IA relevées sur capture : `font-stretch` fusionné par le minifieur dans un raccourci `font` invalide (tailles perdues), et une capture à 390 px trompeuse car Chrome sans interface impose 500 px",
+    "verdict": "Corrigé, confirmé par Maxime. Dépendances limitées à `support/` : React, `react-force-graph-3d` (demandé par Maxime), three.js et `three-spritetext` pour les étiquettes, Vite pour le build, versions de plus de deux semaines. Erreurs de l'IA relevées sur capture : `font-stretch` fusionné par le minifieur dans un raccourci `font` invalide (tailles perdues), et une capture à 390 px trompeuse car Chrome sans interface impose 500 px",
     "temps": "2 à 4 h (taille de l'issue) → agent non relevé, humain non mesuré",
-    "ref": "PR à venir",
+    "ref": "#125",
     "erreurIA": false
    }
   },
@@ -585,7 +591,7 @@
     "cle": "#86",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Échapper les valeurs du panier",
-    "verdict": "Verdict à confirmer par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
+    "verdict": "Accepté, confirmé par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
     "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#121",
     "erreurIA": false
@@ -598,7 +604,7 @@
    "gravite": null,
    "moscow": "must",
    "taille": "S",
-   "statut": "pr",
+   "statut": "main",
    "qui": "Maxime",
    "relecteurs": [
     "Simon",
@@ -611,15 +617,23 @@
     "n": 126,
     "titre": "docs: README, brief du projet et verdicts du carnet (#62)",
     "creee": "2026-12-13T14:54:48Z",
-    "fusionnee": null,
+    "fusionnee": "2026-12-14T11:55:42Z",
     "base": "main",
     "plus": 322,
     "moins": 50
    },
    "stackParent": null,
    "ouverte": "2026-11-30T15:02:39Z",
-   "fermee": null,
-   "carnet": null
+   "fermee": "2026-12-14T11:55:43Z",
+   "carnet": {
+    "cle": "#62",
+    "outil": "Claude Code, Opus 5.5, effort à compléter par Maxime",
+    "demande": "Réécrire le README : installer, configurer, lancer, tester",
+    "verdict": "Corrigé, confirmé par Maxime. Erreur de l'IA relevée par Maël : « Node.js 22.12 ou plus récent » alors que `engines` n'accepte que Node 22",
+    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+    "ref": "#126",
+    "erreurIA": true
+   }
   },
   {
    "n": 61,
@@ -686,9 +700,11 @@
    "gravite": null,
    "moscow": "must",
    "taille": "S",
-   "statut": "pr",
+   "statut": "main",
    "qui": "Simon",
-   "relecteurs": [],
+   "relecteurs": [
+    "Maxime"
+   ],
    "constat": "",
    "reproduction": "",
    "dependances": [],
@@ -696,14 +712,14 @@
     "n": 128,
     "titre": "docs: mesure finale et comparaison avant/après (#59)",
     "creee": "2026-12-14T11:17:09Z",
-    "fusionnee": null,
+    "fusionnee": "2026-12-14T11:40:01Z",
     "base": "main",
     "plus": 84,
     "moins": 0
    },
    "stackParent": null,
    "ouverte": "2026-11-30T15:02:32Z",
-   "fermee": null,
+   "fermee": "2026-12-14T11:40:02Z",
    "carnet": null
   },
   {
@@ -1356,7 +1372,7 @@
     "cle": "#40",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Passer la TVA à 20 %",
-    "verdict": "Verdict à confirmer par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
+    "verdict": "Accepté, confirmé par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
     "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#119",
     "erreurIA": false
@@ -1469,7 +1485,7 @@
     "cle": "#37",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Numéroter les commandes sans doublon",
-    "verdict": "Verdict à confirmer par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
+    "verdict": "Accepté, confirmé par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
     "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#118",
     "erreurIA": false
@@ -1509,7 +1525,7 @@
     "cle": "#36",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Écrire les données de façon atomique et vérifier les JSON au démarrage",
-    "verdict": "Verdict à confirmer par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
+    "verdict": "Corrigé, confirmé par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
     "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#120",
     "erreurIA": true
@@ -1621,7 +1637,7 @@
     "cle": "#33",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Contrôler le stock à l'ajout, à la commande et dans l'admin",
-    "verdict": "Verdict à confirmer par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
+    "verdict": "Accepté, confirmé par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
     "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#112",
     "erreurIA": false
@@ -1661,7 +1677,7 @@
     "cle": "#32",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Afficher le prix TTC dans la recherche",
-    "verdict": "Verdict à confirmer par Maxime : test vu rouge puis vert, 185 tests",
+    "verdict": "Accepté, confirmé par Maxime : test vu rouge puis vert, 185 tests",
     "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#117",
     "erreurIA": false
@@ -1738,7 +1754,7 @@
     "cle": "#30",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Livraison gratuite dès 50 euros inclus, après remise",
-    "verdict": "Verdict à confirmer par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
+    "verdict": "Accepté, confirmé par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
     "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#102",
     "erreurIA": false
@@ -1778,7 +1794,7 @@
     "cle": "#29",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Un seul code promo, recalculé côté serveur",
-    "verdict": "Verdict à confirmer par Maxime : 25 tests vus rouges puis verts, 144 au total",
+    "verdict": "Accepté, confirmé par Maxime : 25 tests vus rouges puis verts, 144 au total",
     "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#100",
     "erreurIA": false
@@ -1816,7 +1832,7 @@
     "cle": "#28",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Additionner les quantités du panier",
-    "verdict": "Verdict à confirmer par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
+    "verdict": "Corrigé, confirmé par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
     "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#99",
     "erreurIA": true
@@ -1854,7 +1870,7 @@
     "cle": "#27",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Corriger le tri par prix, test d'abord",
-    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
+    "verdict": "Accepté, confirmé par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
     "temps": "20 min → agent 1 min, humain non mesuré",
     "ref": "#80",
     "erreurIA": false
@@ -1892,7 +1908,7 @@
     "cle": "#26",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Afficher tous les montants avec deux décimales",
-    "verdict": "Verdict à confirmer par Maxime : 18 tests vus rouges puis verts, 163 au total",
+    "verdict": "Accepté, confirmé par Maxime : 18 tests vus rouges puis verts, 163 au total",
     "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#111",
     "erreurIA": false
@@ -2117,7 +2133,7 @@
     "cle": "#20",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Empêcher un produit inexistant de faire tomber le serveur",
-    "verdict": "Verdict à confirmer par Maxime : 12 tests vus rouges puis verts, 89 au total",
+    "verdict": "Accepté, confirmé par Maxime : 12 tests vus rouges puis verts, 89 au total",
     "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#87",
     "erreurIA": false
@@ -2385,7 +2401,7 @@
     "cle": "#13",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Relire le prix du panier côté serveur et valider la quantité",
-    "verdict": "Verdict à confirmer par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
+    "verdict": "Accepté, confirmé par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
     "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#88",
     "erreurIA": false
@@ -2423,7 +2439,7 @@
     "cle": "#12",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Extraire le calcul du panier dans une fonction pure testée",
-    "verdict": "Verdict à confirmer par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
+    "verdict": "Accepté, confirmé par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
     "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
     "ref": "#85",
     "erreurIA": false
@@ -2498,7 +2514,7 @@
     "cle": "#10",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Écrire les tests de caractérisation du panier, des codes promo et de la commande",
-    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
+    "verdict": "Accepté, confirmé par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
     "temps": "2 à 4 h (taille de l'issue) → agent 2 min avec la review de #63 à #67, humain non mesuré",
     "ref": "#79",
     "erreurIA": false
@@ -2798,7 +2814,7 @@
     "cle": "#2",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé",
-    "verdict": "Verdict à confirmer par Maxime, qui a fourni le coût, l'intégration et la fiabilité et validé la règle sur les données. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
+    "verdict": "Corrigé, confirmé par Maxime, qui a fourni le coût, l'intégration et la fiabilité et validé la règle sur les données. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
     "temps": "30 min à 1 h (taille de l'issue) → agent 2 min avec #1, humain non mesuré",
     "ref": "#78",
     "erreurIA": true
@@ -2835,7 +2851,7 @@
     "cle": "#1",
     "outil": "Claude Code, Opus 5.5, medium",
     "demande": "Faire le point sur le dépôt, les issues et les PR, puis créer le carnet",
-    "verdict": "Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises",
+    "verdict": "Accepté, confirmé par Maxime : commité sans modification, colonnes de l'énoncé reprises",
     "temps": "10-15 min → agent 2 min avec #2, humain non mesuré",
     "ref": "#77",
     "erreurIA": false
@@ -2847,7 +2863,7 @@
    "cle": "#1",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Faire le point sur le dépôt, les issues et les PR, puis créer le carnet",
-   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, colonnes de l'énoncé reprises",
+   "verdict": "Accepté, confirmé par Maxime : commité sans modification, colonnes de l'énoncé reprises",
    "temps": "10-15 min → agent 2 min avec #2, humain non mesuré",
    "ref": "#77",
    "erreurIA": false
@@ -2856,7 +2872,7 @@
    "cle": "#2",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Rédiger `AGENTS.md` à partir de l'issue et de l'énoncé",
-   "verdict": "Verdict à confirmer par Maxime, qui a fourni le coût, l'intégration et la fiabilité et validé la règle sur les données. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
+   "verdict": "Corrigé, confirmé par Maxime, qui a fourni le coût, l'intégration et la fiabilité et validé la règle sur les données. L'IA avait écrit « plan étudiant gratuit » alors que « gratuit » n'avait pas été dit, retiré avant le commit",
    "temps": "30 min à 1 h (taille de l'issue) → agent 2 min avec #1, humain non mesuré",
    "ref": "#78",
    "erreurIA": true
@@ -2874,7 +2890,7 @@
    "cle": "#10",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Écrire les tests de caractérisation du panier, des codes promo et de la commande",
-   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
+   "verdict": "Accepté, confirmé par Maxime : commité sans modification, 63 tests verts, 10 modifications volontaires de `server.js` toutes détectées",
    "temps": "2 à 4 h (taille de l'issue) → agent 2 min avec la review de #63 à #67, humain non mesuré",
    "ref": "#79",
    "erreurIA": false
@@ -2883,7 +2899,7 @@
    "cle": "#27",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Corriger le tri par prix, test d'abord",
-   "verdict": "Accepté, à confirmer par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
+   "verdict": "Accepté, confirmé par Maxime : commité sans modification, test vu rouge puis vert, 37 tests verts. Un second test figeait le même bug sans le signaler, trouvé en relançant la suite",
    "temps": "20 min → agent 1 min, humain non mesuré",
    "ref": "#80",
    "erreurIA": false
@@ -2892,7 +2908,7 @@
    "cle": "Review #63 à #67",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Relire les PR de Simon",
-   "verdict": "Accepté, à confirmer par Maxime : le harnais dépend du `data/` local, prouvé en changeant un stock. Fausse alerte de l'IA sur #72 (« supprime la CI ») : elle avait lu une sortie tronquée, écartée en vérifiant les fichiers de la PR",
+   "verdict": "Accepté, confirmé par Maxime : le harnais dépend du `data/` local, prouvé en changeant un stock. Fausse alerte de l'IA sur #72 (« supprime la CI ») : elle avait lu une sortie tronquée, écartée en vérifiant les fichiers de la PR",
    "temps": "non estimé → agent 2 min avec #10, humain non mesuré",
    "ref": "commentaires sur les PR",
    "erreurIA": true
@@ -2901,7 +2917,7 @@
    "cle": "#12",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Extraire le calcul du panier dans une fonction pure testée",
-   "verdict": "Verdict à confirmer par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
+   "verdict": "Accepté, confirmé par Maxime : 77 tests verts, 22 comparaisons identiques entre l'ancien et le nouveau code. Le harnais ne copiait pas `lib/`, vu par les tests",
    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#85",
    "erreurIA": false
@@ -2910,7 +2926,7 @@
    "cle": "#20",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Empêcher un produit inexistant de faire tomber le serveur",
-   "verdict": "Verdict à confirmer par Maxime : 12 tests vus rouges puis verts, 89 au total",
+   "verdict": "Accepté, confirmé par Maxime : 12 tests vus rouges puis verts, 89 au total",
    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#87",
    "erreurIA": false
@@ -2919,7 +2935,7 @@
    "cle": "#13",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Relire le prix du panier côté serveur et valider la quantité",
-   "verdict": "Verdict à confirmer par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
+   "verdict": "Accepté, confirmé par Maxime : 24 tests vus rouges puis verts, 126 au total. La borne de 99 est un choix de l'IA, à valider en groupe",
    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#88",
    "erreurIA": false
@@ -2928,7 +2944,7 @@
    "cle": "#28",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Additionner les quantités du panier",
-   "verdict": "Verdict à confirmer par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
+   "verdict": "Corrigé, confirmé par Maxime : 130 tests verts. L'IA avait effacé deux tests en éditant le fichier (128 au lieu de 130 attendus), vu au compte des tests et corrigé avant le commit",
    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#99",
    "erreurIA": true
@@ -2937,7 +2953,7 @@
    "cle": "#29",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Un seul code promo, recalculé côté serveur",
-   "verdict": "Verdict à confirmer par Maxime : 25 tests vus rouges puis verts, 144 au total",
+   "verdict": "Accepté, confirmé par Maxime : 25 tests vus rouges puis verts, 144 au total",
    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#100",
    "erreurIA": false
@@ -2946,7 +2962,7 @@
    "cle": "#30",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Livraison gratuite dès 50 euros inclus, après remise",
-   "verdict": "Verdict à confirmer par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
+   "verdict": "Accepté, confirmé par Maxime : règle décidée par le groupe, 5 tests vus rouges puis verts, 148 au total",
    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#102",
    "erreurIA": false
@@ -2955,7 +2971,7 @@
    "cle": "#26",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Afficher tous les montants avec deux décimales",
-   "verdict": "Verdict à confirmer par Maxime : 18 tests vus rouges puis verts, 163 au total",
+   "verdict": "Accepté, confirmé par Maxime : 18 tests vus rouges puis verts, 163 au total",
    "temps": "30 min à 1 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#111",
    "erreurIA": false
@@ -2964,7 +2980,7 @@
    "cle": "#33",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Contrôler le stock à l'ajout, à la commande et dans l'admin",
-   "verdict": "Verdict à confirmer par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
+   "verdict": "Accepté, confirmé par Maxime : 19 tests vus rouges puis verts, 185 au total. Le plafond de 99 de #13 est remplacé par le stock",
    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#112",
    "erreurIA": false
@@ -2973,7 +2989,7 @@
    "cle": "Review #89 à #98 et #101",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Relire les PR de Maël, dont sept par un sous-agent",
-   "verdict": "Verdict à confirmer par Maxime : la fuite de #97 a été reproduite avant publication. Le premier script ne supprimait pas la commande et donnait un faux négatif, corrigé",
+   "verdict": "Corrigé, confirmé par Maxime : la fuite de #97 a été reproduite avant publication. Le premier script ne supprimait pas la commande et donnait un faux négatif, corrigé",
    "temps": "non estimé → agent non relevé, humain non mesuré",
    "ref": "commentaires sur les PR",
    "erreurIA": true
@@ -2982,7 +2998,7 @@
    "cle": "#32",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Afficher le prix TTC dans la recherche",
-   "verdict": "Verdict à confirmer par Maxime : test vu rouge puis vert, 185 tests",
+   "verdict": "Accepté, confirmé par Maxime : test vu rouge puis vert, 185 tests",
    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#117",
    "erreurIA": false
@@ -2991,7 +3007,7 @@
    "cle": "#37",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Numéroter les commandes sans doublon",
-   "verdict": "Verdict à confirmer par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
+   "verdict": "Accepté, confirmé par Maxime : 3 tests vus rouges puis verts, 190 au total. Limite signalée dans la PR : supprimer la dernière commande libère son numéro",
    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#118",
    "erreurIA": false
@@ -3000,7 +3016,7 @@
    "cle": "#40",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Passer la TVA à 20 %",
-   "verdict": "Verdict à confirmer par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
+   "verdict": "Accepté, confirmé par Maxime : 34 tests vus rouges puis verts, 194 au total. Taux de 20 % demandé par l'issue, prix HT inchangés, donc prix TTC un peu plus hauts (Modem : 23,80 € devient 23,88 €)",
    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#119",
    "erreurIA": false
@@ -3009,7 +3025,7 @@
    "cle": "Synchronisation de #85 à #119",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Reprendre `main` dans toute la pile après la fusion de #90",
-   "verdict": "Verdict à confirmer par Maxime : un test de #89 (stock en texte) a échoué après la fusion, inversé dans #112 car #33 l'enregistre en entier",
+   "verdict": "Accepté, confirmé par Maxime : un test de #89 (stock en texte) a échoué après la fusion, inversé dans #112 car #33 l'enregistre en entier",
    "temps": "non estimé → agent non relevé, humain non mesuré",
    "ref": "#85 à #119",
    "erreurIA": false
@@ -3018,7 +3034,7 @@
    "cle": "#36",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Écrire les données de façon atomique et vérifier les JSON au démarrage",
-   "verdict": "Verdict à confirmer par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
+   "verdict": "Corrigé, confirmé par Maxime : 229 tests verts, 3 modifications volontaires détectées. Erreur de l'IA : ses tests de démarrage laissaient un serveur sur le port 8080, identifié par son dossier avant d'être arrêté, tests corrigés",
    "temps": "1 à 2 h (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#120",
    "erreurIA": true
@@ -3027,7 +3043,7 @@
    "cle": "#86",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Échapper les valeurs du panier",
-   "verdict": "Verdict à confirmer par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
+   "verdict": "Accepté, confirmé par Maxime : 2 tests vus rouges puis verts, 235 au total. 4 tests passaient déjà grâce à #13",
    "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
    "ref": "#121",
    "erreurIA": false
@@ -3036,7 +3052,7 @@
    "cle": "Signature des commits",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Vérifier la remarque de Maël sur #85",
-   "verdict": "Verdict à confirmer par Maxime : un hook Git ajoutait `Signed-off-by: jmichel`, l'identité locale du dépôt, et l'IA ne l'avait pas vu. Trois commits de `main` la gardent (#77, #79, #80), les nouveaux commits portent la bonne identité",
+   "verdict": "Accepté, confirmé par Maxime : un hook Git ajoutait `Signed-off-by: jmichel`, l'identité locale du dépôt, et l'IA ne l'avait pas vu. Trois commits de `main` la gardent (#77, #79, #80), les nouveaux commits portent la bonne identité",
    "temps": "non estimé → agent non relevé, humain non mesuré",
    "ref": "#85",
    "erreurIA": true
@@ -3045,7 +3061,7 @@
    "cle": "Review #103 à #110 et #113 à #115",
    "outil": "Claude Code, Opus 5.5, medium",
    "demande": "Relire les PR de Maël avec un sous-agent",
-   "verdict": "Verdict à confirmer par Maxime : trois PR à corriger (#113, #114, #115), points revérifiés en lecture avant publication, couleurs mesurées par le sous-agent seulement",
+   "verdict": "Accepté, confirmé par Maxime : trois PR à corriger (#113, #114, #115), points revérifiés en lecture avant publication, couleurs mesurées par le sous-agent seulement",
    "temps": "non estimé → agent non relevé, humain non mesuré",
    "ref": "commentaires sur les PR",
    "erreurIA": false
@@ -3432,10 +3448,28 @@
    "cle": "#124",
    "outil": "Claude Code, Opus 5.5, effort à compléter par Maxime",
    "demande": "Construire un support d'oral interactif : graphe 3D des tickets dans `support/`",
-   "verdict": "Verdict à confirmer par Maxime. Dépendances limitées à `support/` : React, `react-force-graph-3d` (demandé par Maxime), three.js et `three-spritetext` pour les étiquettes, Vite pour le build, versions de plus de deux semaines. Erreurs de l'IA relevées sur capture : `font-stretch` fusionné par le minifieur dans un raccourci `font` invalide (tailles perdues), et une capture à 390 px trompeuse car Chrome sans interface impose 500 px",
+   "verdict": "Corrigé, confirmé par Maxime. Dépendances limitées à `support/` : React, `react-force-graph-3d` (demandé par Maxime), three.js et `three-spritetext` pour les étiquettes, Vite pour le build, versions de plus de deux semaines. Erreurs de l'IA relevées sur capture : `font-stretch` fusionné par le minifieur dans un raccourci `font` invalide (tailles perdues), et une capture à 390 px trompeuse car Chrome sans interface impose 500 px",
    "temps": "2 à 4 h (taille de l'issue) → agent non relevé, humain non mesuré",
-   "ref": "PR à venir",
+   "ref": "#125",
    "erreurIA": false
+  },
+  {
+   "cle": "#62",
+   "outil": "Claude Code, Opus 5.5, effort à compléter par Maxime",
+   "demande": "Réécrire le README : installer, configurer, lancer, tester",
+   "verdict": "Corrigé, confirmé par Maxime. Erreur de l'IA relevée par Maël : « Node.js 22.12 ou plus récent » alors que `engines` n'accepte que Node 22",
+   "temps": "< 30 min (taille de l'issue) → agent non relevé, humain non mesuré",
+   "ref": "#126",
+   "erreurIA": true
+  },
+  {
+   "cle": "Regroupement de #93 à #115",
+   "outil": "Claude Code, Opus 5.5, effort à compléter par Maxime",
+   "demande": "Fusionner la pile de Maël avec `main` en un seul commit",
+   "verdict": "Corrigé, confirmé par Maxime. Une simulation PR par PR donnait un conflit à 16 étapes sur 18. 582 tests verts et une commande passée sur le site ; relu par Maël et Simon avant la fusion. Erreur de l'IA : la branche a été annoncée sur #93 alors que le push avait échoué, corrigé ensuite",
+   "temps": "non estimé → agent non relevé, humain non mesuré",
+   "ref": "#93",
+   "erreurIA": true
   }
  ]
 }
