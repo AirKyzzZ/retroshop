@@ -74,7 +74,7 @@ describe('demarrage', () => {
     } catch (e) {
       erreur = e;
     }
-    expect(erreur?.message).toMatch(new RegExp('Fichier illisible : .*data/' + nom));
+    expect(erreur?.message).toMatch(new RegExp('Fichier illisible : .*data[/\\\\]' + nom.replace('.', '\\.')));
   });
 });
 
