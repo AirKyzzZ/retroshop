@@ -5,7 +5,7 @@
 
 ## 1. Écart entre temps estimé et temps réel
 
-Calculé à partir de `CARNET.md` (73 lignes au 2026-12-14).
+Calculé à partir de `CARNET.md` (74 lignes au 2026-12-14).
 
 | Lot | Estimé | Réel (agent) | Réel (humain) |
 |---|---|---|---|
@@ -70,9 +70,9 @@ Toutes sont tirées des PR, pas reconstituées.
 ## 3. Réponses aux 6 questions de l'annexe
 
 Questions de l'énoncé (page « Modèles du carnet et du bilan »). Les réponses 2 et 4 sont les
-sections 2 et 1 ci-dessus. Pour les autres, chacun répond pour soi. Les réponses de Simon ont été
-rédigées avec l'IA à partir du carnet et des PR, puis doivent être relues par lui ; les éléments
-entre parenthèses renvoient aux tickets qui les prouvent.
+sections 2 et 1 ci-dessus. Pour les autres, chacun répond pour soi. Les réponses de Simon et de Maël
+ont été rédigées avec l'IA à partir du carnet et des PR ; celles de Simon doivent encore être relues
+par lui. Les éléments entre parenthèses renvoient aux tickets qui les prouvent.
 
 1. **Qu'est-ce que l'IA a le mieux fait, et pourquoi ?**
    - *Maxime :* les tests écrits avant les corrections. Un test vu rouge puis vert se vérifie
@@ -81,7 +81,11 @@ entre parenthèses renvoient aux tickets qui les prouvent.
    - *Simon :* les tests de caractérisation (#9, 37 tests) et le script `repro-audit.js` : des
      tâches longues et répétitives dont le résultat se vérifie mécaniquement, le test passe ou non.
      Sa limite : en relecture, deux tests de #9 figeaient un bug sans le préfixe `current behaviour`.
-   - *Maël :* à compléter.
+   - *Maël :* le travail mécanique dont le résultat se vérifie par une commande : garder 18 PR
+     empilées à jour avec `main`, calculer les contrastes WCAG dans un test plutôt qu'à l'œil (#56),
+     vérifier les données octet par octet avant le passage en UTF-8 (#38). Sa limite : quand elle ne
+     lance pas la vérification, elle se trompe avec le même aplomb. Elle a annoncé Prettier propre à
+     cause d'une sortie filtrée.
 2. **Quelles ont été ses deux erreurs les plus instructives, et comment les avez-vous détectées ?**
    Le test des antislashs qui ne testait rien (#47), vu en relecture par Maël, et la XSS réintroduite
    par une fusion (#15 sur #17), vue par les tests de `main`. Détail et autres cas en section 2.
@@ -91,7 +95,9 @@ entre parenthèses renvoient aux tickets qui les prouvent.
      (mes 17 lignes sont confirmées par moi, et le temps est « non mesuré » plutôt qu'estimé), les
      secrets et les données personnelles dans un prompt, et la fusion d'une PR sans l'approbation
      d'un pair.
-   - *Maël :* à compléter.
+   - *Maël :* les décisions de groupe (le formulaire de contact #41 et les suppressions de fichiers
+     #48 sont restés « à valider », et j'ai choisi moi-même comment fusionner ma pile), les verdicts
+     du carnet (#131), la fusion d'une PR et la suppression d'une branche partagée.
 4. **Quel écart y a-t-il eu entre le temps estimé et le temps réel ?**
    L'agent va beaucoup plus vite que l'estimation (1 h 25 pour 22 tickets estimés à 9 h 30 au moins),
    mais le temps humain n'a pas été mesuré : l'écart réel n'est pas calculable. Détail en section 1.
@@ -102,11 +108,15 @@ entre parenthèses renvoient aux tickets qui les prouvent.
      « prêtes à fusionner » sans regarder leur branche cible, et trois de mes verdicts du carnet
      étaient mal classés jusqu'à ce que Maxime et Maël le relèvent. Et préférer des tickets
      indépendants aux piles : #73, #75 et #99 ont pris trois jours à fusionner.
-   - *Maël :* à compléter.
+   - *Maël :* des lots plus petits, fusionnés au fil de l'eau. « Fais toutes les issues qui me sont
+     attribuées » a donné 22 PR empilées, une vingtaine de conflits à chaque rebase, et pour finir le
+     regroupement dans #93. Et demander la commande et son résultat plutôt qu'un « c'est bon ».
 6. **Y a-t-il des parties de votre dépôt que vous ne savez pas expliquer ? Lesquelles ?**
    - *Maxime :* à compléter après relecture du brief.
    - *Simon :* **à compléter par Simon.** Cette réponse ne peut venir que de lui.
-   - *Maël :* à compléter.
+   - *Maël :* la liste de rebase écrite à la main pour la pile (`--update-refs` ne suit pas une
+     branche dont la pointe sort de la pile), et pourquoi la CSP de #107 n'a pas encore de
+     `script-src`. Je relis les deux avant l'oral.
 
 ## 4. Note sur l'usage de l'IA
 
