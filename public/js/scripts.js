@@ -28,7 +28,7 @@ function MM_swapImage() { //v3.0
 }
 
 // ---- texte defilant dans la barre d'etat ----
-var texte = "   *** Bienvenue sur MEGASHOP 2000 *** Le N1 de l'informatique pas chere *** Livraison gratuite *** ";
+var texte = "   *** Bienvenue sur MEGASHOP 2000 *** Le N1 de l'informatique pas chere *** ";
 var pos = 0;
 function defile() {
   window.status = texte.substring(pos, texte.length) + texte.substring(0, pos);

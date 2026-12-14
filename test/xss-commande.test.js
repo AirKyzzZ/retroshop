@@ -54,12 +54,11 @@ describe('commande et XSS', () => {
     expect(html).not.toContain(CHARGE);
   });
 
-  it('la fiche produit echappe un stock saisi dans l\'admin', async () => {
+  it('la fiche produit n\'affiche pas un stock refuse par l\'admin', async () => {
     const session = await connexionAdmin(server, 'admin123');
     await actionAdmin(server, session, { action: 'stock', id: '1', val: CHARGE });
     const res = await fetch(server.url + '/?page=produit&id=1');
     const html = Buffer.from(await res.arrayBuffer()).toString('latin1');
     expect(html).not.toContain(CHARGE);
-    expect(html).toContain('(&lt;script&gt;alert(1)&lt;/script&gt; disponibles)');
   });
 });

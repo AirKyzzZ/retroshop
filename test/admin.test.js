@@ -137,7 +137,7 @@ describe('actions', () => {
   it('accepte une action valide', async () => {
     const { cookie, csrf } = await seConnecter();
     expect((await post({ action: 'stock', id: '1', val: '7', csrf }, cookie)).status).toBe(302);
-    expect(produits()[0].stock).toBe('7');
+    expect(produits()[0].stock).toBe(7);
     expect((await post({ action: 'supprimer', id: '1', csrf }, cookie)).status).toBe(302);
     expect(commandes().map((c) => c.id)).toEqual([2, 3]);
   });
