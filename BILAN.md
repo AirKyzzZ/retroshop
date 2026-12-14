@@ -69,30 +69,37 @@ Toutes sont tirées des PR, pas reconstituées.
 ## 3. Réponses aux 6 questions de l'annexe
 
 Questions de l'énoncé (page « Modèles du carnet et du bilan »). Les réponses 2 et 4 sont les
-sections 2 et 1 ci-dessus. Les autres sont des jugements : **à rédiger par nous trois**, en 1 à 2
-phrases avec un exemple. Les éléments entre crochets viennent du carnet et des PR.
+sections 2 et 1 ci-dessus. Pour les autres, chacun répond pour soi. Les réponses de Simon ont été
+rédigées avec l'IA à partir du carnet et des PR, puis doivent être relues par lui ; les éléments
+entre parenthèses renvoient aux tickets qui les prouvent.
 
 1. **Qu'est-ce que l'IA a le mieux fait, et pourquoi ?**
-   *À rédiger.* Éléments : tests de caractérisation écrits d'abord, puis vus rouges avant le
-   correctif (#9 : 37 tests verts, #10 : 63) ; reproductions rejouables du
-   script `repro-audit.js` ; relecture des PR avec les tests lancés sur chaque branche.
-2. **Quelles ont été ses deux erreurs les plus instructives, et comment les avez-vous détectées ?**
-   Voir la section 2 (7 cas). Les deux les plus instructives à retenir : le test `String.raw` qui ne
-   testait rien (#47) et la XSS réintroduite par une fusion (#15 sur #17).
+   - *Maxime :* les tests écrits avant les corrections. Un test vu rouge puis vert se vérifie
+     facilement, donc on n'a pas à croire l'IA sur parole (#10 : 10 modifications volontaires de
+     `server.js`, toutes détectées).
+   - *Simon :* les tests de caractérisation (#9, 37 tests) et le script `repro-audit.js` : des
+     tâches longues et répétitives dont le résultat se vérifie mécaniquement, le test passe ou non.
+     Sa limite : en relecture, deux tests de #9 figeaient un bug sans le préfixe `current behaviour`.
+   - *Maël :* à compléter.
 3. **Qu'avez-vous décidé de ne jamais lui confier ?**
-   *À rédiger.* Éléments : `AGENTS.md` interdit les secrets et données personnelles dans un prompt, la
-   modification de `data/`, les tests affaiblis et les temps ou verdicts inventés dans `CARNET.md` ;
-   les verdicts du carnet restent « à confirmer » par la personne concernée.
-4. **Quel écart y a-t-il eu entre le temps estimé et le temps réel ?**
-   Voir la section 1 : non calculable tant que les temps humains ne sont pas saisis.
+   - *Maxime :* la validation finale, les verdicts et les temps du carnet, et les secrets.
+   - *Simon :* les verdicts et les temps humains du carnet, que `AGENTS.md` interdit d'inventer
+     (mes 17 lignes sont confirmées par moi, et le temps est « non mesuré » plutôt qu'estimé), les
+     secrets et les données personnelles dans un prompt, et la fusion d'une PR sans l'approbation
+     d'un pair.
+   - *Maël :* à compléter.
 5. **Que changeriez-vous dans votre façon de lui demander les choses ?**
-   *À rédiger.* Éléments : l'IA a déclaré des PR « prêtes » sans vérifier leur branche cible
-   (section 2, point 3) ; demander la commande de vérification plutôt que le constat ; piles de PR
-   plutôt qu'un ticket à la fois (trois jours pour fusionner #73, #75 et #99).
+   - *Maxime :* demander la preuve (une commande et son résultat) plutôt qu'une affirmation, et
+     éviter les longues piles de PR, qui nous ont coûté beaucoup de conflits.
+   - *Simon :* demander la commande de vérification plutôt que le constat : l'IA a déclaré six PR
+     « prêtes à fusionner » sans regarder leur branche cible, et trois de mes verdicts du carnet
+     étaient mal classés jusqu'à ce que Maxime et Maël le relèvent. Et préférer des tickets
+     indépendants aux piles : #73, #75 et #99 ont pris trois jours à fusionner.
+   - *Maël :* à compléter.
 6. **Y a-t-il des parties de votre dépôt que vous ne savez pas expliquer ? Lesquelles ?**
-   *À rédiger par chacun, honnêtement.* Éléments à considérer : les expressions de
-   `lib/validation.js` (#95), la table de jetons en mémoire de #97, la session et le jeton CSRF de #15,
-   le script `scripts/measure.js`.
+   - *Maxime :* à compléter après relecture du brief.
+   - *Simon :* **à compléter par Simon.** Cette réponse ne peut venir que de lui.
+   - *Maël :* à compléter.
 
 ## 4. Note sur l'usage de l'IA
 
