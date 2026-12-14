@@ -176,3 +176,87 @@ Les deux sont demandés dans `OLD/NOTES.txt`.
   des obligations PCI DSS. Le paiement par chèque est conservé. **Piste :** un prestataire de
   paiement avec page hébergée (Stripe Checkout, ou l'offre de la banque), pour que les numéros de
   carte ne passent jamais par le serveur.
+
+## Images redimensionnées ([#52](https://github.com/AirKyzzZ/retroshop/issues/52))
+
+| Fichier | Avant | Après |
+|---|---|---|
+| Photos produits (10) | 1000×750, 490 à 573 Ko chacune | 400×300 (×2 de l'affichage), JPEG qualité 80 (mozjpeg), 8 à 9 Ko |
+| Bannière | PNG 1600×176, 350 Ko | WebP 1560×176 (×2 de 780×88), 50 Ko |
+
+Conversion faite une fois avec `sharp` 0.34, hors du projet (aucune dépendance ajoutée). Les
+originaux restent dans l'historique Git (`git show 78ac78e:public/img/produits/p1.jpg`).
+
+Mesure avec `npm run measure -- HEAD` sur la branche de ce ticket, le 2026-12-03, même
+machine et mêmes conditions que « Avant » (la compression de #57 est incluse) :
+
+| Page et mode | Poids avant | Poids après | LCP avant | LCP après |
+|---|---|---|---|---|
+| accueil desktop | 2062 Ko | 115 Ko | 0.28 s | 0.28 s |
+| accueil mobile | 2062 Ko | 115 Ko | 0.94 s | 0.93 s |
+| catalogue desktop | 5884 Ko | 178 Ko | 2.77 s | 0.53 s |
+| catalogue mobile | 5884 Ko | 178 Ko | 34.50 s | 2.23 s |
+| produit desktop | 966 Ko | 96 Ko | 1.24 s | 0.51 s |
+| produit mobile | 966 Ko | 96 Ko | 6.52 s | 1.85 s |
+| panier desktop | 398 Ko | 89 Ko | 0.28 s | 0.28 s |
+| panier mobile | 398 Ko | 89 Ko | 0.93 s | 0.94 s |
+
+Le catalogue passe de 5884 Ko à 178 Ko. La requête en erreur désormais signalée par page
+est `/favicon.ico`, qui n'existe pas et répond 404 depuis #39.
+
+## Mise en page responsive ([#55](https://github.com/AirKyzzZ/retroshop/issues/55))
+
+Les tableaux de présentation sont remplacés par grid et flexbox, et la navigation en boutons
+image par du texte. Les tableaux restants sont des tableaux de données (panier, administration).
+
+Dans Chrome en émulation mobile de 375 px, la largeur du document passe de 781 px (page
+dézoomée) à 375 px sur les dix écrans vérifiés : accueil, catalogue, fiche produit, panier,
+commande, recherche, livre d'or, contact, connexion et tableau de bord admin. Aucun
+défilement horizontal, aucune erreur JavaScript.
+
+Les trois colonnes s'empilent à partir de 780 px, la largeur du site. Vérifié sur accueil,
+catalogue, fiche produit et panier à 375, 601, 640, 700, 780, 781, 800 et 1000 px : aucun
+défilement horizontal, aucun prix du catalogue coupé (colonne de texte du catalogue : 166 px au
+plus étroit).
+
+| Page | Avant (375 px) | Après (375 px) |
+|---|---|---|
+| accueil | ![accueil avant](docs/captures/accueil-avant.png) | ![accueil après](docs/captures/accueil-apres.png) |
+| catalogue | ![catalogue avant](docs/captures/catalogue-avant.png) | ![catalogue après](docs/captures/catalogue-apres.png) |
+| panier | ![panier avant](docs/captures/panier-avant.png) | ![panier après](docs/captures/panier-apres.png) |
+
+## Accessibilité de base (#56)
+
+### Corrections
+
+- `ALT` sur toutes les images : texte du bouton pour la navigation, nom du produit pour les
+  photos, texte du badge pour les logos, `ALT=""` pour les images décoratives (spacer, panneau
+  travaux).
+- `LABEL` associé à chaque champ (commande, livre d'or, quantité, code promo, recherche, admin) ;
+  le champ de stock de l'admin a un label lisible par les lecteurs d'écran seulement.
+- `<HTML LANG="fr">`, lien d'évitement « Aller au contenu » visible au focus clavier, contour de
+  focus de 3 px sur les liens et les champs.
+- Contraste AA (4,5:1) du texte, ratios WCAG calculés par `test/accessibilite.test.js` :
+
+| Texte | Fond | Avant | Après |
+|---|---|---|---|
+| erreurs `.rouge` | contenu `#003399` | `#ff0000` : 2,7 | `#ff9999` : 5,3 |
+| bandeau et « promo du jour » blanc | `#ff0000` → `#b00000` | 4,0 | 7,4 |
+| bandeau et « promo du jour » jaune | `#ff0000` → `#b00000` | 3,7 | 6,9 |
+| lien survolé | jaune `#ffff00` | `#ff0000` : 3,7 | `#990000` : 8,3 |
+
+Les autres couples (texte blanc, liens jaunes et orange, vert, gris du pied de page) passaient
+déjà et sont vérifiés par le même test.
+
+### Lighthouse accessibilité (score sur 100)
+
+| Page | Avant (état initial, desktop) | Après |
+|---|---|---|
+| accueil | 43 | à mesurer |
+| catalogue | 43 | à mesurer |
+| produit | 45 | à mesurer |
+| panier | 45 | à mesurer |
+
+Colonne « Après » à remplir avec `npm run measure` (Lighthouse 13.6.0, même méthode que
+l'état initial). Elle n'a pas été mesurée dans la session qui a fait #56 : le téléchargement
+de Lighthouse par `npx` y était bloqué.

@@ -13,21 +13,25 @@ beforeAll(async () => {
 });
 afterAll(() => stopServer(server));
 
-const get = (chemin, cookie) => fetch(server.url + chemin, {
-  redirect: 'manual',
-  headers: cookie ? { Cookie: cookie } : {},
-});
+const get = (chemin, cookie) =>
+  fetch(server.url + chemin, {
+    redirect: 'manual',
+    headers: cookie ? { Cookie: cookie } : {},
+  });
 
 // requete sans la normalisation d'URL faite par fetch
-const statutBrut = (chemin) => new Promise((resolve, reject) => {
-  http.get({ host: '127.0.0.1', port: new URL(server.url).port, path: chemin }, (res) => {
-    res.resume();
-    resolve(res.statusCode);
-  }).on('error', reject);
-});
+const statutBrut = (chemin) =>
+  new Promise((resolve, reject) => {
+    http
+      .get({ host: '127.0.0.1', port: new URL(server.url).port, path: chemin }, (res) => {
+        res.resume();
+        resolve(res.statusCode);
+      })
+      .on('error', reject);
+  });
 
 describe('cookies', () => {
-  it('garde le panier d\'une requete a la suivante', async () => {
+  it("garde le panier d'une requete a la suivante", async () => {
     const ajout = await get('/?page=ajout&id=1&qte=2');
     const cookie = ajout.headers.get('set-cookie').split(';')[0];
     expect(cookie).toBe('panier=1%3A2'); // le prix n'est plus dans le cookie depuis #13
@@ -72,7 +76,7 @@ describe('URL et formulaires', () => {
     expect((await get('/')).status).toBe(200);
   });
 
-  it('decode les formulaires POST et ecrit l\'annee sur quatre chiffres', async () => {
+  it("decode les formulaires POST et ecrit l'annee sur quatre chiffres", async () => {
     await fetch(server.url + '/?page=livredor_ajout', {
       method: 'POST',
       redirect: 'manual',
@@ -82,13 +86,16 @@ describe('URL et formulaires', () => {
     const message = JSON.parse(fs.readFileSync(server.dir + '/data/livredor.json', 'utf8')).pop();
     expect(message.nom).toBe('Jean Test');
     expect(message.message).toBe('a=b&c');
-    expect(message.date.split('/')[2]).toBe(String(new Date().getFullYear()));
+    // date en ISO 8601 depuis #31 : l'annee vient en premier
+    expect(message.date.split('-')[0]).toBe(String(new Date().getFullYear()));
   });
 });
 
 describe('API depreciees', () => {
   it('le code ne les utilise plus', () => {
-    const code = fs.readFileSync('server.js', 'utf8') + fs.readFileSync('public/js/scripts.js', 'utf8');
+    // public/js/scripts.js a disparu avec #54 : on lit les scripts qui restent
+    const scripts = fs.existsSync('public/js') ? fs.readdirSync('public/js').map((f) => 'public/js/' + f) : [];
+    const code = ['server.js', ...scripts].map((f) => fs.readFileSync(f, 'utf8')).join('');
     expect(code).not.toMatch(/url\.parse|querystring|\bunescape\(|\bescape\(|getYear/);
   });
 

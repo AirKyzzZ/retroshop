@@ -6,7 +6,7 @@ Boutique en ligne de matériel informatique écrite en 2004, reprise pour le mod
 
 ## Prérequis
 
-- Node.js 22.12 ou plus récent (voir `engines` dans `package.json`)
+- Node.js 22, à partir de la 22.12 (voir `engines` dans `package.json`)
 - npm, fourni avec Node.js
 
 ## Installer et lancer
@@ -17,6 +17,15 @@ npm start
 ```
 
 Le site répond sur http://localhost:8080.
+
+## Configuration
+
+Deux variables d'environnement facultatives :
+
+- `PORT` : port d'écoute (8080 par défaut)
+- `DATA_DIR` : dossier des données (`data/` par défaut)
+
+Les réglages de la boutique (TVA, frais de port, seuil de port offert, codes promo) sont dans `lib/config.js`.
 
 ## Administration
 
@@ -45,6 +54,14 @@ npm test
 ```
 
 Arrêter le site avant : les tests lancent leur propre serveur sur une copie isolée de `data/`. Ils tournent aussi en CI à chaque push et à chaque PR.
+
+Le style est vérifié par ESLint et Prettier :
+
+```sh
+npm run lint
+npm run format:check
+npm run format          # reformate les fichiers
+```
 
 ## Données de démo
 
