@@ -5,8 +5,12 @@
 // ==========================================================
 var http = require('http');
 var fs = require('fs');
+var stockage = require('./lib/stockage');
 var cartLib = require('./lib/cart');
 var computeCart = cartLib.computeCart;
+var availableStock = cartLib.availableStock;
+var parseStock = cartLib.parseStock;
+var discountFor = cartLib.discountFor;
 var parseQuantity = cartLib.parseQuantity;
 var ttc = cartLib.ttc;
 var path = require('path');
@@ -27,11 +31,17 @@ var ADMIN_PASS = process.env.ADMIN_PASSWORD || '';
 var ESSAIS_MAX = 5; // echecs admin toleres par adresse IP
 var DUREE_BLOCAGE = 15 * 60 * 1000; // puis attente de 15 minutes
 var echecsAdmin = new Map();
+var formatMontant = require('./lib/format').formatMontant;
 var DUREE_SESSION = 60 * 60 * 1000; // une heure
 var sessions = new Map(); // perdues au redemarrage du serveur
 var RACINE_STATIQUE = config.PUBLIC_DIR;
 var CORPS_MAX = config.CORPS_MAX;
 var RECHERCHE_MAX = config.RECHERCHE_MAX;
+var MESSAGES_PROMO = new Map([
+  ['ok', 'Code promo applique.'],
+  ['inconnu', 'Code promo inconnu.'],
+  ['deja', 'Ce code promo est deja applique.'],
+]);
 var nb_visites = 0;
 // En memoire seulement : apres un redemarrage, les deux tables sont vides.
 // confirmations : jeton aleatoire (cookie du client) -> copie de sa commande, pour que
@@ -102,26 +112,31 @@ function compterVisite() {
 //  FONCTIONS (on les a mises en haut c'est plus facile)
 // ----------------------------------------------------------
 function lireProduits() {
-  var contenu = fs.readFileSync(fichierDonnees('produits.json'), 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson(fichierDonnees('produits.json'));
 }
 
 function ecrireProduits(p) {
-  fs.writeFileSync(fichierDonnees('produits.json'), JSON.stringify(p));
+  stockage.writeJson(fichierDonnees('produits.json'), p);
 }
 
 function lireCommandes() {
-  var contenu = fs.readFileSync(fichierDonnees('commandes.json'), 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson(fichierDonnees('commandes.json'));
+}
+
+function prochainId(cmds) {
+  return (
+    cmds.reduce(function (max, c) {
+      return Math.max(max, Number(c.id) || 0);
+    }, 0) + 1
+  );
 }
 
 function ecrireCommandes(c) {
-  fs.writeFileSync(fichierDonnees('commandes.json'), JSON.stringify(c));
+  stockage.writeJson(fichierDonnees('commandes.json'), c);
 }
 
 function lireLivreDor() {
-  var contenu = fs.readFileSync(fichierDonnees('livredor.json'), 'utf8');
-  return JSON.parse(contenu);
+  return stockage.readJson(fichierDonnees('livredor.json'));
 }
 
 function getProduit(id) {
@@ -264,6 +279,21 @@ function repondre(res, html, entetes, statut) {
   }
   res.writeHead(statut || 200, e);
   res.end(Buffer.from(html, 'utf8'));
+}
+
+function messagesStock(cart) {
+  var h = '';
+  for (var i = 0; i < cart.missing.length; i++) {
+    var p = cart.missing[i].product;
+    h =
+      h +
+      '<SPAN CLASS="rouge">Stock insuffisant pour ' +
+      escapeHtml(p.nom) +
+      ' : ' +
+      availableStock(p) +
+      ' disponible(s).</SPAN><BR>\n';
+  }
+  return h;
 }
 
 function proteger(res, traitement) {
@@ -410,42 +440,27 @@ function haut(titre) {
   h = h + '</head>\n';
   h =
     h +
-    '<body BGCOLOR="#000080" TEXT="#FFFFFF" LINK="#FFFF00" VLINK="#FF9900" ALINK="#FF0000" BACKGROUND="/img/bg.gif" LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>\n';
+    '<body BGCOLOR="#000080" TEXT="#FFFFFF" LINK="#FFFF00" VLINK="#FF9900" ALINK="#FF0000" BACKGROUND="/img/bg.gif">\n';
   h = h + '<A HREF="#contenu" CLASS="evitement">Aller au contenu</A>\n';
-  h = h + '<DIV CLASS="centre">\n';
-  h = h + '<TABLE WIDTH=780 BORDER=0 CELLSPACING=0 CELLPADDING=0 BGCOLOR=#000080>\n';
-  h =
-    h + '<TR><TD COLSPAN=3><IMG SRC="/img/banniere.webp" WIDTH=780 HEIGHT=88 BORDER=0 ALT="MEGASHOP 2000"></TD></TR>\n';
+  h = h + '<DIV CLASS="site">\n';
+  h = h + '<DIV CLASS="entete"><IMG SRC="/img/banniere.webp" WIDTH=780 HEIGHT=88 ALT="MEGASHOP 2000"></DIV>\n';
   h =
     h +
-    '<TR><TD COLSPAN=3 BGCOLOR=#B00000 ALIGN=center><DIV CLASS="bandeau"><B>*** PROMO NOEL : -10% avec le code NOEL10 *** Livraison GRATUITE des 40 euros d\'achat *** Paiement par cheque accepte *** Nouveaux produits toutes les semaines ***</B></DIV></TD></TR>\n';
-  h = h + '<TR>\n';
-  // ---- colonne de gauche (menu) ----
-  h = h + '<TD WIDTH=140 VALIGN=top BGCOLOR=#000066 ALIGN=center><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=accueil"><IMG SRC="/img/nav_accueil.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Accueil"></A><BR><IMG SRC="/img/spacer.gif" WIDTH=1 HEIGHT=6 ALT=""><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=catalogue"><IMG SRC="/img/nav_catalogue.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Catalogue"></A><BR><IMG SRC="/img/spacer.gif" WIDTH=1 HEIGHT=6 ALT=""><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=panier"><IMG SRC="/img/nav_panier.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Mon panier"></A><BR><IMG SRC="/img/spacer.gif" WIDTH=1 HEIGHT=6 ALT=""><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=recherche"><IMG SRC="/img/nav_recherche.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Recherche"></A><BR><IMG SRC="/img/spacer.gif" WIDTH=1 HEIGHT=6 ALT=""><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=livredor"><IMG SRC="/img/nav_livredor.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Livre d\'or"></A><BR><IMG SRC="/img/spacer.gif" WIDTH=1 HEIGHT=6 ALT=""><BR>\n';
-  h =
-    h +
-    '<A HREF="/?page=contact"><IMG SRC="/img/nav_contact.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Contact"></A><BR><BR>\n';
-  h =
-    h +
-    '<IMG SRC="/img/travaux.gif" WIDTH=60 HEIGHT=60 ALT=""><BR><SPAN CLASS="petit jaune">Site en constuction<BR>(certaines pages<BR>peuvent ne pas marcher)</SPAN><BR><BR>\n';
-  h = h + '</TD>\n';
-  // ---- colonne du milieu : debut ----
-  h = h + '<TD WIDTH=470 VALIGN=top BGCOLOR=#003399><TABLE WIDTH=100% CELLPADDING=8><TR><TD ID="contenu">\n';
+    '<DIV CLASS="bandeau"><B>*** PROMO NOEL : -10% avec le code NOEL10 *** Livraison GRATUITE des ' +
+    cartLib.SEUIL_GRATUIT +
+    " euros d'achat *** Paiement par cheque accepte *** Nouveaux produits toutes les semaines ***</B></DIV>\n";
+  h = h + '<DIV CLASS="colonnes">\n';
+  // ---- menu ----
+  h = h + '<NAV CLASS="nav-site">\n';
+  h = h + '<A HREF="/?page=accueil">Accueil</A>\n';
+  h = h + '<A HREF="/?page=catalogue">Catalogue</A>\n';
+  h = h + '<A HREF="/?page=panier">Mon panier</A>\n';
+  h = h + '<A HREF="/?page=recherche">Recherche</A>\n';
+  h = h + '<A HREF="/?page=livredor">Livre d\'or</A>\n';
+  h = h + '<A HREF="/?page=contact">Contact</A>\n';
+  h = h + '</NAV>\n';
+  // ---- contenu : debut ----
+  h = h + '<MAIN CLASS="contenu" ID="contenu">\n';
   h = h + '<SPAN CLASS="grand jaune"><B>&gt;&gt; ' + titre + '</B></SPAN><HR COLOR=#FF0000 WIDTH=100%>\n';
   return h;
 }
@@ -456,22 +471,26 @@ function haut(titre) {
 function bas() {
   // la page en cours sera comptee par envoyer() : le visiteur voit son propre numero
   var h = '';
-  h = h + '</TD></TR></TABLE></TD>\n';
-  // ---- colonne de droite ----
-  h = h + '<TD WIDTH=170 VALIGN=top BGCOLOR=#000066 ALIGN=center><BR>\n';
+  h = h + '</MAIN>\n';
+  // ---- encarts ----
+  h = h + '<ASIDE CLASS="encarts">\n';
   h =
     h +
-    '<TABLE CLASS="promo" BORDER=3 BORDERCOLOR=#FFFF00 CELLPADDING=4 BGCOLOR=#B00000 WIDTH=150><TR><TD ALIGN=center><SPAN CLASS="blanc"><B>PROMO DU JOUR</B></SPAN><BR><IMG SRC="/img/new.gif" WIDTH=32 HEIGHT=16 ALT="Nouveau"><BR><SPAN CLASS="jaune">Modem 56K externe<BR>a saisir !!!</SPAN><BR><A HREF="/?page=produit&id=8"><SPAN CLASS="petit">cliquez ici</SPAN></A></TD></TR></TABLE><BR>\n';
+    '<DIV CLASS="promo-jour promo"><SPAN CLASS="blanc"><B>PROMO DU JOUR</B></SPAN><BR><IMG SRC="/img/new.gif" WIDTH=32 HEIGHT=16 ALT="Nouveau"><BR><SPAN CLASS="jaune">Modem 56K externe<BR>a saisir !!!</SPAN><BR><A HREF="/?page=produit&id=8"><SPAN CLASS="petit">cliquez ici</SPAN></A></DIV>\n';
   h = h + '<SPAN CLASS="vert">Vous etes le visiteur n&deg;<BR><B>' + (nb_visites + 1) + '</B></SPAN><BR><BR>\n';
   h = h + '<SPAN CLASS="petit">Nous sommes le ' + dates.dateLongue() + '</SPAN><BR><BR>\n';
   h =
     h +
-    '<IMG SRC="/img/ie.gif" WIDTH=88 HEIGHT=31 ALT="Best viewed with IE 6.0" LOADING=lazy><BR><IMG SRC="/img/res800.gif" WIDTH=88 HEIGHT=31 ALT="Optimise 800 x 600" LOADING=lazy><BR><IMG SRC="/img/notepad.gif" WIDTH=88 HEIGHT=31 ALT="Made with Notepad" LOADING=lazy><BR>\n';
-  h = h + '</TD></TR>\n';
+    '<IMG SRC="/img/travaux.gif" WIDTH=60 HEIGHT=60 ALT=""><BR><SPAN CLASS="petit jaune">Site en constuction<BR>(certaines pages<BR>peuvent ne pas marcher)</SPAN><BR><BR>\n';
   h =
     h +
-    '<TR><TD COLSPAN=3 BGCOLOR=#000066 ALIGN=center><SPAN CLASS="petit gris">(c) 1999-2004 MEGASHOP 2000 - Tous droits reserves - Site optimise pour Internet Explorer 6 en 800x600 - <A HREF="/?page=mentions">Mentions legales</A> - <A HREF="/?page=admin">.</A></SPAN></TD></TR>\n';
-  h = h + '</TABLE>\n</DIV>\n</body>\n</html>\n';
+    '<IMG SRC="/img/ie.gif" WIDTH=88 HEIGHT=31 ALT="Best viewed with IE 6.0" LOADING=lazy><BR><IMG SRC="/img/res800.gif" WIDTH=88 HEIGHT=31 ALT="Optimise 800 x 600" LOADING=lazy><BR><IMG SRC="/img/notepad.gif" WIDTH=88 HEIGHT=31 ALT="Made with Notepad" LOADING=lazy><BR>\n';
+  h = h + '</ASIDE>\n';
+  h = h + '</DIV>\n';
+  h =
+    h +
+    '<FOOTER CLASS="pied"><SPAN CLASS="petit gris">(c) 1999-2004 MEGASHOP 2000 - Tous droits reserves - <A HREF="/?page=mentions">Mentions legales</A> - <A HREF="/?page=admin">.</A></SPAN></FOOTER>\n';
+  h = h + '</DIV>\n</body>\n</html>\n';
   return h;
 }
 
@@ -573,18 +592,25 @@ function actionAdmin(res, session, f) {
     return;
   }
   if (f.action == 'supprimer') {
-    var cmds = lireCommandes();
-    for (var i = 0; i < cmds.length; i++) {
-      if (cmds[i].id == f.id) {
-        cmds.splice(i, 1);
-      }
-    }
-    ecrireCommandes(cmds);
+    ecrireCommandes(
+      lireCommandes().filter(function (c) {
+        return c.id != f.id;
+      }),
+    );
   } else if (f.action == 'stock') {
+    var valeur = parseStock(f.val);
+    if (valeur == null) {
+      envoyerAdmin(
+        res,
+        '<SPAN CLASS="rouge">Stock invalide : entier positif ou nul attendu.</SPAN> <A HREF="/?page=admin">Retour</A>\n',
+        400,
+      );
+      return;
+    }
     var produits = lireProduits();
     for (var j = 0; j < produits.length; j++) {
       if (produits[j].id == f.id) {
-        produits[j].stock = f.val;
+        produits[j].stock = valeur;
       }
     }
     ecrireProduits(produits);
@@ -604,7 +630,7 @@ function tableauDeBord(session) {
   h = h + '<SPAN CLASS="moyen"><B>Commandes</B></SPAN><BR>\n';
   h =
     h +
-    '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><SPAN CLASS="petit">N&deg;</SPAN></TD><TD><SPAN CLASS="petit">Date</SPAN></TD><TD><SPAN CLASS="petit">Client</SPAN></TD><TD><SPAN CLASS="petit">Total</SPAN></TD><TD><SPAN CLASS="petit">Statut</SPAN></TD><TD>&nbsp;</TD></TR>\n';
+    '<DIV CLASS="tableau"><TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><SPAN CLASS="petit">N&deg;</SPAN></TD><TD><SPAN CLASS="petit">Date</SPAN></TD><TD><SPAN CLASS="petit">Client</SPAN></TD><TD><SPAN CLASS="petit">Total</SPAN></TD><TD><SPAN CLASS="petit">Statut</SPAN></TD><TD>&nbsp;</TD></TR>\n';
   for (var i = 0; i < cmds.length; i++) {
     h =
       h +
@@ -617,8 +643,8 @@ function tableauDeBord(session) {
       ' (' +
       escapeHtml(cmds[i].email) +
       ')</SPAN></TD><TD><SPAN CLASS="petit">' +
-      escapeHtml(cmds[i].total) +
-      '</SPAN></TD><TD><SPAN CLASS="petit">' +
+      escapeHtml(formatMontant(cmds[i].total)) +
+      ' &euro;</SPAN></TD><TD><SPAN CLASS="petit">' +
       escapeHtml(cmds[i].statut) +
       '</SPAN></TD><TD>' +
       form +
@@ -626,9 +652,9 @@ function tableauDeBord(session) {
       cmds[i].id +
       '><INPUT TYPE=submit VALUE="X" onClick="return confirm(\'Supprimer ??\')"></FORM></TD></TR>\n';
   }
-  h = h + '</TABLE><BR>\n';
+  h = h + '</TABLE></DIV><BR>\n';
   h = h + '<SPAN CLASS="moyen"><B>Stock</B></SPAN><BR>\n';
-  h = h + '<TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
+  h = h + '<DIV CLASS="tableau"><TABLE WIDTH=100% BORDER=1 CELLSPACING=0 CELLPADDING=3>\n';
   for (var j = 0; j < produits.length; j++) {
     h =
       h +
@@ -648,7 +674,7 @@ function tableauDeBord(session) {
       produits[j].id +
       '" NAME=val SIZE=3><INPUT TYPE=submit VALUE="ok"></FORM></TD></TR>\n';
   }
-  h = h + '</TABLE><BR>\n';
+  h = h + '</TABLE></DIV><BR>\n';
   h = h + form + '<INPUT TYPE=hidden NAME=action VALUE=deconnexion><INPUT TYPE=submit VALUE="Se deconnecter"></FORM>\n';
   return h;
 }
@@ -684,11 +710,11 @@ function pageCommande(valeurs, erreurs) {
   // controles HTML5 : le navigateur verifie avant l'envoi, le serveur reverifie
   function champ(libelle, nom, taille, attributs) {
     return (
-      '<TR><TD><LABEL FOR="champ-' +
+      '<LABEL FOR="champ-' +
       nom +
       '">' +
       libelle +
-      ' :</LABEL></TD><TD><INPUT ' +
+      ' :</LABEL><INPUT ' +
       attributs +
       ' ID="champ-' +
       nom +
@@ -698,7 +724,7 @@ function pageCommande(valeurs, erreurs) {
       taille +
       ' REQUIRED VALUE="' +
       escapeHtml(valeurs[nom]) +
-      '"></TD></TR>\n'
+      '">\n'
     );
   }
   var h = haut('Commander');
@@ -708,12 +734,12 @@ function pageCommande(valeurs, erreurs) {
     "<SPAN>Remplissez le formulaire ci-dessous. Paiement par cheque a l'ordre de MEGASHOP 2000 sous 8 jours.</SPAN><BR><BR>\n";
   h = h + '<FORM ACTION="/?page=valider" METHOD=POST>\n';
   h = h + '<INPUT TYPE=hidden NAME=jeton VALUE="' + nouveauJeton(formulaires, {}) + '">\n';
-  h = h + '<TABLE CELLPADDING=3>' + champ('Nom', 'nom', 30, 'TYPE=text MAXLENGTH=100');
+  h = h + '<DIV CLASS="champs">' + champ('Nom', 'nom', 30, 'TYPE=text MAXLENGTH=100');
   h = h + champ('Email', 'email', 30, 'TYPE=email MAXLENGTH=254');
   h = h + champ('Adresse', 'adresse', 30, 'TYPE=text MAXLENGTH=200');
   h = h + champ('Code postal', 'cp', 6, 'TYPE=text MAXLENGTH=5 PATTERN="[0-9]{5}" INPUTMODE=numeric');
   h = h + champ('Ville', 'ville', 20, 'TYPE=text MAXLENGTH=100');
-  h = h + '<TR><TD COLSPAN=2 ALIGN=center><INPUT TYPE=submit VALUE="Valider la commande"></TD></TR></TABLE></FORM>\n';
+  h = h + '<INPUT TYPE=submit VALUE="Valider la commande"></DIV></FORM>\n';
   h = h + bas();
   return h;
 }
@@ -750,13 +776,13 @@ function pageLivreDor(valeurs, erreurs) {
   for (var i = m.length - 1; i >= 0; i--) {
     h =
       h +
-      '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD BGCOLOR=#000066><SPAN CLASS="petit">' +
+      '<DIV CLASS="message"><DIV CLASS="message-titre"><SPAN CLASS="petit">' +
       escapeHtml(m[i].nom) +
       ' - ' +
       escapeHtml(dates.afficherDate(m[i].date)) +
-      '</SPAN></TD></TR><TR><TD><SPAN>' +
+      '</SPAN></DIV><DIV><SPAN>' +
       escapeHtml(m[i].message) +
-      '</SPAN></TD></TR></TABLE><BR>\n';
+      '</SPAN></DIV></DIV>\n';
   }
   h = h + bas();
   return h;
@@ -815,11 +841,11 @@ function traiter(req, res) {
       if (p.length == 0) {
         h = h + '<DIV CLASS="centre">Aucun produit pour le moment, revenez bientot !</DIV>\n';
       }
-      h = h + '<TABLE WIDTH=100% BORDER=0><TR>\n';
+      h = h + '<DIV CLASS="vedettes">\n';
       for (var i = 0; i < 3 && i < p.length; i++) {
         h =
           h +
-          '<TD ALIGN=center VALIGN=top WIDTH=33%><A HREF="/?page=produit&id=' +
+          '<DIV><A HREF="/?page=produit&id=' +
           p[i].id +
           '"><IMG SRC="/img/produits/' +
           p[i].image +
@@ -828,10 +854,10 @@ function traiter(req, res) {
           '"></A><BR><SPAN>' +
           p[i].nom +
           '</SPAN><BR><SPAN CLASS="vert"><B>' +
-          ttc(p[i].prix) +
-          ' &euro; TTC</B></SPAN></TD>\n';
+          formatMontant(ttc(p[i].prix)) +
+          ' &euro; TTC</B></SPAN></DIV>\n';
       }
-      h = h + '</TR></TABLE><BR>\n';
+      h = h + '</DIV><BR>\n';
       h = h + bas();
       envoyer(res, h);
 
@@ -847,13 +873,13 @@ function traiter(req, res) {
       h =
         h +
         'Trier par : <A HREF="/?page=catalogue">defaut</A> | <A HREF="/?page=catalogue&tri=prix">prix</A> &nbsp;&nbsp; Categorie : <A HREF="/?page=catalogue&cat=stockage">stockage</A> | <A HREF="/?page=catalogue&cat=peripheriques">peripheriques</A> | <A HREF="/?page=catalogue&cat=reseau">reseau</A> | <A HREF="/?page=catalogue&cat=consommables">consommables</A><BR><BR>\n';
-      h = h + '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4>\n';
+      h = h + '<UL CLASS="liste-produits">\n';
       var affiches = 0;
       for (var i = 0; i < p.length; i++) {
         if (p[i].cat == q.cat || q.cat == undefined) {
           h =
             h +
-            '<TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' +
+            '<LI CLASS="article"><A HREF="/?page=produit&id=' +
             p[i].id +
             '"><IMG SRC="/img/produits/' +
             p[i].image +
@@ -861,26 +887,26 @@ function traiter(req, res) {
             escapeHtml(p[i].nom) +
             '"' +
             differe(affiches++) +
-            '></A></TD>';
+            '></A>';
           h =
             h +
-            '<TD VALIGN=top><SPAN><B><A HREF="/?page=produit&id=' +
+            '<DIV CLASS="article-texte"><SPAN><B><A HREF="/?page=produit&id=' +
             p[i].id +
             '">' +
             p[i].nom +
             '</A></B><BR>' +
             p[i].desc +
-            '</SPAN></TD>';
+            '</SPAN></DIV>';
           h =
             h +
-            '<TD ALIGN=center WIDTH=90><SPAN CLASS="vert"><B>' +
-            ttc(p[i].prix) +
+            '<DIV CLASS="article-prix"><SPAN CLASS="vert"><B>' +
+            formatMontant(ttc(p[i].prix)) +
             ' &euro;</B></SPAN><BR><A HREF="/?page=ajout&id=' +
             p[i].id +
-            '&qte=1"><SPAN CLASS="petit">Ajouter</SPAN></A></TD></TR>\n';
+            '&qte=1"><SPAN CLASS="petit">Ajouter</SPAN></A></DIV></LI>\n';
         }
       }
-      h = h + '</TABLE>\n';
+      h = h + '</UL>\n';
       h = h + bas();
       envoyer(res, h);
 
@@ -893,21 +919,21 @@ function traiter(req, res) {
       } else {
         h =
           h +
-          '<TABLE WIDTH=100%><TR><TD WIDTH=210 VALIGN=top><IMG SRC="/img/produits/' +
+          '<DIV CLASS="fiche"><DIV><IMG SRC="/img/produits/' +
           p.image +
           '" WIDTH=200 HEIGHT=150 BORDER=3 ALT="' +
           escapeHtml(p.nom) +
-          '"></TD>\n';
+          '"></DIV>\n';
         h =
           h +
-          '<TD VALIGN=top><SPAN CLASS="moyen"><B>' +
+          '<DIV CLASS="fiche-texte"><SPAN CLASS="moyen"><B>' +
           p.nom +
           '</B></SPAN><BR><BR><SPAN>' +
           p.desc +
           '</SPAN><BR><BR>\n';
-        h = h + '<SPAN CLASS="grand vert"><B>' + ttc(p.prix) + ' &euro; TTC</B></SPAN><BR><BR>\n';
-        if (p.stock != 0) {
-          h = h + '<SPAN CLASS="vert"><B>EN STOCK</B> (' + escapeHtml(p.stock) + ' disponibles)</SPAN><BR><BR>\n';
+        h = h + '<SPAN CLASS="grand vert"><B>' + formatMontant(ttc(p.prix)) + ' &euro; TTC</B></SPAN><BR><BR>\n';
+        if (availableStock(p) > 0) {
+          h = h + '<SPAN CLASS="vert"><B>EN STOCK</B> (' + availableStock(p) + ' disponibles)</SPAN><BR><BR>\n';
         } else {
           h = h + '<SPAN CLASS="rouge"><B>RUPTURE DE STOCK</B></SPAN><BR><BR>\n';
         }
@@ -916,7 +942,7 @@ function traiter(req, res) {
           '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=ajout><INPUT TYPE=hidden NAME=id VALUE=' +
           p.id +
           '><LABEL FOR="quantite">Quantite : </LABEL><INPUT TYPE=text ID="quantite" NAME=qte VALUE=1 SIZE=2> <INPUT TYPE=submit VALUE="Ajouter au panier"></FORM>\n';
-        h = h + '</TD></TR></TABLE>\n';
+        h = h + '</DIV></DIV>\n';
       }
       h = h + bas();
       envoyer(res, h);
@@ -946,9 +972,16 @@ function traiter(req, res) {
       ligne.qte = (parseQuantity(ligne.qte) || 0) + ajout;
       if (ajout == null || parseQuantity(ligne.qte) == null) {
         var h = haut('Erreur');
-        h = h + '<SPAN CLASS="rouge">Quantite invalide : entre 1 et 99.</SPAN>\n';
+        h = h + '<SPAN CLASS="rouge">Quantite invalide : entier positif attendu.</SPAN>\n';
         h = h + bas();
         envoyer(res, h, null, 400);
+        return;
+      }
+      if (ligne.qte > availableStock(p)) {
+        var h = haut('Erreur');
+        h = h + '<SPAN CLASS="rouge">Stock insuffisant : ' + availableStock(p) + ' disponible(s).</SPAN>\n';
+        h = h + bas();
+        envoyer(res, h, null, 409);
         return;
       }
       rediriger(res, '/?page=panier', panierEnCookie(panier));
@@ -958,7 +991,7 @@ function traiter(req, res) {
       var panier = lirePanier(req);
       var nouveau = [];
       for (var i = 0; i < panier.length; i++) {
-        if (panier[i].id != q.id) {
+        if (Number(panier[i].id) != Number(q.id)) {
           nouveau.push(panier[i]);
         }
       }
@@ -970,46 +1003,48 @@ function traiter(req, res) {
       var c = lireCookies(req);
       var cart = computeCart(panier, lireProduits(), c.remise);
       var h = haut('Mon panier');
+      if (MESSAGES_PROMO.has(q.promo)) {
+        h = h + '<SPAN CLASS="jaune">' + MESSAGES_PROMO.get(q.promo) + '</SPAN><BR><BR>\n';
+      }
       if (cart.lines.length == 0) {
         h = h + 'Votre panier est vide. <A HREF="/?page=catalogue">Retour au catalogue</A>\n';
       } else {
         h =
           h +
-          '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><B>Produit</B></TD><TD><B>Prix</B></TD><TD><B>Qte</B></TD><TD><B>Total</B></TD><TD>&nbsp;</TD></TR>\n';
+          '<DIV CLASS="tableau"><TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=3><TR BGCOLOR=#000066><TD><B>Produit</B></TD><TD><B>Prix</B></TD><TD><B>Qte</B></TD><TD><B>Total</B></TD><TD>&nbsp;</TD></TR>\n';
         for (var i = 0; i < cart.lines.length; i++) {
           var l = cart.lines[i];
           h =
             h +
             '<TR><TD>' +
-            l.product.nom +
+            escapeHtml(l.product.nom) +
             '</TD><TD>' +
-            l.prix +
+            formatMontant(l.prix) +
+            ' &euro;</TD><TD>' +
+            escapeHtml(l.qte) +
             '</TD><TD>' +
-            l.qte +
-            '</TD><TD>' +
-            l.subtotal +
-            '</TD><TD><A HREF="/?page=suppr&id=' +
-            l.id +
+            formatMontant(l.subtotal) +
+            ' &euro;</TD><TD><A HREF="/?page=suppr&id=' +
+            escapeHtml(l.id) +
             '" onClick="return confirm(\'Etes vous sur ??\')"><SPAN CLASS="petit">supprimer</SPAN></A></TD></TR>\n';
         }
-        h = h + '</TABLE><BR>\n';
+        h = h + '</TABLE></DIV><BR>\n';
+        h = h + messagesStock(cart);
         h =
           h +
           '<SPAN>Sous-total : ' +
-          cart.subtotal +
+          formatMontant(cart.subtotal) +
           ' &euro;<BR>Remise : ' +
           cart.discount +
           ' %<BR>Frais de port : ' +
-          cart.shipping +
+          formatMontant(cart.shipping) +
           ' &euro;<BR></SPAN><SPAN CLASS="moyen vert"><B>TOTAL A PAYER : ' +
-          cart.total +
+          formatMontant(cart.total) +
           ' &euro;</B></SPAN><BR><BR>\n';
         h =
           h +
           '<FORM ACTION="/" METHOD=GET><INPUT TYPE=hidden NAME=page VALUE=code><LABEL FOR="code-promo">Code promo : </LABEL><INPUT TYPE=text ID="code-promo" NAME=code SIZE=10> <INPUT TYPE=submit VALUE="OK"></FORM><BR>\n';
-        h =
-          h +
-          '<A HREF="/?page=commande"><IMG SRC="/img/nav_commander.gif" WIDTH=120 HEIGHT=28 BORDER=0 ALT="Commander"></A>\n';
+        h = h + '<A HREF="/?page=commande" CLASS="lien-commander">Commander</A>\n';
       }
       h = h + bas();
       envoyer(res, h);
@@ -1017,16 +1052,13 @@ function traiter(req, res) {
       // ===================== CODE PROMO ========================
     } else if (page == 'code') {
       var c = lireCookies(req);
-      var remise = 0;
-      if (c.remise) {
-        remise = parseInt(c.remise);
-      }
-      if (typeof q.code == 'string' && Object.prototype.hasOwnProperty.call(config.CODES_PROMO, q.code)) {
-        remise = remise + config.CODES_PROMO[q.code];
+      if (discountFor(q.code) == 0) {
+        rediriger(res, '/?page=panier&promo=inconnu');
+      } else if (q.code === c.remise) {
+        rediriger(res, '/?page=panier&promo=deja');
       } else {
-        // code invalide : on dit rien
+        rediriger(res, '/?page=panier&promo=ok', cookie('remise', q.code));
       }
-      rediriger(res, '/?page=panier', cookie('remise', remise));
 
       // ===================== COMMANDE ==========================
     } else if (page == 'commande') {
@@ -1065,13 +1097,21 @@ function traiter(req, res) {
             envoyer(res, pageCommande(saisie.valeurs, vide), null, 400);
             return;
           }
+          if (cart.missing.length > 0) {
+            envoyer(
+              res,
+              haut('Erreur') + messagesStock(cart) + '<A HREF="/?page=panier">Retour au panier</A>\n' + bas(),
+              null,
+              409,
+            );
+            return;
+          }
           var cmds = lireCommandes();
           for (var i = 0; i < cart.lines.length; i++) {
             cart.lines[i].product.stock = cart.lines[i].product.stock - cart.lines[i].qte;
           }
-          ecrireProduits(produits);
           var cmd = {
-            id: cmds.length + 1,
+            id: prochainId(cmds),
             date: dates.dateIso(),
             nom: f.nom,
             email: f.email,
@@ -1086,6 +1126,7 @@ function traiter(req, res) {
           };
           cmds.push(cmd);
           ecrireCommandes(cmds);
+          ecrireProduits(produits);
           // TODO envoyer un mail de confirmation (marche pas sur le serveur de l'ecole)
           // Post/Redirect/Get : recharger la confirmation ne renvoie pas le formulaire
           var jeton = nouveauJeton(confirmations, { id: cmd.id, nom: cmd.nom, date: cmd.date, total: cmd.total });
@@ -1118,7 +1159,7 @@ function traiter(req, res) {
           ' du ' +
           escapeHtml(dates.afficherDate(cmd.date)) +
           ' a bien ete enregistree.<BR>Montant : <B>' +
-          escapeHtml(cmd.total) +
+          escapeHtml(formatMontant(cmd.total)) +
           ' &euro;</B><BR>Envoyez votre cheque a : MEGASHOP 2000, 12 rue des Lilas, 59000 LILLE.</SPAN><BR>\n';
       }
       h = h + bas();
@@ -1142,11 +1183,12 @@ function traiter(req, res) {
         var p = lireProduits();
         h = h + '<SPAN>Resultats pour : <B>' + escapeHtml(mot) + '</B></SPAN><BR><BR>\n';
         var nb = 0;
+        var liste = '';
         for (var i = 0; i < p.length; i++) {
           if (cherche != '' && normaliser(p[i].nom).indexOf(cherche) != -1) {
-            h =
-              h +
-              '<TABLE WIDTH=100% BORDER=1 BORDERCOLOR=#FFFF00 CELLSPACING=0 CELLPADDING=4><TR><TD WIDTH=110 ALIGN=center><A HREF="/?page=produit&id=' +
+            liste =
+              liste +
+              '<LI CLASS="article"><A HREF="/?page=produit&id=' +
               p[i].id +
               '"><IMG SRC="/img/produits/' +
               p[i].image +
@@ -1154,22 +1196,25 @@ function traiter(req, res) {
               escapeHtml(p[i].nom) +
               '"' +
               differe(nb++) +
-              '></A></TD>';
-            h =
-              h +
-              '<TD VALIGN=top><SPAN><B><A HREF="/?page=produit&id=' +
+              '></A>';
+            liste =
+              liste +
+              '<DIV CLASS="article-texte"><SPAN><B><A HREF="/?page=produit&id=' +
               p[i].id +
               '">' +
               p[i].nom +
               '</A></B><BR>' +
               p[i].desc +
-              '</SPAN></TD>';
-            h =
-              h +
-              '<TD ALIGN=center WIDTH=90><SPAN CLASS="vert"><B>' +
-              p[i].prix +
-              ' &euro;</B></SPAN></TD></TR></TABLE>\n';
+              '</SPAN></DIV>';
+            liste =
+              liste +
+              '<DIV CLASS="article-prix"><SPAN CLASS="vert"><B>' +
+              formatMontant(ttc(p[i].prix)) +
+              ' &euro;</B></SPAN></DIV></LI>\n';
           }
+        }
+        if (nb > 0) {
+          h = h + '<UL CLASS="liste-produits">\n' + liste + '</UL>\n';
         }
         if (nb == 0) {
           h = h + 'Aucun resultat.\n';
@@ -1192,7 +1237,7 @@ function traiter(req, res) {
           var f = saisie.valeurs;
           var m = lireLivreDor();
           m.push({ nom: f.nom, message: f.message, date: dates.dateIso() });
-          fs.writeFileSync(fichierDonnees('livredor.json'), JSON.stringify(m));
+          stockage.writeJson(fichierDonnees('livredor.json'), m);
           rediriger(res, '/?page=livredor');
         });
       });
@@ -1213,7 +1258,7 @@ function traiter(req, res) {
       var h = haut('Mentions legales');
       h =
         h +
-        "<SPAN>MEGASHOP 2000 - SARL au capital de 7 622 euros - RCS Lille B 123 456 789.<BR>Directeur de la publication : Jean-Michel D.<BR>Hebergeur : le PC du salon.<BR>Les prix sont indiques TTC (TVA a 19,6 %). Les photos ne sont pas contractuelles.<BR>Conformement a la loi Informatique et Libertes, vous disposez d'un droit d'acces a vos donnees (declaration CNIL en cours).</SPAN>\n";
+        "<SPAN>MEGASHOP 2000 - SARL au capital de 7 622 euros - RCS Lille B 123 456 789.<BR>Directeur de la publication : Jean-Michel D.<BR>Hebergeur : le PC du salon.<BR>Les prix sont indiques TTC (TVA a 20 %). Les photos ne sont pas contractuelles.<BR>Conformement a la loi Informatique et Libertes, vous disposez d'un droit d'acces a vos donnees (declaration CNIL en cours).</SPAN>\n";
       h = h + bas();
       envoyer(res, h);
 
@@ -1236,5 +1281,13 @@ var server = http.createServer(function (req, res) {
   });
 });
 
+try {
+  stockage.checkList(fichierDonnees('produits.json'));
+  stockage.checkList(fichierDonnees('commandes.json'));
+  stockage.checkList(fichierDonnees('livredor.json'));
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 server.listen(PORT);
 console.log('MEGASHOP 2000 demarre sur le port ' + PORT);

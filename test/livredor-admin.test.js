@@ -134,11 +134,11 @@ describe('administration', () => {
     expect(html).toContain('&lt;b&gt;DUPONT&lt;/b&gt; Christophe');
   });
 
-  it('action stock : remplace le stock par la valeur saisie (stockee en texte)', async () => {
+  it('action stock : remplace le stock par la valeur saisie (stockee en entier)', async () => {
     const session = await connexionAdmin(server, 'admin123');
     await actionAdmin(server, session, { action: 'stock', id: '1', val: '7' });
     const produit = lireDonnees('produits.json').find((p) => p.id === 1);
-    expect(produit.stock).toBe('7');
+    expect(produit.stock).toBe(7);
   });
 
   it('action supprimer : retire la commande', async () => {

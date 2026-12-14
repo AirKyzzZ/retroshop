@@ -13,9 +13,7 @@ describe('accueil avec un catalogue reduit', () => {
       const html = await res.text();
       expect(res.status).toBe(200);
       expect(html).toContain('Bienvenue sur MEGASHOP 2000');
-      const vedettes = [
-        ...html.matchAll(/<TD ALIGN=center VALIGN=top WIDTH=33%><A HREF="\/\?page=produit&id=(\d+)">/g),
-      ].map((m) => Number(m[1]));
+      const vedettes = [...html.matchAll(/<DIV><A HREF="\/\?page=produit&id=(\d+)"><IMG/g)].map((m) => Number(m[1]));
       expect(vedettes).toEqual(produits.slice(0, n).map((p) => p.id));
       if (n === 0) {
         expect(html).toContain('Aucun produit pour le moment');

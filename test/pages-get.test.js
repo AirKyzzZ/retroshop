@@ -55,12 +55,12 @@ describe('accueil', () => {
     expect(html).toContain('Cle USB 128 Mo');
     expect(html).toContain('Souris optique 3 boutons PS/2');
     expect(html).toContain('Tapis de souris Dragon');
-    expect(html).toContain('8.2524 &euro; TTC');
+    expect(html).toContain('8,28 &euro; TTC');
   });
 
-  it('current behaviour: prix TTC non arrondis', async () => {
+  it('prix TTC arrondis a deux decimales', async () => {
     const { html } = await page('/?page=accueil');
-    expect(html).toContain('29.780399999999997 &euro; TTC');
+    expect(html).toContain('29,88 &euro; TTC');
   });
 });
 
@@ -68,8 +68,8 @@ describe('catalogue', () => {
   it("liste les 10 produits dans l'ordre du fichier, avec prix en euros seulement (#58)", async () => {
     const { html } = await page('/?page=catalogue');
     expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(html).toContain('106.444 &euro;');
-    expect(html).not.toMatch(/\(698\.\d+ F\)/);
+    expect(html).toContain('106,80 &euro;');
+    expect(html).not.toMatch(/\d F\b/);
   });
 
   it('tri=prix trie par prix numerique croissant', async () => {
@@ -99,8 +99,8 @@ describe('fiche produit', () => {
   it('affiche le nom, le prix en euros et le stock, sans francs (#58)', async () => {
     const { html } = await page('/?page=produit&id=7');
     expect(html).toContain('Ecran CRT 17 pouces');
-    expect(html).toContain('106.444 &euro; TTC');
-    expect(html).not.toMatch(/soit 698\.\d+ F/);
+    expect(html).toContain('106,80 &euro; TTC');
+    expect(html).not.toMatch(/\d F\b/);
     expect(html).toContain('(5 disponibles)');
   });
 
@@ -123,9 +123,20 @@ describe('recherche', () => {
     expect(ordreProduits(html)).toEqual([8]);
   });
 
-  it('current behaviour: affiche le prix HT', async () => {
-    const { html } = await page('/?page=recherche&mot=Modem');
-    expect(html).toContain('<B>19.9 &euro;</B>');
+  it('affiche le meme prix TTC que le catalogue', async () => {
+    const recherche = (await page('/?page=recherche&mot=Modem')).html;
+    const catalogue = (await page('/?page=catalogue')).html;
+    const prix = (html) => html.match(/Modem 56K externe[\s\S]*?<B>([\d,]+) &euro;<\/B>/)[1];
+    expect(prix(recherche)).toBe(prix(catalogue));
+    expect(prix(recherche)).toMatch(/^\d+,\d{2}$/);
+  });
+});
+
+describe('mentions legales', () => {
+  it('annonce la TVA a 20 %', async () => {
+    const { html } = await page('/?page=mentions');
+    expect(html).toContain('TVA a 20 %');
+    expect(html).not.toContain('19,6');
   });
 });
 

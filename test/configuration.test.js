@@ -34,7 +34,7 @@ describe('lib/config.js', () => {
     expect(c.PORT).toBe(8080);
     expect(c.DATA_DIR).toBe(path.join(RACINE, 'data'));
     expect(c.PUBLIC_DIR).toBe(path.join(RACINE, 'public'));
-    expect(c.TVA).toBe(19.6);
+    expect(c.TVA).toBe(20);
     expect(c.FRAIS_PORT).toBe(5.9);
     expect(c.SEUIL_GRATUIT).toBe(50);
     expect(c.CODES_PROMO).toEqual({ NOEL10: 10, BIENVENUE5: 5 });

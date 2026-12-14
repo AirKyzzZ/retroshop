@@ -59,23 +59,9 @@ describe.each(PAGES)('?page=%s', (page) => {
   });
 });
 
-describe('images de navigation', () => {
-  it('les boutons du menu ont le texte du bouton en alt', async () => {
-    const texte = await html('accueil');
-    for (const [image, alt] of [
-      ['nav_accueil', 'Accueil'],
-      ['nav_catalogue', 'Catalogue'],
-      ['nav_panier', 'Mon panier'],
-      ['nav_recherche', 'Recherche'],
-      ['nav_livredor', "Livre d'or"],
-      ['nav_contact', 'Contact'],
-    ]) {
-      expect(texte).toMatch(new RegExp('<IMG SRC="/img/' + image + '\\.gif"[^>]*ALT="' + alt + '"'));
-    }
-  });
-
+describe('textes alternatifs', () => {
   it('les images decoratives ont un alt vide', async () => {
-    expect(await html('accueil')).toMatch(/<IMG SRC="\/img\/spacer\.gif"[^>]*ALT=""/);
+    expect(await html('accueil')).toMatch(/<IMG SRC="\/img\/travaux\.gif"[^>]*ALT=""/);
   });
 
   it('les photos produits ont le nom du produit en alt', async () => {
@@ -120,16 +106,15 @@ describe('contraste AA (4,5:1) des couleurs de texte utilisees', () => {
     expect(contraste(typeof texte === 'function' ? texte() : texte, fond)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('les fonds rouges du HTML sont assez sombres', async () => {
-    const texte = await html('accueil');
-    expect(texte).not.toMatch(/BGCOLOR=#FF0000/i);
-    expect(texte).toMatch(/BGCOLOR=#B00000/);
+  it('les fonds rouges sont assez sombres', async () => {
+    expect(await html('accueil')).not.toMatch(/BGCOLOR=#FF0000/i);
+    expect(css).not.toMatch(/background(-color)?: #ff0000/i);
+    expect(css).toMatch(/\.bandeau \{\s*background: #b00000;/);
+    expect(css).toMatch(/\.promo-jour \{[^}]*background: #b00000;/);
   });
 
   it("l'encadre promo du jour porte la classe qui eclaircit ses liens visites", async () => {
-    expect(await html('accueil')).toMatch(
-      /<TABLE [^>]*CLASS="promo"[^>]*BGCOLOR=#B00000|<TABLE [^>]*BGCOLOR=#B00000[^>]*CLASS="promo"/,
-    );
+    expect(await html('accueil')).toContain('<DIV CLASS="promo-jour promo">');
   });
 
   it('le survol des liens utilise le rouge fonce', () => {

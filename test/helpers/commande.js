@@ -6,3 +6,19 @@ export async function jetonCommande(url) {
   if (!trouve) throw new Error('Jeton absent du formulaire de commande');
   return trouve[1];
 }
+
+export async function commander(url, cookie) {
+  return fetch(url + '/?page=valider', {
+    method: 'POST',
+    redirect: 'manual',
+    headers: { cookie },
+    body: new URLSearchParams({
+      nom: 'Client Test',
+      email: 'client@exemple.fr',
+      adresse: '1 rue du Test',
+      cp: '59000',
+      ville: 'Lille',
+      jeton: await jetonCommande(url),
+    }),
+  });
+}
