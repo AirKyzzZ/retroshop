@@ -65,7 +65,8 @@ export const statusAt = (t, time) => {
   if (time == null) return t.statut;
   if (Date.parse(t.ouverte) > time) return 'hidden';
   const p = t.pr;
-  if (!p) return t.statut === 'main' && t.fermee && Date.parse(t.fermee) <= time ? 'main' : t.statut === 'main' ? 'found' : 'todo';
+  if (t.statut === 'main' && t.fermee && Date.parse(t.fermee) <= time) return 'main';
+  if (!p) return t.statut === 'main' ? 'found' : 'todo';
   if (Date.parse(p.creee) > time) return 'found';
   return p.fusionnee && p.base === 'main' && Date.parse(p.fusionnee) <= time ? 'main' : 'pr';
 };

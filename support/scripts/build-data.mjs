@@ -18,7 +18,8 @@ const show = (ref, file) => {
   }
 };
 const cells = (line) => line.split('|').slice(1, -1).map((c) => c.trim());
-const ticketOf = (title) => Number((title.match(/\(#(\d+)\)/) || [])[1]) || null;
+const ticketsOf = (title) => ((title.match(/\(#\d+(?:, #\d+)*\)/) || [''])[0].match(/\d+/g) || []).map(Number);
+const ticketOf = (title) => ticketsOf(title)[0] || null;
 
 run('git', ['fetch', '-q', 'origin', '--prune']);
 
@@ -42,19 +43,17 @@ for (const line of show('origin/main', 'AUDIT.md').split('\n')) {
 }
 
 const carnetRows = new Map();
-for (const ref of ['origin/main', 'origin/chore/2-agents', 'origin/docs/carnet-lignes']) {
-  for (const line of show(ref, 'CARNET.md').split('\n')) {
-    if (!line.startsWith('| ') || line.startsWith('| Ticket') || line.startsWith('|---')) continue;
-    const c = cells(line);
-    if (c.length < 6) continue;
-    carnetRows.set(c[0], { cle: c[0], outil: c[1], demande: c[2], verdict: c[3], temps: c[4], ref: c[5] });
-  }
+for (const line of show('origin/main', 'CARNET.md').split('\n')) {
+  if (!line.startsWith('| ') || line.startsWith('| Ticket') || line.startsWith('|---')) continue;
+  const c = cells(line);
+  if (c.length < 6) continue;
+  carnetRows.set(c[0], { cle: c[0], outil: c[1], demande: c[2], verdict: c[3], temps: c[4], ref: c[5] });
 }
 const AI_SLIP = /erreur de l'ia|l'ia avait|fausse alerte|l'ia ne l'avait pas|promesse inventée|commité par erreur|faux négatif/i;
 const carnet = [...carnetRows.values()].map((r) => ({ ...r, erreurIA: AI_SLIP.test(r.verdict) }));
 
 const measures = [];
-for (const line of show('origin/docs/rapport-audit', 'RAPPORT.md').split('\n')) {
+for (const line of (show('origin/main', 'RAPPORT.md') || show('origin/docs/rapport-audit', 'RAPPORT.md')).split('\n')) {
   if (!line.startsWith('| ') || line.startsWith('| Mesure') || line.startsWith('|---')) continue;
   const c = cells(line);
   if (c.length === 3 && /Avant|Ko|s$|\d/.test(c[1])) measures.push({ mesure: c[0], avant: c[1], apres: c[2] });
@@ -82,6 +81,10 @@ for (const p of prs) {
   const t = ticketOf(p.title);
   if (!t || p.state === 'CLOSED') continue;
   if (!prByTicket[t] || p.number > prByTicket[t].number) prByTicket[t] = p;
+}
+for (const p of prs) {
+  if (p.state === 'CLOSED') continue;
+  for (const t of ticketsOf(p.title)) prByTicket[t] ??= p;
 }
 const prByHead = Object.fromEntries(prs.filter((p) => p.state !== 'CLOSED').map((p) => [p.headRefName, p]));
 
