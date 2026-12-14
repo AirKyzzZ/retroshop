@@ -71,8 +71,8 @@ Toutes sont tirées des PR, pas reconstituées.
 
 Questions de l'énoncé (page « Modèles du carnet et du bilan »). Les réponses 2 et 4 sont les
 sections 2 et 1 ci-dessus. Pour les autres, chacun répond pour soi. Les réponses de Simon et de Maël
-ont été rédigées avec l'IA à partir du carnet et des PR ; celles de Simon doivent encore être relues
-par lui. Les éléments entre parenthèses renvoient aux tickets qui les prouvent.
+ont été rédigées avec l'IA à partir du carnet et des PR, puis relues par Simon pour les siennes. Les
+éléments entre parenthèses renvoient aux tickets qui les prouvent.
 
 1. **Qu'est-ce que l'IA a le mieux fait, et pourquoi ?**
    - *Maxime :* les tests écrits avant les corrections. Un test vu rouge puis vert se vérifie
