@@ -1,0 +1,24 @@
+<section id="commande" lang="fr">
+<svg class="spark" style="left:52px;top:96px" width="49" height="49" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/><rect x="3" y="3" width="1" height="1" fill="#FFF4CC"/></svg>
+<svg class="spark" style="left:1830px;top:860px" width="35" height="35" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/></svg>
+<svg class="spark" style="left:1820px;top:150px" width="21" height="21" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFF4CC"/><rect x="0" y="3" width="7" height="1" fill="#FFF4CC"/></svg>
+<div class="win">
+<div class="bar"><p class="title">Commande</p><div class="btns"><div class="btn"></div><div class="btn"></div><div class="btn"></div></div></div>
+<div class="pane">
+<h2>Du panier à la confirmation</h2>
+<div class="flow">
+<div class="stepbox"><p class="n">1</p><p class="t">Ajout : produit et stock vérifiés</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="stepbox"><p class="n">2</p><p class="t">Cookie : id et quantité, jamais le prix</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="stepbox"><p class="n">3</p><p class="t">Formulaire avec un jeton unique</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="stepbox"><p class="n">4</p><p class="t">Contrôle du jeton, de la saisie, du stock</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="stepbox"><p class="n">5</p><p class="t">Enregistrement, puis redirection</p></div>
+</div>
+<p class="lead after">Le prix est toujours relu dans le catalogue. Un double clic ne crée pas deux commandes, et F5 recharge la confirmation.</p>
+</div>
+</div>
+<aside>Le parcours à raconter sans regarder. Avant, le prix venait du cookie : panier=7:1:0.01 payait l’écran 0,01 €. Post/Redirect/Get : après l’envoi, le serveur redirige (303) vers la confirmation.</aside>
+</section>

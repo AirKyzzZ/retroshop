@@ -1,0 +1,19 @@
+<section id="panier" lang="fr">
+<svg class="spark" style="left:52px;top:96px" width="49" height="49" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/><rect x="3" y="3" width="1" height="1" fill="#FFF4CC"/></svg>
+<svg class="spark" style="left:1830px;top:860px" width="35" height="35" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/></svg>
+<svg class="spark" style="left:1820px;top:150px" width="21" height="21" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFF4CC"/><rect x="0" y="3" width="7" height="1" fill="#FFF4CC"/></svg>
+<div class="win">
+<div class="bar"><p class="title">lib/cart.js</p><div class="btns"><div class="btn"></div><div class="btn"></div><div class="btn"></div></div></div>
+<div class="pane">
+<h2>computeCart, une fonction pure</h2>
+<p class="lead">Elle reçoit les lignes du cookie, les produits et le code promo, et rend le panier. Elle ne lit ni n’écrit rien.</p>
+<table>
+<tr><th style="width:40%">Entrée</th><th style="width:30%">Avant</th><th style="width:30%">Maintenant</th></tr>
+<tr><td>Cookie panier=7:1:0.01</td><td>0,01 €</td><td>106,80 €</td></tr>
+<tr><td>Code NOEL10 onze fois</td><td>Total négatif</td><td>96,12 €</td></tr>
+<tr><td>Plus que le stock</td><td>Stock négatif</td><td>Refus 409</td></tr>
+</table>
+</div>
+</div>
+<aside>Ordre du calcul : lignes invalides ignorées, doublons regroupés, sous-total TTC (TVA 20 %), remise, puis port sur le montant après remise (5,90 €, offert dès 50 €). Avant, ce calcul était copié à deux endroits (#12). writeJson écrit un fichier temporaire puis le renomme (#36).</aside>
+</section>
