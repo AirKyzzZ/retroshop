@@ -16,7 +16,9 @@ Puis ouvrir l'adresse affichée par Vite. `npm run build` produit une version st
 
 ## Diaporama
 
-Ouvrir `/diapo.html` à la même adresse. La page affiche les diapos de `oral/` et ajoute le graphe, utilisable en direct, en troisième position (`diapo.html#graphe`).
+Ouvrir `/diapo.html` à la même adresse. La page affiche les diapos de `oral/` et en ajoute deux : la comparaison avant / après en deuxième position (`diapo.html#avant-apres`, curseur à glisser) et le graphe, utilisable en direct, en quatrième (`diapo.html#graphe`).
+
+Les captures de `src/diapos/` montrent le catalogue sur le commit d'origine `78ac78e` et sur `main`, en 900 px et en 390 px de large.
 
 - Flèches ou télécommande (Page préc. / Page suiv.) : changer de diapo, y compris depuis le graphe.
 - Notes du présentateur : bouton « Notes » ou `N`. Plein écran : bouton ou `F`. Début / Fin : première et dernière diapo.

@@ -1,14 +1,18 @@
 import deck from '../oral/deck.json';
 import '../oral/deck.css';
 import './diapo.css';
+import compareHtml from './diapos/avant-apres.html?raw';
 
 const GRAPH = 'graphe';
-const GRAPH_AFTER = 'projet';
+const COMPARE = 'avant-apres';
+const INSERT_AFTER = { cover: COMPARE, projet: GRAPH };
+const SWEEP_MS = 2600;
 const WIDTH = 1920;
 const HEIGHT = 1080;
 
 const files = import.meta.glob('../oral/slides/*.html', { query: '?raw', import: 'default', eager: true });
-const slides = deck.order.flatMap((id) => (id === GRAPH_AFTER ? [id, GRAPH] : [id]));
+const images = import.meta.glob('./diapos/*.webp', { query: '?url', import: 'default', eager: true });
+const slides = deck.order.flatMap((id) => (INSERT_AFTER[id] ? [id, INSERT_AFTER[id]] : [id]));
 
 const stage = document.getElementById('stage');
 const count = document.getElementById('count');
@@ -16,11 +20,38 @@ const prev = document.getElementById('prev');
 const next = document.getElementById('next');
 const notes = document.getElementById('notes');
 let current = -1;
+let sweep = 0;
 
 function slideHtml(id) {
   const html = files[`../oral/slides/${id}.html`];
   if (!html) throw new Error(`Diapo introuvable : ${id}`);
   return html;
+}
+
+function showCompare() {
+  stage.innerHTML = compareHtml.replace(/src="([^"]+)"/g, (_, name) => `src="${images[`./diapos/${name}`]}"`);
+  const zone = stage.querySelector('.compare');
+  const range = stage.querySelector('.wipe');
+  const set = (value) => {
+    range.value = value;
+    zone.style.setProperty('--wipe', `${value}%`);
+  };
+  range.addEventListener('input', () => {
+    cancelAnimationFrame(sweep);
+    set(range.value);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    set(50);
+    return;
+  }
+  const start = performance.now();
+  const step = (now) => {
+    const k = Math.min(Math.max((now - start - 900) / SWEEP_MS, 0), 1);
+    set(100 - 50 * (1 - (1 - k) ** 3));
+    if (k < 1) sweep = requestAnimationFrame(step);
+  };
+  set(100);
+  sweep = requestAnimationFrame(step);
 }
 
 function showGraph() {
@@ -38,13 +69,13 @@ function show(index) {
   const target = Math.min(Math.max(index, 0), slides.length - 1);
   if (target === current) return;
   current = target;
+  cancelAnimationFrame(sweep);
   const id = slides[current];
   document.body.classList.toggle('on-graph', id === GRAPH);
   if (id === GRAPH) showGraph();
-  else {
-    stage.innerHTML = slideHtml(id);
-    window.focus();
-  }
+  else if (id === COMPARE) showCompare();
+  else stage.innerHTML = slideHtml(id);
+  if (id !== GRAPH) window.focus();
   count.textContent = `${current + 1} / ${slides.length}`;
   prev.disabled = current === 0;
   next.disabled = current === slides.length - 1;
@@ -72,8 +103,8 @@ const KEYS = {
 };
 
 function onKey(event) {
-  if (event.target.tagName === 'INPUT' || event.metaKey || event.ctrlKey || event.altKey) return;
-  const action = KEYS[event.key];
+  if (event.target.matches?.('input:not([type="range"])') || event.metaKey || event.ctrlKey || event.altKey) return;
+  const action = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
   if (!action) return;
   event.preventDefault();
   action();
