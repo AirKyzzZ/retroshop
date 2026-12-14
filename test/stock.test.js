@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 import { connexionAdmin } from './helpers/admin.js';
+import { commander } from './helpers/commande.js';
 
 let server;
 
@@ -16,7 +17,7 @@ function get(chemin, cookie = '') {
 }
 
 function valider(cookie) {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: 'nom=Client' });
+  return commander(server.url, cookie);
 }
 
 function fichier(nom) {
@@ -46,7 +47,10 @@ describe('ajout au panier', () => {
     expect((await get('/?page=ajout&id=4&qte=120')).status).toBe(302);
   });
 
-  it.each([['/?page=ajout&id=8&qte=4', ''], ['/?page=ajout&id=8&qte=1', 'panier=8:3']])('refuse %s avec le cookie "%s"', async (chemin, cookie) => {
+  it.each([
+    ['/?page=ajout&id=8&qte=4', ''],
+    ['/?page=ajout&id=8&qte=1', 'panier=8:3'],
+  ])('refuse %s avec le cookie "%s"', async (chemin, cookie) => {
     const res = await get(chemin, cookie);
     expect(res.status).toBe(409);
     expect(res.headers.getSetCookie()).toEqual([]);
@@ -61,7 +65,7 @@ describe('ajout au panier', () => {
 
 describe('validation', () => {
   it('accepte le stock exact', async () => {
-    expect((await valider('panier=8:3')).status).toBe(200);
+    expect((await valider('panier=8:3')).status).toBe(303);
     expect(stock(8)).toBe(0);
   });
 
@@ -77,7 +81,7 @@ describe('validation', () => {
 
   it('gere un ancien stock enregistre en texte', async () => {
     fixerStock(8, '3');
-    expect((await valider('panier=8:1')).status).toBe(200);
+    expect((await valider('panier=8:1')).status).toBe(303);
     expect(stock(8)).toBe(2);
   });
 });
@@ -108,7 +112,10 @@ describe('stock admin', () => {
     });
   };
 
-  it.each([['0', 0], ['12', 12]])('enregistre %s en entier', async (val, attendu) => {
+  it.each([
+    ['0', 0],
+    ['12', 12],
+  ])('enregistre %s en entier', async (val, attendu) => {
     await saisir(val);
     expect(stock(8)).toBe(attendu);
   });

@@ -224,3 +224,39 @@ plus étroit).
 | accueil | ![accueil avant](docs/captures/accueil-avant.png) | ![accueil après](docs/captures/accueil-apres.png) |
 | catalogue | ![catalogue avant](docs/captures/catalogue-avant.png) | ![catalogue après](docs/captures/catalogue-apres.png) |
 | panier | ![panier avant](docs/captures/panier-avant.png) | ![panier après](docs/captures/panier-apres.png) |
+
+## Accessibilité de base (#56)
+
+### Corrections
+
+- `ALT` sur toutes les images : texte du bouton pour la navigation, nom du produit pour les
+  photos, texte du badge pour les logos, `ALT=""` pour les images décoratives (spacer, panneau
+  travaux).
+- `LABEL` associé à chaque champ (commande, livre d'or, quantité, code promo, recherche, admin) ;
+  le champ de stock de l'admin a un label lisible par les lecteurs d'écran seulement.
+- `<HTML LANG="fr">`, lien d'évitement « Aller au contenu » visible au focus clavier, contour de
+  focus de 3 px sur les liens et les champs.
+- Contraste AA (4,5:1) du texte, ratios WCAG calculés par `test/accessibilite.test.js` :
+
+| Texte | Fond | Avant | Après |
+|---|---|---|---|
+| erreurs `.rouge` | contenu `#003399` | `#ff0000` : 2,7 | `#ff9999` : 5,3 |
+| bandeau et « promo du jour » blanc | `#ff0000` → `#b00000` | 4,0 | 7,4 |
+| bandeau et « promo du jour » jaune | `#ff0000` → `#b00000` | 3,7 | 6,9 |
+| lien survolé | jaune `#ffff00` | `#ff0000` : 3,7 | `#990000` : 8,3 |
+
+Les autres couples (texte blanc, liens jaunes et orange, vert, gris du pied de page) passaient
+déjà et sont vérifiés par le même test.
+
+### Lighthouse accessibilité (score sur 100)
+
+| Page | Avant (état initial, desktop) | Après |
+|---|---|---|
+| accueil | 43 | à mesurer |
+| catalogue | 43 | à mesurer |
+| produit | 45 | à mesurer |
+| panier | 45 | à mesurer |
+
+Colonne « Après » à remplir avec `npm run measure` (Lighthouse 13.6.0, même méthode que
+l'état initial). Elle n'a pas été mesurée dans la session qui a fait #56 : le téléchargement
+de Lighthouse par `npx` y était bloqué.

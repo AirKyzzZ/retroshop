@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
+import { jetonCommande } from './helpers/commande.js';
 
 let server;
 
@@ -14,8 +15,16 @@ function get(chemin, cookie = '') {
   return fetch(server.url + chemin, { redirect: 'manual', headers: { cookie } });
 }
 
-function valider(cookie) {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie }, body: 'nom=Client' });
+// une saisie complete et valide (#19) : seul le panier change d'un test a l'autre
+const COMMANDE = 'nom=Client&email=client%40test.fr&adresse=1+rue+des+Lilas&cp=59000&ville=Lille';
+
+async function valider(cookie) {
+  const jeton = await jetonCommande(server.url);
+  return fetch(server.url + '/?page=valider', {
+    method: 'POST',
+    headers: { cookie },
+    body: COMMANDE + '&jeton=' + jeton,
+  });
 }
 
 function lire(nom) {
@@ -25,7 +34,7 @@ function lire(nom) {
 const INVALIDES = ['0', '-3', '1.5', '1e1', 'abc', '', 'undefined', 'Infinity', '1000000', '<script>alert(1)</script>'];
 
 describe('prix relu cote serveur', () => {
-  it('le cookie ne porte que l\'id et la quantite', async () => {
+  it("le cookie ne porte que l'id et la quantite", async () => {
     const res = await get('/?page=ajout&id=3&qte=2');
     expect(unescape(res.headers.getSetCookie()[0].split(';')[0])).toBe('panier=3:2');
   });
@@ -51,11 +60,11 @@ describe('quantite', () => {
     expect(html).not.toContain('<script>alert');
   });
 
-  it('l\'ajout refuse une quantite absente', async () => {
+  it("l'ajout refuse une quantite absente", async () => {
     expect((await get('/?page=ajout&id=3')).status).toBe(400);
   });
 
-  it.each(['1', '25'])('l\'ajout accepte la quantite %s', async (qte) => {
+  it.each(['1', '25'])("l'ajout accepte la quantite %s", async (qte) => {
     expect((await get('/?page=ajout&id=3&qte=' + qte)).status).toBe(302);
   });
 

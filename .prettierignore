@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+# donnees : jamais modifiees par un outil (voir AGENTS.md)
+data/
+test/fixtures/
+# documentation redigee a la main
+*.md
+# application separee du support de l'oral (Vite + React), hors du site
+support/

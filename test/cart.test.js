@@ -40,10 +40,14 @@ describe('computeCart', () => {
   });
 
   it('signale les lignes au-dela du stock, doublons compris', () => {
-    const cart = computeCart([ligne('3', '2'), ligne('3', '2'), ligne('7', '1')], [
-      { id: 3, prix: '2.5', stock: 3 },
-      { id: 7, prix: '89.00', stock: 1 },
-    ], undefined);
+    const cart = computeCart(
+      [ligne('3', '2'), ligne('3', '2'), ligne('7', '1')],
+      [
+        { id: 3, prix: '2.5', stock: 3 },
+        { id: 7, prix: '89.00', stock: 1 },
+      ],
+      undefined,
+    );
     expect(cart.missing.map((l) => [l.id, l.qte])).toEqual([['3', 4]]);
   });
 
@@ -63,7 +67,12 @@ describe('computeCart', () => {
 
   it('un panier vide ne coute que le port', () => {
     expect(computeCart([], products, undefined)).toEqual({
-      lines: [], missing: [], subtotal: 0, discount: 0, shipping: 5.9, total: 5.9,
+      lines: [],
+      missing: [],
+      subtotal: 0,
+      discount: 0,
+      shipping: 5.9,
+      total: 5.9,
     });
   });
 
@@ -80,7 +89,11 @@ describe('computeCart', () => {
 });
 
 describe('ttc', () => {
-  it.each([['2.5', 3], ['89.00', 106.8], ['24.9', 29.88]])('%s HT donne %s TTC a 20 %%', (ht, attendu) => {
+  it.each([
+    ['2.5', 3],
+    ['89.00', 106.8],
+    ['24.9', 29.88],
+  ])('%s HT donne %s TTC a 20 %%', (ht, attendu) => {
     expect(ttc(ht)).toBeCloseTo(attendu, 10);
   });
 });
@@ -114,7 +127,11 @@ describe('seuil de livraison apres remise', () => {
 });
 
 describe('parseQuantity', () => {
-  it.each([['1', 1], ['999999', 999999], [2, 2]])('%s est valide', (qte, n) => {
+  it.each([
+    ['1', 1],
+    ['999999', 999999],
+    [2, 2],
+  ])('%s est valide', (qte, n) => {
     expect(parseQuantity(qte)).toBe(n);
   });
 

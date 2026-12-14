@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startServer, stopServer } from './helpers/server.js';
 import { actionAdmin, connexionAdmin } from './helpers/admin.js';
+import { commander } from './helpers/commande.js';
 
 let server;
 
@@ -24,10 +25,6 @@ function ecrireIds(liste) {
   fs.writeFileSync(fichier(), JSON.stringify(liste.map((id) => ({ ...modele, id }))));
 }
 
-function commander() {
-  return fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie: 'panier=3:1' }, body: 'nom=Client' });
-}
-
 async function supprimer(id) {
   return actionAdmin(server, await connexionAdmin(server, 'admin123'), { action: 'supprimer', id: String(id) });
 }
@@ -35,19 +32,19 @@ async function supprimer(id) {
 describe('identifiant de commande', () => {
   it('reste unique apres une suppression', async () => {
     await supprimer(1);
-    await commander();
+    await commander(server.url, 'panier=3:1');
     expect(ids()).toEqual([2, 3, 4]);
   });
 
   it('vaut 1 sans commande', async () => {
     ecrireIds([]);
-    await commander();
+    await commander(server.url, 'panier=3:1');
     expect(ids()).toEqual([1]);
   });
 
   it('depasse le plus grand identifiant, meme dans le desordre ou en texte', async () => {
     ecrireIds([7, '9', 2]);
-    await commander();
+    await commander(server.url, 'panier=3:1');
     expect(ids()).toEqual([7, '9', 2, 10]);
   });
 });

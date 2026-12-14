@@ -14,7 +14,10 @@ afterEach(async () => {
 
 async function demarrer(champs = {}) {
   const produits = JSON.parse(fs.readFileSync(new URL('./fixtures/data/produits.json', import.meta.url), 'utf8'));
-  Object.assign(produits.find((p) => p.id === 3), champs);
+  Object.assign(
+    produits.find((p) => p.id === 3),
+    champs,
+  );
   server = await startServer({ donnees: { 'produits.json': JSON.stringify(produits) } });
 }
 
@@ -23,7 +26,7 @@ async function panier(cookie) {
 }
 
 describe('XSS du panier', () => {
-  it('la quantite de l\'issue est refusee et ne ressort pas', async () => {
+  it("la quantite de l'issue est refusee et ne ressort pas", async () => {
     await demarrer();
     const res = await fetch(server.url + '/?page=ajout&id=3&qte=' + encodeURIComponent(CHARGE), { redirect: 'manual' });
     expect(res.status).toBe(400);
@@ -31,10 +34,13 @@ describe('XSS du panier', () => {
     expect(await res.text()).not.toContain(CHARGE);
   });
 
-  it.each(['panier=3:' + CHARGE, 'panier=' + CHARGE + ':1', 'panier=3:1:' + CHARGE])('le cookie %s ne ressort pas', async (cookie) => {
-    await demarrer();
-    expect(await panier(cookie)).not.toContain('alert(1)');
-  });
+  it.each(['panier=3:' + CHARGE, 'panier=' + CHARGE + ':1', 'panier=3:1:' + CHARGE])(
+    'le cookie %s ne ressort pas',
+    async (cookie) => {
+      await demarrer();
+      expect(await panier(cookie)).not.toContain('alert(1)');
+    },
+  );
 
   it('le nom du produit est echappe dans la ligne et dans le message de stock', async () => {
     await demarrer({ nom: CHARGE, stock: 1 });
@@ -43,7 +49,7 @@ describe('XSS du panier', () => {
     expect(html.split(ECHAPPEE)).toHaveLength(3);
   });
 
-  it('l\'id du produit est echappe dans le lien de suppression', async () => {
+  it("l'id du produit est echappe dans le lien de suppression", async () => {
     await demarrer({ id: '"><b>x' });
     const html = await panier('panier="><b>x:1');
     expect(html).toContain('id=&quot;&gt;&lt;b&gt;x');

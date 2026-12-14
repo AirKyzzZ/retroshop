@@ -8,6 +8,11 @@ let server;
 
 beforeAll(async () => {
   server = await startServer();
+  // plus aucune page HTML statique dans public/ depuis #48, ni de script depuis #54 :
+  // on en pose dans la copie
+  fs.writeFileSync(server.dir + '/public/page.html', '<p>page</p>');
+  fs.mkdirSync(server.dir + '/public/js');
+  fs.writeFileSync(server.dir + '/public/js/scripts.js', 'var a = 1;');
 });
 afterAll(() => stopServer(server));
 
@@ -15,11 +20,13 @@ afterAll(() => stopServer(server));
 function brut(chemin, accepte) {
   return new Promise((resolve, reject) => {
     const headers = accepte === undefined ? {} : { 'Accept-Encoding': accepte };
-    http.get({ host: '127.0.0.1', port: 8080, path: chemin, headers }, (res) => {
-      const morceaux = [];
-      res.on('data', (d) => morceaux.push(d));
-      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, octets: Buffer.concat(morceaux) }));
-    }).on('error', reject);
+    http
+      .get({ host: '127.0.0.1', port: 8080, path: chemin, headers }, (res) => {
+        const morceaux = [];
+        res.on('data', (d) => morceaux.push(d));
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, octets: Buffer.concat(morceaux) }));
+      })
+      .on('error', reject);
   });
 }
 
@@ -30,7 +37,7 @@ describe('en-tetes des fichiers statiques', () => {
     ['/img/new.gif', 'image/gif', 'public, max-age=604800'],
     ['/img/produits/p1.jpg', 'image/jpeg', 'public, max-age=604800'],
     ['/img/banniere.webp', 'image/webp', 'public, max-age=604800'],
-    ['/old/menu.html', 'text/html; charset=iso-8859-1', 'no-cache'],
+    ['/page.html', 'text/html; charset=utf-8', 'no-cache'],
   ])('%s : type et cache', async (chemin, type, cache) => {
     const r = await brut(chemin);
     expect(r.status).toBe(200);

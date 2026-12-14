@@ -2,184 +2,348 @@
    MEGASHOP 2000 - feuille de style
    NE PAS TOUCHER !!! (sinon ca casse tout)
    ============================================ */
-@import url("style2.css");
-
 BODY {
   background-image: url(/img/bg.gif);
   background-color: #000080;
-  font-family: "Comic Sans MS", Verdana, Arial, Helvetica, sans-serif;
+  font-family: 'Comic Sans MS', Verdana, Arial, Helvetica, sans-serif;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
   margin: 0px;
-  scrollbar-face-color: #FFCC00;
-  scrollbar-arrow-color: #FF0000;
-  scrollbar-track-color: #000066;
-  scrollbar-3dlight-color: #FFFF00;
-  scrollbar-darkshadow-color: #000000;
-  cursor: crosshair;
 }
 
-TD, TH, P, DIV, SPAN, LI {
-  font-family: "Comic Sans MS", Verdana, Arial;
+TD,
+TH,
+P,
+DIV,
+SPAN,
+LI {
+  font-family: 'Comic Sans MS', Verdana, Arial;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
-A:link    { color: #FFFF00; text-decoration: underline; }
-A:visited { color: #FF9900; text-decoration: underline; }
-A:hover   { color: #FF0000; background-color: #FFFF00; text-decoration: none; cursor: hand; }
-A:active  { color: #00FF00; }
+A:link {
+  color: #ffff00;
+  text-decoration: underline;
+}
+A:visited {
+  color: #ff9900;
+  text-decoration: underline;
+}
+A:hover {
+  color: #990000;
+  background-color: #ffff00;
+  text-decoration: none;
+}
+A:active {
+  color: #00ff00;
+}
+/* un SPAN dans un lien prend la couleur du lien (et non le blanc de la regle SPAN) */
+A SPAN {
+  color: inherit;
+}
 
-IMG { border: 0px; }
+IMG {
+  border: 0px;
+}
 
-INPUT, TEXTAREA, SELECT {
-  font-family: "Courier New", Courier;
+INPUT,
+TEXTAREA,
+SELECT {
+  font-family: 'Courier New', Courier;
   font-size: 11px;
   color: #000000;
-  background-color: #FFFFCC;
-  border: 2px solid #FF0000;
+  background-color: #ffffcc;
+  border: 2px solid #ff0000;
 }
 
-HR { color: #FF0000; height: 3px; }
+HR {
+  color: #ff0000;
+  height: 3px;
+}
 
-H1 { font-size: 24px !important; color: #FF0000 !important; text-decoration: blink; }
-H2 { font-size: 18px; color: #FFFF00; }
-H3 { font-size: 14px; color: #00FF00; }
-
-/* ---- les titres ---- */
-.titre {
+H1 {
   font-size: 24px !important;
-  color: #FF0000 !important;
-  font-weight: bold !important;
-  filter: progid:DXImageTransform.Microsoft.Shadow(color=#000000, direction=135, strength=4);
+  color: #ff0000 !important;
 }
-.titre2 { font-size: 20px; color: #FF0000; font-weight: bold; filter: shadow(color=#000000, direction=135); }
-.titre3 { font-size: 16px; color: #FFFF00; font-weight: bold; }
-.titre_page { font-size: 24px !important; color: #FF0000 !important; font-weight: bold !important; }
-
-/* ---- prix ---- */
-.prix  { color: #00FF00; font-size: 14px; font-weight: bold; }
-.prix2 { color: #00FF00; font-size: 14px; font-weight: bold; }
-.prix3 { color: #00FF00; font-size: 14px; font-weight: bold; }
-.prix_barre { color: #999999; text-decoration: line-through; }
-.promo { color: #FF0000 !important; font-size: 16px !important; font-weight: bold !important; background-color: #FFFF00; }
-
-/* ---- cadres (hack IE) ---- */
-.cadre {
-  border: 3px double #FFFF00;
-  padding: 5px;
-  background-color: #000066;
-  filter: alpha(opacity=90);
-  -moz-opacity: 0.9;
-  opacity: 0.9;
-  zoom: 1;
+H2 {
+  font-size: 18px;
+  color: #ffff00;
 }
-.cadre2 { border: 3px double #FFFF00; padding: 5px; background-color: #000066; filter: alpha(opacity=90); -moz-opacity: 0.9; zoom: 1; }
-.cadre3 { border: 3px double #FFFF00; padding: 5px; background-color: #000066; filter: alpha(opacity=90); -moz-opacity: 0.9; zoom: 1; }
+H3 {
+  font-size: 14px;
+  color: #00ff00;
+}
 
-.clearfix { zoom: 1; }
-* html .clearfix { height: 1%; }
-*+html .clearfix { min-height: 1%; }
-.old_ie { _height: 20px; *display: inline; }
-
-/* ---- calques positionnes en absolu (Dreamweaver) ---- */
-#Layer1 { position: absolute; left: 12px; top: 140px; width: 150px; height: 400px; z-index: 1; }
-#Layer2 { position: absolute; left: 640px; top: 140px; width: 150px; height: 300px; z-index: 2; }
-#Layer3 { position: absolute; left: 300px; top: 20px; width: 200px; height: 50px; z-index: 3; visibility: hidden; }
-
-/* ---- tableaux ---- */
-.tab_produits { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
-.tab_produits TD { border: 1px solid #FFFF00; padding: 4px; }
-.tab_panier   { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
-.tab_panier TD { border: 1px solid #FFFF00; padding: 4px; }
-.tab_admin    { border-collapse: collapse; width: 100%; border: 1px solid #FFFF00; }
-.tab_admin TD { border: 1px solid #FFFF00; padding: 4px; }
-
-/* ---- boutons ---- */
-.bouton { background-color: #C0C0C0; border: 2px outset #FFFFFF; color: #000000; font-weight: bold; padding: 2px 10px; cursor: hand; }
-.bouton:hover { background-color: #FFFF00; }
-.bouton2 { background-color: #C0C0C0; border: 2px outset #FFFFFF; color: #000000; font-weight: bold; padding: 2px 10px; cursor: hand; }
-
-/* ---- texte ---- */
-.rouge  { color: #FF0000; }
-.vert   { color: #00FF00; }
-.jaune  { color: #FFFF00; }
-.bleu   { color: #0000FF; }
-.rose   { color: #FF00FF; }
-.petit  { font-size: 9px; }
-.moyen  { font-size: 12px; }
-.grand  { font-size: 18px; }
-.enorme { font-size: 36px; }
-.gras   { font-weight: bold; }
-.centre { text-align: center; }
-.gauche { text-align: left; }
-.droite { text-align: right; }
-
-/* ---- ancien menu en liste (plus utilise depuis la version 2) ---- */
-#menu { margin: 0; padding: 0; list-style: none; }
-#menu LI { float: left; margin-right: 4px; }
-#menu LI A { display: block; padding: 4px 10px; background: #FFCC00; color: #000; border: 2px outset #FFF; }
-#menu LI A:hover { background: #FF0000; color: #FFF; }
-#menu_gauche { margin: 0; padding: 0; list-style: none; }
-#menu_gauche LI { margin-bottom: 4px; }
-#menu_gauche LI A { display: block; padding: 4px 10px; background: #FFCC00; color: #000; border: 2px outset #FFF; }
+/* ---- remplacent les balises FONT, CENTER et MARQUEE (#54) ---- */
+.petit {
+  font-size: 10px;
+}
+.moyen {
+  font-size: 14px;
+}
+.grand {
+  font-size: 18px;
+}
+.titre {
+  font-size: 24px;
+}
+.vert {
+  color: #00ff00;
+}
+.jaune {
+  color: #ffff00;
+}
+.rouge {
+  color: #ff9999;
+}
+.gris {
+  color: #999999;
+}
+.blanc {
+  color: #ffffff;
+}
+.centre {
+  text-align: center;
+}
+.centre > TABLE {
+  margin: 0 auto;
+  text-align: left;
+}
+/* ---- accessibilite (#56) ---- */
+/* lien visite sur le fond rouge de la promo : #ff9900 n'y fait que 3,4:1 */
+.promo A:visited {
+  color: #ffcc66;
+}
+A:focus,
+INPUT:focus,
+TEXTAREA:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+/* lisible par les lecteurs d'ecran seulement */
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* lien d'evitement : visible quand il recoit le focus clavier */
+.evitement {
+  position: absolute;
+  left: -9999px;
+}
+.evitement:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 4px 8px;
+  background-color: #ffff00;
+  color: #000000;
+}
 
 /* ---- impression ---- */
 @media print {
-  BODY { background-image: none; background-color: #FFFFFF; color: #000000; }
-  A { color: #000000; }
-  .noprint { display: none; }
+  BODY {
+    background-image: none;
+    background-color: #ffffff;
+    color: #000000;
+  }
+  A {
+    color: #000000;
+  }
 }
-
-/* noel 2006 */
-.noel { color: #FF0000; font-size: 20px; font-weight: bold; }
 
 /* ---- mise en page (grid / flexbox) ---- */
-*, *::before, *::after { box-sizing: border-box; }
-.site { max-width: 780px; margin: 0 auto; background: #000080; text-align: center; }
-.entete img { display: block; width: 100%; height: auto; }
-.bandeau { background: #FF0000; overflow: hidden; padding: 2px 5px; }
-.colonnes { display: grid; grid-template-columns: 140px minmax(0, 1fr) 170px; }
-.nav-site { display: flex; flex-direction: column; gap: 6px; padding: 14px 10px; background: #000066; }
-.nav-site a:link, .nav-site a:visited {
-  display: block; padding: 5px 4px; background: #C0C0C0; border: 2px outset #FFFFFF;
-  color: #000000; font-weight: bold; text-decoration: none; text-transform: uppercase;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-.nav-site a:hover, .nav-site a:focus { background: #FFFF00; color: #000000; }
-.contenu { min-width: 0; padding: 10px; background: #003399; text-align: left; overflow-wrap: anywhere; }
-.encarts { padding: 14px 8px; background: #000066; }
-.promo-jour { margin: 0 auto 14px; max-width: 150px; padding: 6px; background: #FF0000; border: 3px solid #FFFF00; }
-.pied { padding: 4px; background: #000066; }
-.vedettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; text-align: center; }
-.vedettes img { max-width: 100%; height: auto; }
-.liste-produits { list-style: none; margin: 0; padding: 0; border-top: 1px solid #FFFF00; }
+.site {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #000080;
+  text-align: center;
+}
+.entete img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bandeau {
+  background: #b00000;
+  color: #ffff00;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  padding: 2px 5px;
+}
+.colonnes {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 170px;
+}
+.nav-site {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 10px;
+  background: #000066;
+}
+.nav-site a:link,
+.nav-site a:visited {
+  display: block;
+  padding: 5px 4px;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  color: #000000;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-site a:hover,
+.nav-site a:focus {
+  background: #ffff00;
+  color: #000000;
+}
+.contenu {
+  min-width: 0;
+  padding: 10px;
+  background: #003399;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.encarts {
+  padding: 14px 8px;
+  background: #000066;
+}
+.promo-jour {
+  margin: 0 auto 14px;
+  max-width: 150px;
+  padding: 6px;
+  background: #b00000;
+  border: 3px solid #ffff00;
+}
+.pied {
+  padding: 4px;
+  background: #000066;
+}
+.vedettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+.vedettes img {
+  max-width: 100%;
+  height: auto;
+}
+.liste-produits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ffff00;
+}
 .article {
-  display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 8px; padding: 6px;
-  border: 1px solid #FFFF00; border-top: 0;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #ffff00;
+  border-top: 0;
 }
-.article img { max-width: 100%; height: auto; }
-.article-prix { min-width: 90px; text-align: center; align-self: center; overflow-wrap: normal; }
-.fiche { display: flex; flex-wrap: wrap; gap: 10px; }
-.fiche img { max-width: 100%; height: auto; }
-.fiche-texte { flex: 1 1 200px; min-width: 0; }
-.champs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 10px; align-items: center; }
-.champs input { justify-self: start; max-width: 100%; }
-.champs input[type=submit] { grid-column: 1 / -1; justify-self: center; }
-.contenu input, .contenu textarea { max-width: 100%; }
-.tableau { overflow-x: auto; overflow-wrap: normal; }
-.message { margin-bottom: 12px; border: 1px solid #FFFF00; }
-.message > div { padding: 4px; }
-.message-titre { background: #000066; border-bottom: 1px solid #FFFF00; }
-.lien-commander:hover, .lien-commander:focus { background: #FFFF00 !important; }
-.lien-commander:link, .lien-commander:visited {
-  display: inline-block; padding: 6px 18px; background: #C0C0C0; border: 2px outset #FFFFFF;
-  color: #000000; font-weight: bold; text-decoration: none; text-transform: uppercase;
+.article img {
+  max-width: 100%;
+  height: auto;
+}
+.article-prix {
+  min-width: 90px;
+  text-align: center;
+  align-self: center;
+  overflow-wrap: normal;
+}
+.fiche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fiche img {
+  max-width: 100%;
+  height: auto;
+}
+.fiche-texte {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.champs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+}
+.champs input {
+  justify-self: start;
+  max-width: 100%;
+}
+.champs input[type='submit'] {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.contenu input,
+.contenu textarea {
+  max-width: 100%;
+}
+.tableau {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.message {
+  margin-bottom: 12px;
+  border: 1px solid #ffff00;
+}
+.message > div {
+  padding: 4px;
+}
+.message-titre {
+  background: #000066;
+  border-bottom: 1px solid #ffff00;
+}
+.lien-commander:hover,
+.lien-commander:focus {
+  background: #ffff00 !important;
+}
+.lien-commander:link,
+.lien-commander:visited {
+  display: inline-block;
+  padding: 6px 18px;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  color: #000000;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 @media (max-width: 780px) {
-  .colonnes { display: flex; flex-direction: column; }
-  .nav-site { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; }
-  .nav-site a:link, .nav-site a:visited { height: 100%; font-size: 11px; }
-  .article { grid-template-columns: 80px minmax(0, 1fr); }
-  .article-prix { grid-column: 1 / -1; }
+  .colonnes {
+    display: flex;
+    flex-direction: column;
+  }
+  .nav-site {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px;
+  }
+  .nav-site a:link,
+  .nav-site a:visited {
+    height: 100%;
+    font-size: 11px;
+  }
+  .article {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .article-prix {
+    grid-column: 1 / -1;
+  }
 }

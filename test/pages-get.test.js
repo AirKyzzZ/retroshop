@@ -17,7 +17,7 @@ async function page(chemin, options) {
   return {
     status: res.status,
     type: res.headers.get('content-type'),
-    html: octets.toString('latin1'),
+    html: octets.toString('utf8'),
     octets,
   };
 }
@@ -44,7 +44,7 @@ describe('pages ?page=', () => {
   ])('%s repond en HTML', async (chemin, contenu) => {
     const r = await page(chemin);
     expect(r.status).toBe(200);
-    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.type).toBe('text/html; charset=utf-8');
     expect(r.html).toContain(contenu);
   });
 });
@@ -65,11 +65,11 @@ describe('accueil', () => {
 });
 
 describe('catalogue', () => {
-  it('liste les 10 produits dans l\'ordre du fichier, avec prix en euros et en francs', async () => {
+  it("liste les 10 produits dans l'ordre du fichier, avec prix en euros seulement (#58)", async () => {
     const { html } = await page('/?page=catalogue');
     expect(ordreProduits(html)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(html).toContain('106,80 &euro;');
-    expect(html).toContain('(700,56 F)');
+    expect(html).not.toMatch(/\d F\b/);
   });
 
   it('tri=prix trie par prix numerique croissant', async () => {
@@ -96,11 +96,11 @@ describe('catalogue', () => {
 });
 
 describe('fiche produit', () => {
-  it('affiche le nom, le prix, les francs et le stock', async () => {
+  it('affiche le nom, le prix en euros et le stock, sans francs (#58)', async () => {
     const { html } = await page('/?page=produit&id=7');
     expect(html).toContain('Ecran CRT 17 pouces');
     expect(html).toContain('106,80 &euro; TTC');
-    expect(html).toContain('soit 700,56 F');
+    expect(html).not.toMatch(/\d F\b/);
     expect(html).toContain('(5 disponibles)');
   });
 
@@ -118,9 +118,9 @@ describe('recherche', () => {
     expect(ordreProduits(html)).toEqual([8]);
   });
 
-  it('est sensible a la casse', async () => {
+  it('est insensible a la casse (#21)', async () => {
     const { html } = await page('/?page=recherche&mot=modem');
-    expect(html).toContain('Aucun resultat.');
+    expect(ordreProduits(html)).toEqual([8]);
   });
 
   it('affiche le meme prix TTC que le catalogue', async () => {
@@ -143,7 +143,6 @@ describe('mentions legales', () => {
 describe('fichiers statiques', () => {
   it.each([
     ['/css/style.css', 'text/css; charset=utf-8'],
-    ['/js/scripts.js', 'text/javascript; charset=utf-8'],
     ['/img/new.gif', 'image/gif'],
     ['/img/produits/p1.jpg', 'image/jpeg'],
     ['/img/banniere.webp', 'image/webp'],
@@ -163,10 +162,10 @@ describe('pages introuvables', () => {
     '/son/fond.mid',
     '/img/curseur.cur',
     '/css/iepngfix.htc',
-  ])('%s repond 404 avec la page d\'erreur', async (chemin) => {
+  ])("%s repond 404 avec la page d'erreur", async (chemin) => {
     const r = await page(chemin);
     expect(r.status).toBe(404);
-    expect(r.type).toBe('text/html; charset=iso-8859-1');
+    expect(r.type).toBe('text/html; charset=utf-8');
     expect(r.html).toContain('Erreur 404 - Page introuvable');
   });
 });

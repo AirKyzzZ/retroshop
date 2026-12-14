@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readJson, writeJson } from '../lib/stockage.js';
 import { startServer, stopServer } from './helpers/server.js';
+import { commander } from './helpers/commande.js';
 
 describe('writeJson', () => {
   let dir;
@@ -25,7 +26,7 @@ describe('writeJson', () => {
     expect(fs.readdirSync(dir)).toEqual(['a.json']);
   });
 
-  it('garde l\'ancien contenu si l\'ecriture est interrompue', () => {
+  it("garde l'ancien contenu si l'ecriture est interrompue", () => {
     const ecrire = fs.writeFileSync;
     vi.spyOn(fs, 'writeFileSync').mockImplementation((f, contenu) => {
       ecrire(f, contenu.slice(0, 2));
@@ -36,8 +37,10 @@ describe('writeJson', () => {
     expect(fs.readdirSync(dir)).toEqual(['a.json']);
   });
 
-  it('garde l\'ancien contenu si le renommage echoue', () => {
-    vi.spyOn(fs, 'renameSync').mockImplementation(() => { throw new Error('refuse'); });
+  it("garde l'ancien contenu si le renommage echoue", () => {
+    vi.spyOn(fs, 'renameSync').mockImplementation(() => {
+      throw new Error('refuse');
+    });
     expect(() => writeJson(fichier, [1, 2, 3])).toThrow('refuse');
     expect(readJson(fichier)).toEqual([1]);
     expect(fs.readdirSync(dir)).toEqual(['a.json']);
@@ -58,8 +61,12 @@ describe('demarrage', () => {
   });
 
   it.each([
-    ['produits.json', '[{"id": 1'], ['commandes.json', '[{"id": 1'], ['livredor.json', '[{"id": 1'],
-    ['produits.json', '{}'], ['commandes.json', '{}'], ['livredor.json', '{}'],
+    ['produits.json', '[{"id": 1'],
+    ['commandes.json', '[{"id": 1'],
+    ['livredor.json', '[{"id": 1'],
+    ['produits.json', '{}'],
+    ['commandes.json', '{}'],
+    ['livredor.json', '{}'],
   ])('%s contenant %s arrete le serveur avec une erreur claire', async (nom, contenu) => {
     let erreur;
     try {
@@ -67,7 +74,7 @@ describe('demarrage', () => {
     } catch (e) {
       erreur = e;
     }
-    expect(erreur?.message).toContain('Fichier illisible : data/' + nom);
+    expect(erreur?.message).toMatch(new RegExp('Fichier illisible : .*data/' + nom));
   });
 });
 
@@ -81,7 +88,7 @@ describe('ordre des ecritures', () => {
     const produits = path.join(server.dir, 'data/produits.json');
     const avant = fs.readFileSync(produits, 'utf8');
     fs.mkdirSync(path.join(server.dir, 'data/commandes.json.tmp'));
-    const res = await fetch(server.url + '/?page=valider', { method: 'POST', headers: { cookie: 'panier=3:1' }, body: 'nom=Client' });
+    const res = await commander(server.url, 'panier=3:1');
     expect(res.status).toBe(500);
     expect(fs.readFileSync(produits, 'utf8')).toBe(avant);
   });

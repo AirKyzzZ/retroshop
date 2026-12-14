@@ -30,10 +30,16 @@ describe('montants affiches', () => {
   afterAll(() => stopServer(server));
 
   it.each([
-    '/?page=accueil', '/?page=catalogue', '/?page=produit&id=1', '/?page=recherche&mot=Modem',
-    '/?page=panier', '/?page=admin',
-  ])('%s n\'affiche que des montants a deux decimales', async (chemin) => {
-    const res = await fetch(server.url + chemin, { headers: { cookie: 'panier=1:3|3:2|7:1; remise=BIENVENUE5; ' + admin.cookie } });
+    '/?page=accueil',
+    '/?page=catalogue',
+    '/?page=produit&id=1',
+    '/?page=recherche&mot=Modem',
+    '/?page=panier',
+    '/?page=admin',
+  ])("%s n'affiche que des montants a deux decimales", async (chemin) => {
+    const res = await fetch(server.url + chemin, {
+      headers: { cookie: 'panier=1:3|3:2|7:1; remise=BIENVENUE5; ' + admin.cookie },
+    });
     const html = await res.text();
     expect(html).toMatch(/\d,\d{2} &euro;/);
     expect(html).not.toMatch(/\d\.\d+\s*(&euro;|F\b|<\/FONT>)/);

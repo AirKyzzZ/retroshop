@@ -12,8 +12,15 @@ const html = async (chemin) => (await fetch(server.url + chemin)).text();
 
 describe('mise en page sans tableaux de presentation', () => {
   it.each([
-    '/', '/?page=catalogue', '/?page=produit&id=1', '/?page=commande', '/?page=recherche&mot=a',
-    '/?page=livredor', '/?page=contact', '/?page=mentions', '/?page=panier',
+    '/',
+    '/?page=catalogue',
+    '/?page=produit&id=1',
+    '/?page=commande',
+    '/?page=recherche&mot=a',
+    '/?page=livredor',
+    '/?page=contact',
+    '/?page=mentions',
+    '/?page=panier',
   ])('%s : aucun tableau ni largeur fixe de 780 px', async (chemin) => {
     const page = await html(chemin);
     expect(page).not.toMatch(/<TABLE/i);
@@ -29,7 +36,7 @@ describe('mise en page sans tableaux de presentation', () => {
     expect(page).toContain('CLASS="lien-commander">Commander</A>');
   });
 
-  it('une recherche sans resultat n\'ouvre pas de liste vide', async () => {
+  it("une recherche sans resultat n'ouvre pas de liste vide", async () => {
     const page = await html('/?page=recherche&mot=zzzz');
     expect(page).toContain('Aucun resultat.');
     expect(page).not.toContain('liste-produits');
@@ -39,7 +46,7 @@ describe('mise en page sans tableaux de presentation', () => {
   it('la navigation est en texte et non en boutons image', async () => {
     const page = await html('/');
     const nav = page.slice(page.indexOf('<NAV'), page.indexOf('</NAV>'));
-    for (const libelle of ['Accueil', 'Catalogue', 'Mon panier', 'Recherche', 'Livre d\'or', 'Contact']) {
+    for (const libelle of ['Accueil', 'Catalogue', 'Mon panier', 'Recherche', "Livre d'or", 'Contact']) {
       expect(nav).toContain('>' + libelle + '</A>');
     }
     expect(nav).not.toMatch(/<IMG/i);
