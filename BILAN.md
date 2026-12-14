@@ -1,19 +1,19 @@
 # Bilan critique et note sur l'usage de l'IA
 
-> **Brouillon (#61).** Les faits ci-dessous viennent de `CARNET.md` et des PR. Les réponses aux
-> 6 questions de l'annexe de l'énoncé et les jugements personnels restent à rédiger par l'équipe :
-> l'énoncé n'est pas dans le dépôt, donc les questions ne sont pas reprises ici.
+> Les faits ci-dessous viennent de `CARNET.md` et des PR. La section 3 répond aux 6 questions de
+> l'annexe de l'énoncé, chacun pour soi quand la question est personnelle.
 
 ## 1. Écart entre temps estimé et temps réel
 
-Calculé à partir de `CARNET.md` (33 lignes au 2026-12-09).
+Calculé à partir de `CARNET.md` (73 lignes au 2026-12-14).
 
 | Lot | Estimé | Réel (agent) | Réel (humain) |
 |---|---|---|---|
 | Session de Maël du 03/12, 22 tickets : 7 de moins de 30 min, 11 de 30 min à 1 h, 4 de 1 à 2 h | 9 h 30 à 22 h 30 (taille des issues) | environ 1 h 25 pour toute la session (11:20 à 12:45) | non mesuré |
-| #27 (tri par prix) | 20 min | 1 min | à compléter |
-| #1 et #2 | 10 à 15 min (#1) | 2 min pour les deux | à compléter |
-| Tickets de Simon (#3 à #9, #14, #15, #25, #39, #44, #47, #52, #53, #55, #57) | à compléter | à compléter | à compléter |
+| #27 (tri par prix) | 20 min | 1 min | non mesuré |
+| #10 (tests du panier et des commandes) | 2 à 4 h (taille de l'issue) | 2 min, avec la review de #63 à #67 | non mesuré |
+| #1 et #2 | 10 à 15 min (#1), 30 min à 1 h (#2) | 2 min pour les deux | non mesuré |
+| Tickets de Simon, 16 tickets estimés (#3 ne l'était pas) | 12 à 26 h (taille des issues) | non relevé | non mesuré |
 
 Ce que le carnet permet de dire, et ce qu'il ne permet pas :
 
@@ -25,8 +25,9 @@ Ce que le carnet permet de dire, et ce qu'il ne permet pas :
 - Les PR de la session ont été empilées : le travail a ensuite coûté du temps humain et agent en
   rebases (voir §2), temps qui n'apparaît pas dans le carnet.
 
-À faire : chaque membre complète ses lignes « humain » (relecture comprise) ; l'écart se calcule
-ensuite ligne par ligne.
+Nous n'avons pas relevé le temps humain au fil de l'eau, et nous avons préféré écrire « non mesuré »
+plutôt que d'inventer un chiffre après coup. *Leçon : noter l'heure de début et de fin de chaque
+relecture, car c'est elle qui coûte, pas l'écriture du code.*
 
 ## 2. Erreurs de l'IA les plus instructives, et comment elles ont été détectées
 
@@ -81,6 +82,9 @@ entre parenthèses renvoient aux tickets qui les prouvent.
      tâches longues et répétitives dont le résultat se vérifie mécaniquement, le test passe ou non.
      Sa limite : en relecture, deux tests de #9 figeaient un bug sans le préfixe `current behaviour`.
    - *Maël :* à compléter.
+2. **Quelles ont été ses deux erreurs les plus instructives, et comment les avez-vous détectées ?**
+   Le test des antislashs qui ne testait rien (#47), vu en relecture par Maël, et la XSS réintroduite
+   par une fusion (#15 sur #17), vue par les tests de `main`. Détail et autres cas en section 2.
 3. **Qu'avez-vous décidé de ne jamais lui confier ?**
    - *Maxime :* la validation finale, les verdicts et les temps du carnet, et les secrets.
    - *Simon :* les verdicts et les temps humains du carnet, que `AGENTS.md` interdit d'inventer
@@ -88,6 +92,9 @@ entre parenthèses renvoient aux tickets qui les prouvent.
      secrets et les données personnelles dans un prompt, et la fusion d'une PR sans l'approbation
      d'un pair.
    - *Maël :* à compléter.
+4. **Quel écart y a-t-il eu entre le temps estimé et le temps réel ?**
+   L'agent va beaucoup plus vite que l'estimation (1 h 25 pour 22 tickets estimés à 9 h 30 au moins),
+   mais le temps humain n'a pas été mesuré : l'écart réel n'est pas calculable. Détail en section 1.
 5. **Que changeriez-vous dans votre façon de lui demander les choses ?**
    - *Maxime :* demander la preuve (une commande et son résultat) plutôt qu'une affirmation, et
      éviter les longues piles de PR, qui nous ont coûté beaucoup de conflits.
@@ -103,8 +110,11 @@ entre parenthèses renvoient aux tickets qui les prouvent.
 
 ## 4. Note sur l'usage de l'IA
 
-Outil principal : Claude Code (Opus 5.5 et Sonnet 5.5 selon les lignes du carnet). Les niveaux
-d'effort sont encore « à compléter » pour la plupart des lignes.
+Outil principal : Claude Code, avec Opus 5.5 pour Maxime et Maël et Sonnet 5.5 pour Simon. Le modèle
+et l'effort de chaque ticket sont dans `CARNET.md`.
 
-*Jugement d'ensemble à rédiger par l'équipe : ce que l'IA a accéléré, ce qu'elle a coûté en
-relecture, ce qu'on ne lui délèguerait plus.*
+- **Ce que l'IA a accéléré :** l'écriture du code et surtout des tests, dont le résultat se vérifie
+  en lançant une commande.
+- **Ce qu'elle a coûté :** la relecture, et les conflits causés par les longues piles de PR.
+- **Ce qu'on ne lui déléguerait plus :** dire qu'une PR est prête. On demande la commande qui le
+  prouve, et un humain valide.
