@@ -1,0 +1,39 @@
+section { background:#1E6F6C; padding:64px 140px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Atkinson Hyperlegible', Verdana, sans-serif; color:#16181D; }
+.spark { position:absolute; }
+.win { box-sizing:border-box; width:1640px; height:940px; background:#D6D8DC; padding:8px; display:flex; flex-direction:column; box-shadow:inset 4px 4px 0 #F7F8FA, inset -4px -4px 0 #5E626B, 16px 16px 0 #134A48; }
+.win.dialog { width:1180px; height:auto; }
+.bar { box-sizing:border-box; height:60px; padding:0 14px 0 24px; background:linear-gradient(90deg, #10246B, #3A6DB5); display:flex; align-items:center; justify-content:space-between; }
+.bar .title { font-family:'Silkscreen', 'Courier New', monospace; font-size:24px; color:#F7F8FA; margin:0; }
+.btns { display:flex; gap:8px; }
+.btn { width:36px; height:30px; background:#D6D8DC; box-shadow:inset 3px 3px 0 #F7F8FA, inset -3px -3px 0 #5E626B; }
+.pane { flex:1; margin-top:8px; background:#EEEFF1; padding:56px 96px 64px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:inset 3px 3px 0 #9A9EA6, inset -3px -3px 0 #FFFFFF; }
+.dialog .pane { padding:72px 96px 80px; }
+h1 { font-family:'Bricolage Grotesque', Georgia, serif; font-size:104px; line-height:1.0; font-weight:800; letter-spacing:-2px; color:#16181D; margin:0 0 32px; max-width:1300px; }
+h2 { font-family:'Bricolage Grotesque', Georgia, serif; font-size:64px; line-height:1.05; font-weight:800; letter-spacing:-1px; color:#16181D; margin:0 0 48px; max-width:1300px; }
+h3 { font-family:'Bricolage Grotesque', Georgia, serif; font-size:32px; line-height:1.15; font-weight:700; color:#16181D; margin:0 0 10px; }
+p { font-size:30px; line-height:1.45; color:#3F444E; margin:0; }
+.pane .lead { max-width:1120px; margin-bottom:48px; }
+.pane .small { font-size:24px; color:#4B505A; max-width:1200px; }
+.pane .after { margin-top:44px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:52px 72px; width:100%; }
+.item { display:flex; flex-direction:column; align-items:center; }
+.tick { width:48px; height:6px; background:#B00000; margin-bottom:20px; }
+.item .txt { font-size:24px; line-height:1.45; color:#3F444E; max-width:400px; }
+.item .step { font-family:'Bricolage Grotesque', Georgia, serif; font-size:56px; line-height:1; font-weight:800; color:#B00000; margin-bottom:12px; }
+.stat .big { font-family:'Bricolage Grotesque', Georgia, serif; font-size:80px; line-height:1; font-weight:800; letter-spacing:-1px; color:#B00000; }
+.stat .was { font-size:24px; color:#4B505A; margin-top:10px; }
+.stat .lbl { font-size:24px; font-weight:700; color:#16181D; margin-top:6px; }
+.flow { display:flex; align-items:center; gap:12px; }
+.flow .stepbox { box-sizing:border-box; width:228px; background:#F7F8FA; padding:20px 18px; box-shadow:inset -3px -3px 0 #9A9EA6, inset 3px 3px 0 #FFFFFF; display:flex; flex-direction:column; align-items:center; }
+.flow .n { font-family:'Bricolage Grotesque', Georgia, serif; font-size:40px; line-height:1; font-weight:800; color:#B00000; margin-bottom:8px; }
+.flow .t { font-size:24px; line-height:1.35; color:#16181D; }
+.flow x-shape { width:36px; height:18px; background:#10246B; }
+.chip { font-family:'Courier New', monospace; font-size:28px; font-weight:700; color:#16181D; background:#F7F8FA; padding:14px 24px; box-shadow:inset -3px -3px 0 #9A9EA6, inset 3px 3px 0 #FFFFFF; }
+table { width:100%; font-family:'Atkinson Hyperlegible', Verdana, sans-serif; font-size:26px; color:#16181D; }
+th { text-align:left; font-weight:700; background:#D6D8DC; padding:12px 20px; }
+td { text-align:left; padding:12px 20px; }
+.code { box-sizing:border-box; width:920px; text-align:left; background:#16181D; color:#E9EAEC; padding:36px 44px; font-family:'Courier New', monospace; font-size:26px; line-height:1.45; box-shadow:inset 3px 3px 0 #000000, inset -3px -3px 0 #4B505A; margin-bottom:40px; }
+.lesson { font-family:'Bricolage Grotesque', Georgia, serif; font-size:36px; font-weight:700; color:#B00000; margin-top:52px; }
+.progress { box-sizing:border-box; width:820px; height:44px; padding:6px; background:#F7F8FA; box-shadow:inset 3px 3px 0 #9A9EA6, inset -3px -3px 0 #FFFFFF; margin-top:56px; }
+.progress .fill { height:32px; background:repeating-linear-gradient(90deg, #10246B 0px, #10246B 26px, #F7F8FA 26px, #F7F8FA 32px); }
+.pane .caption { font-size:24px; color:#4B505A; margin-top:16px; }

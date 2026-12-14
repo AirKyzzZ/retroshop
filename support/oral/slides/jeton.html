@@ -1,0 +1,22 @@
+<section id="jeton" lang="fr">
+<svg class="spark" style="left:52px;top:96px" width="49" height="49" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/><rect x="3" y="3" width="1" height="1" fill="#FFF4CC"/></svg>
+<svg class="spark" style="left:1830px;top:860px" width="35" height="35" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFCC33"/><rect x="0" y="3" width="7" height="1" fill="#FFCC33"/><rect x="2" y="2" width="3" height="3" fill="#FFCC33"/></svg>
+<svg class="spark" style="left:1820px;top:150px" width="21" height="21" viewBox="0 0 7 7" aria-label=""><rect x="3" y="0" width="1" height="7" fill="#FFF4CC"/><rect x="0" y="3" width="7" height="1" fill="#FFF4CC"/></svg>
+<div class="win">
+<div class="bar"><p class="title">server.js</p><div class="btns"><div class="btn"></div><div class="btn"></div><div class="btn"></div></div></div>
+<div class="pane">
+<h2>Un formulaire, un seul envoi</h2>
+<pre class="code">function consommerJeton(table, jeton) {
+  if (typeof jeton != 'string' ||
+      !hasOwnProperty.call(table, jeton))
+    return false;
+  var valide = table[jeton].cree
+    &gt;= Date.now() - JETON_DUREE;
+  delete table[jeton];
+  return valide;
+}</pre>
+<p class="lead">Le jeton est vérifié puis supprimé : le second envoi reçoit 409. Il reste valable deux heures.</p>
+</div>
+</div>
+<aside>Code simplifié (Object.prototype.hasOwnProperty dans le vrai). Jeton aléatoire de 16 octets, table limitée à 10 000 jetons. La confirmation est lue par un jeton en cookie, pas par le numéro de commande, pour ne pas montrer la commande d’un autre. Limite : jetons en mémoire, effacés au redémarrage.</aside>
+</section>
