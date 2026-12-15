@@ -61,9 +61,9 @@ répondait 200 avant).
 
 ## 4. Limites de cet audit
 
-- Les cas de l'inventaire ont été reproduits par un script écrit avec une IA ; la relecture à la
-  main par un membre de l'équipe reste à faire (voir `AUDIT.md`, et l'issue #7 reste ouverte pour
-  cette raison).
+- Les cas de l'inventaire ont été reproduits par un script écrit avec une IA. Simon en a rejoué
+  douze à la main sur l'état initial (voir `AUDIT.md`) ; les autres reposent sur le script ou sur la
+  lecture du code.
 - Lighthouse mesure en simulation (réseau et processeur bridés) : les temps sont comparables entre
   eux, pas à un utilisateur réel.
 - La couverture ne compte que les modules importés dans le process de test (`lib/`) ; `server.js`,

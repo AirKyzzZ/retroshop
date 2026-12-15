@@ -84,7 +84,7 @@ flowchart LR
 | `lib/cookies.js`, `lib/dates.js`, `lib/format.js` | Cookies, dates, montants à deux décimales |
 | `data/` | Produits, commandes, livre d'or, compteur de visites |
 | `test/` | 38 fichiers de tests |
-| `support/` | Graphe 3D des tickets, indépendant du site |
+| `support/` | Diaporama et graphe 3D des tickets, indépendants du site |
 
 ### Passer une commande
 
@@ -217,9 +217,9 @@ npm test                                  # site arrêté, 582 tests verts
 ADMIN_PASSWORD='un-mot-de-passe' npm start
 ```
 
-Dans un second terminal, pour le graphe des tickets : `cd support && npm ci && npm run dev`.
+Dans un second terminal, pour le diaporama (`/diapo.html`) et le graphe des tickets : `cd support && npm ci && npm run dev`.
 
-À garder ouverts : le site, la page admin connectée, `CARNET.md`, `AUDIT.md`, ce brief et le graphe. Chacun vérifie qu'il sait :
+À garder ouverts : le site, la page admin connectée, `CARNET.md`, `AUDIT.md`, ce brief et le diaporama. Chacun vérifie qu'il sait :
 
 - [ ] raconter le parcours d'une commande sans regarder
 - [ ] expliquer `computeCart`, `escapeHtml`, `consommerJeton` et `memeSecret`
