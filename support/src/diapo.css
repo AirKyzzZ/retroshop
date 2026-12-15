@@ -93,3 +93,97 @@ aside {
 #nav button:focus-visible {
   outline: 3px solid #ffcc33;
 }
+
+#avant-apres .pane {
+  padding: 28px 64px 32px;
+}
+
+#avant-apres h2 {
+  margin-bottom: 24px;
+}
+
+.compare {
+  --wipe: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.compare figure {
+  margin: 0;
+}
+
+.compare .frames {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px #16181d;
+}
+
+.compare .desktop .frames {
+  width: 700px;
+}
+
+.compare .phone .frames {
+  width: 273px;
+  border-radius: 28px;
+  box-shadow: 0 0 0 10px #16181d;
+}
+
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.compare .before {
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+}
+
+.compare .desktop .frames::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe);
+  width: 6px;
+  margin-left: -3px;
+  background: #ffcc33;
+}
+
+.compare .tag {
+  position: absolute;
+  bottom: 14px;
+  padding: 6px 12px;
+  background: #16181d;
+  color: #ffcc33;
+  font: 24px/1 Silkscreen, 'Courier New', monospace;
+}
+
+.compare .left {
+  left: 14px;
+}
+
+.compare .right {
+  right: 14px;
+}
+
+.compare figcaption {
+  margin-top: 24px;
+  color: #3f444e;
+  font-size: 24px;
+}
+
+.wipe {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 16px 0 0;
+  accent-color: #b00000;
+  cursor: ew-resize;
+}
+
+.compare .wipe + figcaption {
+  margin-top: 8px;
+}
